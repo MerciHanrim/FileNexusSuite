@@ -10,7 +10,7 @@
 ![C#](https://img.shields.io/badge/C%23-.NET%2010-2F5FD0)
 [![License](https://img.shields.io/badge/license-MIT-2F5FD0)](./LICENSE)
 
-[English](./README.md) · **한국어**
+[English](./README.md) · **한국어** · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/images/ko/bulk-fixer-dark.png">
