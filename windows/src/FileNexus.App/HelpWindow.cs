@@ -26,7 +26,10 @@ public sealed class HelpWindow : Window
         Content = pages;
     }
 
-    private static string T(string source, params object[] args) => Loc.Tr("HelpDialog", source, args);
+    private static string T(string source, params object[] args) => InPlace(Loc.Tr("HelpDialog", source, args));
+
+    /// <summary>The texts name the folder of the portable version; the installed one has it somewhere else.</summary>
+    private static string InPlace(string text) => AppConfig.Installed ? text.Replace("Output/", AppConfig.DefaultOutputDir) : text;
 
     private TabItem Page(string icon, string title, UIElement content)
     {

@@ -21,8 +21,21 @@
 
 File Nexus Suite는 원고, 메모, 자막, 스캔 문서, 전자책처럼 텍스트 파일을 많이 다루는 분을 위한 Windows 앱입니다. 프로그램 여섯 개를 오가며 하던 일을 하나로 모았습니다. 모든 작업은 내 컴퓨터에서 이루어지며 파일을 어디에도 올리지 않습니다.
 
+## 내려받기
+
+[Releases](https://github.com/MerciHanrim/FileNexusSuite/releases/latest) 페이지에서 최신 버전을 받으세요. 64비트 Windows 10과 11용으로 두 가지가 있으며, 어느 쪽이든 따로 설치할 것은 없습니다.
+
+| 파일 | 이런 분께 |
+|---|---|
+| `FileNexusSuite_…_setup.exe` | 내 계정에 설치하고 시작 메뉴에 등록합니다. 관리자 권한이 필요 없습니다 |
+| `FileNexusSuite_…_portable.zip` | 압축을 풀고 `FileNexusSuite.exe`를 실행합니다. USB에 담아 쓸 수 있고, 설정과 결과가 그 폴더에 남습니다 |
+
+설치한 앱은 다른 폴더를 고르지 않으면 `문서\File Nexus Suite`에 저장합니다. 앱을 제거해도 결과 파일은 그대로 남습니다.
+
 > [!NOTE]
-> 버전 2는 새로 만든 Windows 네이티브 앱이며 아직 개발 중입니다. 출시 전까지 [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) 페이지에서는 Python으로 만든 마지막 버전 v1.1.4를 받을 수 있습니다.
+> **처음 실행할 때 "Windows의 PC 보호" 창이 나올 수 있습니다.** File Nexus Suite는 코드 서명 인증서가 없는 작은 무료 프로젝트라서, Windows가 만든 사람을 확인하지 못해 나오는 안내입니다. 해로운 것이 발견되었다는 뜻은 아닙니다.
+>
+> 위 페이지에서 받은 파일이라면 **추가 정보**를 누른 뒤 **실행**을 선택하세요. 원본이 맞는지 확인하려면 PowerShell에서 `Get-FileHash <파일>`로 나온 SHA-256 값을 그 페이지의 값과 비교하면 됩니다. 소스 코드는 모두 이 저장소에 공개되어 있습니다.
 
 ## 여섯 가지 기능
 
@@ -93,11 +106,13 @@ dotnet run -c Release --project src/FileNexus.App
 
 | 폴더 | 버전 | 상태 |
 |---|---|---|
-| [`windows/`](./windows) | v2, C#과 WPF로 만든 Windows 네이티브 앱 | 개발 중 |
+| [`windows/`](./windows) | v2, C#과 WPF로 만든 Windows 네이티브 앱 | 현재 버전 |
 | [`python/`](./python) | v1.1.4, Python과 PySide6 | 개발 종료 |
 
-더 읽을거리: [프로젝트의 시작](./python/docs/STORY.md) · [v1의 변경 기록](./python/CHANGELOG_KO.md) · [보안 정책](./SECURITY_KO.md)
+더 읽을거리: [프로젝트의 시작](./python/docs/STORY.md) · [v2의 변경 기록](./windows/CHANGELOG_KO.md) · [v1의 변경 기록](./python/CHANGELOG_KO.md) · [보안 정책](./SECURITY_KO.md)
 
 ## 라이선스
 
 [MIT 라이선스](./LICENSE). Copyright © 2026 Hanrim
+
+앱은 .NET, AvalonEdit, PdfPig, UTF.Unknown으로, 설치판은 Inno Setup으로 만들었습니다. 각각의 라이선스는 [제3자 고지](./windows/THIRD-PARTY-NOTICES.md)와 앱의 **설정 → 라이선스**에 있습니다.

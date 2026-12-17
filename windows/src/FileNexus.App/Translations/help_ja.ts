@@ -83,8 +83,8 @@
    <translation>&lt;b&gt;EPUB → TXT設定&lt;/b&gt; — 右側でチャプター区切り線、チャプタータイトル、空行の整理、エンコードを設定します。&lt;b&gt;画像も保存&lt;/b&gt;をオンにすると、本の画像をテキストの隣の&lt;code&gt;書名_images&lt;/code&gt;フォルダーに保存します。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
-   <translation>&lt;b&gt;出力フォルダ指定&lt;/b&gt;（任意）— デフォルト出力フォルダは⚙設定で指定したフォルダ（初期値：&lt;code&gt;Output/&lt;/code&gt;）です。保存完了後に出力フォルダが自動的に開きます。</translation>
+   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>&lt;b&gt;出力フォルダ指定&lt;/b&gt;（任意）— デフォルト出力フォルダは⚙設定で指定したフォルダ（初期値：&lt;code&gt;Output/&lt;/code&gt;）です。保存後に&lt;code&gt;[エクスプローラーで開く]&lt;/code&gt;を押すと結果が表示されます。</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Start Conversion]&lt;/code&gt;&lt;/b&gt; — The progress bar shows the status of each file.</source>
@@ -403,8 +403,8 @@
    <translation>ファイル一覧の項目をクリックすると、右のプレビューパネルで補正結果を確認できます。</translation>
   </message>
   <message>
-   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.</source>
-   <translation>デフォルトの出力フォルダは&lt;code&gt;Output/&lt;/code&gt;です。⚙設定でグローバルに変更するか、各タブで個別に指定できます。保存完了後に自動で開きます。</translation>
+   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>デフォルトの出力フォルダは&lt;code&gt;Output/&lt;/code&gt;です。⚙設定でグローバルに変更するか、各タブで個別に指定できます。保存後に&lt;code&gt;[エクスプローラーで開く]&lt;/code&gt;を押すと結果が表示されます。</translation>
   </message>
   <message>
    <source>Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.</source>

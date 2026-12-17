@@ -6,8 +6,8 @@ Security updates are provided for the following versions:
 
 | Version | Supported |
 | ------- | :-------: |
-| 1.1.4   | Yes |
-| < 1.1.4 | No |
+| 2.0.x   | Yes |
+| < 2.0   | No |
 
 ## Reporting a Vulnerability
 

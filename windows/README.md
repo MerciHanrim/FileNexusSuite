@@ -9,7 +9,8 @@ This folder holds the native Windows version. The core logic, all six functions,
 | `src/FileNexus.App` | The window (WPF). The translations `fns_*.ts` come from v1; the help texts `help_*.ts` were adapted to v2 |
 | `src/FileNexus.Core` | Encodings, merging, line-break correction, EPUB, reading documents, naming rules |
 | `tests/FileNexus.Core.Tests` | Automated tests |
-| `tools` | Compares the results with the Python code of v1.x (`../python`) for the same input |
+| `installer` | The script of the installer (Inno Setup) |
+| `tools` | `package.ps1` makes the packages; the others compare the results with the Python code of v1.x (`../python`) for the same input |
 
 ```powershell
 dotnet run -c Release --project src/FileNexus.App
@@ -75,15 +76,27 @@ python tools/compare.py ..\python <work folder>
 - **Starting it twice:** The window that is open already comes to the front. v1 only showed a message.
 - **Settings:** Changes take effect at once, without an [Apply] button, and are saved when the settings window is closed.
 - **Window:** It opens in the size and place it had last, and maximized if it was. If that monitor is no longer connected, it opens on the one that is left.
-- **Output folder that is gone:** The field says so, and starting offers to choose another folder or to create it again. v1 only said that it does not exist. Text Merger keeps the setting instead of forgetting it. Only the `Output` folder next to the program is created without asking.
+- **Output folder that is gone:** The field says so, and starting offers to choose another folder or to create it again. v1 only said that it does not exist. Text Merger keeps the setting instead of forgetting it. Only the default folder is created without asking.
 - **Output folder:** Changing it in the settings also changes Text Converter and Bulk Fixer where they still used the old default folder. A folder chosen in a function itself stays. Folders that cannot be created are not accepted.
 - **Shortcuts:** Choosing the shortcut of another function swaps the two. In v1 neither of them worked then. Single letters and keys already in use, such as `Ctrl+C`, are not accepted.
 - **Help:** The texts follow the changed behaviour and the real button names, and the shortcuts page shows the keys that are set now.
 
+## Packages
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\package.ps1
+```
+
+- This makes the portable version (zip) and the installer in `artifacts\packages`. The installer needs [Inno Setup](https://jrsoftware.org/isinfo.php) 6.6 or later; `-Iscc <path to ISCC.exe>` if it is not in its usual place.
+- .NET is inside both, in the version the SDK brings. The packages therefore have to be made again to pass on a security update of .NET.
+- The installer works without administrator rights and installs for the current user. Uninstalling leaves the settings and the results.
+- The installed version saves to `Documents\File Nexus Suite` by default, the portable one to `Output` next to the program. Either folder is created when something is first saved.
+- `AppId` in `installer/FileNexusSuite.iss` must never change, and `AppMutex` has to match the name in `App.xaml.cs`.
+
 ## Copyright year and licences
 
 - The year is written in one place only, `Copyright` in `src/FileNexus.App/FileNexus.App.csproj`. Change it to the form `2026-2027` when something is published in a later year. The `LICENSE` file at the top of the repository has to be changed separately.
-- When a library is added or removed, `LicenseList.cs` has to follow.
+- When a library is added or removed, `LicenseList.cs` and `THIRD-PARTY-NOTICES.md` have to follow.
 
 ## Kept as in v1.1.3 (to be decided)
 

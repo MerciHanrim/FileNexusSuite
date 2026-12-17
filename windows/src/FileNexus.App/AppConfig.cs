@@ -61,7 +61,13 @@ public static class AppConfig
     /// <summary>Old and new output folder. Tabs that use the old one follow.</summary>
     public static event Action<string, string>? OutputDirChanged;
 
-    public static string DefaultOutputDir => Path.Combine(AppDir, "Output");
+    /// <summary>Whether the installer has put the program here. Its folder is hidden away then.</summary>
+    public static readonly bool Installed = File.Exists(Path.Combine(AppDir, "unins000.exe"));
+
+    /// <summary>Output next to the portable version, a folder in Documents for the installed one.</summary>
+    public static readonly string DefaultOutputDir =
+        Installed && Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) is { Length: > 0 } documents
+            ? Path.Combine(documents, "File Nexus Suite") : Path.Combine(AppDir, "Output");
 
     /// <summary>Where results go unless a tab has a folder of its own. Setting it to "" restores the default.</summary>
     public static string OutputDir
@@ -70,15 +76,21 @@ public static class AppConfig
         set
         {
             var old = OutputDir;
-            Set("output_dir", value);
+            Set("output_dir", value == DefaultOutputDir ? "" : value);   // the default moves along with the program
             if (OutputDir != old) OutputDirChanged?.Invoke(old, OutputDir);
         }
+    }
+
+    /// <summary>Remembers the folder of a tab, but not the usual one: that may be another one the next time, if the program has been moved.</summary>
+    public static void KeepFolder(JsonObject s, string key, string folder)
+    {
+        if (folder == OutputDir) s.Remove(key); else s[key] = folder;
     }
 
     /// <summary>Whether closing the window leaves the program running in the notification area.</summary>
     public static bool InTray { get => Get("tray", false); set => Set("tray", value); }
 
-    /// <summary>Whether results can go to a folder. Only the folder next to the program is created when it is first needed:
+    /// <summary>Whether results can go to a folder. Only the default folder is created when it is first needed:
     /// one the user has chosen and that is gone now may be on a drive that is not connected.</summary>
     public static bool HasFolder(string folder) => Directory.Exists(folder) || folder == DefaultOutputDir && TryCreate(folder);
 

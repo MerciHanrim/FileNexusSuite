@@ -83,8 +83,8 @@
    <translation>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
-   <translation>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</translation>
+   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Start Conversion]&lt;/code&gt;&lt;/b&gt; — The progress bar shows the status of each file.</source>
@@ -403,8 +403,8 @@
    <translation>Click any file in the list to preview the corrected result in the preview panel on the right.</translation>
   </message>
   <message>
-   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.</source>
-   <translation>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.</translation>
+   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</translation>
   </message>
   <message>
    <source>Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.</source>

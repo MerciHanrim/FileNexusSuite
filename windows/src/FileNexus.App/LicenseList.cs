@@ -19,10 +19,12 @@ public static class LicenseList
             () => Mit("Copyright © .NET Foundation and Contributors")),
         new("AvalonEdit", "MIT License", "Copyright © 2000-2025 AlphaSierraPapa for the SharpDevelop Team", "https://github.com/icsharpcode/AvalonEdit", "Text Fixer",
             () => Mit("Copyright © 2000-2025 AlphaSierraPapa for the SharpDevelop Team")),
-        new("PdfPig", "Apache License 2.0", "Copyright © UglyToad and contributors", "https://github.com/UglyToad/PdfPig", "PDF → TXT", Apache),
+        new("PdfPig", "Apache License 2.0", "Copyright © UglyToad and contributors", "https://github.com/UglyToad/PdfPig", "PDF → TXT", () => Resource("Apache-2.0.txt")),
         // unmodified; the license asks to say where its source code is
         new("UTF.Unknown", "Mozilla Public License 1.1", "Copyright © Julian Verdurmen, Rustam Sayfutdinov, Rudi Pettazzi, Shy Shalom and contributors", "https://github.com/CharsetDetector/UTF-unknown",
             "Encoding detection. Used unmodified; the source code is available at the address above.\nLicense text: https://www.mozilla.org/MPL/1.1/", null),
+        new("Inno Setup", "Inno Setup License", "Copyright © 1997-2026 Jordan Russell. Portions Copyright © 2000-2026 Martijn Laan", "https://jrsoftware.org", "Installer and uninstaller of the installed version",
+            () => Resource("InnoSetup-LICENSE.txt")),
     ];
 
     private static TextBlock Line(string text, double size, string color, double top = 4)
@@ -85,9 +87,9 @@ public static class LicenseList
             foreach (var toggle in ((Panel)card.Child).Children.OfType<Button>()) Label(toggle);
     }
 
-    private static string Apache()
+    private static string Resource(string name)
     {
-        using var s = new StreamReader(typeof(LicenseList).Assembly.GetManifestResourceStream("Apache-2.0.txt")!);
+        using var s = new StreamReader(typeof(LicenseList).Assembly.GetManifestResourceStream(name)!);
         return s.ReadToEnd();
     }
 

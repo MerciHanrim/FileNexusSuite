@@ -83,8 +83,8 @@
    <translation>&lt;b&gt;EPUB → TXT 设置&lt;/b&gt; — 在右侧设置章节分隔线、章节标题、空行整理和编码。开启&lt;b&gt;同时保存图片&lt;/b&gt;后，书中的图片会保存到文本旁边的&lt;code&gt;书名_images&lt;/code&gt;文件夹中。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
-   <translation>&lt;b&gt;输出文件夹&lt;/b&gt;（可选）— 默认输出文件夹由⚙设置中的全局配置决定（默认：&lt;code&gt;Output/&lt;/code&gt;）。保存完成后输出文件夹会自动打开。</translation>
+   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>&lt;b&gt;输出文件夹&lt;/b&gt;（可选）— 默认输出文件夹由⚙设置中的全局配置决定（默认：&lt;code&gt;Output/&lt;/code&gt;）。保存后点击&lt;code&gt;[在资源管理器中打开]&lt;/code&gt;即可查看结果。</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Start Conversion]&lt;/code&gt;&lt;/b&gt; — The progress bar shows the status of each file.</source>
@@ -403,8 +403,8 @@
    <translation>点击文件列表中的项目，可在右侧预览面板中预览校正结果。</translation>
   </message>
   <message>
-   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.</source>
-   <translation>默认输出文件夹为&lt;code&gt;Output/&lt;/code&gt;。可在⚙设置中全局更改，也可在各标签页单独指定。保存完成后自动打开。</translation>
+   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>默认输出文件夹为&lt;code&gt;Output/&lt;/code&gt;。可在⚙设置中全局更改，也可在各标签页单独指定。保存后点击&lt;code&gt;[在资源管理器中打开]&lt;/code&gt;即可查看结果。</translation>
   </message>
   <message>
    <source>Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.</source>

@@ -83,8 +83,8 @@
    <translation>&lt;b&gt;EPUB → TXT 설정&lt;/b&gt; — 오른쪽에서 챕터 구분선, 챕터 제목, 빈 줄 정리, 인코딩을 정합니다. &lt;b&gt;이미지도 저장&lt;/b&gt;을 켜면 책 속 이미지를 텍스트 옆의 &lt;code&gt;책이름_images&lt;/code&gt; 폴더에 저장합니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
-   <translation>&lt;b&gt;출력 폴더 지정&lt;/b&gt; (선택) — 기본 출력 폴더는 설정에서 지정한 폴더(기본: &lt;code&gt;Output/&lt;/code&gt;)입니다. 저장 완료 후 출력 폴더가 자동으로 열립니다.</translation>
+   <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>&lt;b&gt;출력 폴더 지정&lt;/b&gt; (선택) — 기본 출력 폴더는 설정에서 지정한 폴더(기본: &lt;code&gt;Output/&lt;/code&gt;)입니다. 저장한 뒤 &lt;code&gt;[탐색기에서 열기]&lt;/code&gt;를 누르면 결과를 보여 줍니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Start Conversion]&lt;/code&gt;&lt;/b&gt; — The progress bar shows the status of each file.</source>
@@ -403,8 +403,8 @@
    <translation>파일 목록에서 항목을 클릭하면 오른쪽 미리보기 창에서 해당 파일의 교정 결과를 미리 확인할 수 있습니다.</translation>
   </message>
   <message>
-   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.</source>
-   <translation>&lt;b&gt;출력 폴더&lt;/b&gt; 기본값은 &lt;code&gt;Output/&lt;/code&gt; 폴더입니다. ⚙ 설정에서 전역으로 변경하거나 각 탭에서 개별 지정할 수 있습니다. 저장 완료 후 자동으로 열립니다.</translation>
+   <source>The default output folder is &lt;code&gt;Output/&lt;/code&gt;. You can change it globally in ⚙ Settings or per-tab individually. &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the result after saving.</source>
+   <translation>&lt;b&gt;출력 폴더&lt;/b&gt; 기본값은 &lt;code&gt;Output/&lt;/code&gt; 폴더입니다. ⚙ 설정에서 전역으로 변경하거나 각 탭에서 개별 지정할 수 있습니다. 저장한 뒤 &lt;code&gt;[탐색기에서 열기]&lt;/code&gt;를 누르면 결과를 보여 줍니다.</translation>
   </message>
   <message>
    <source>Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.</source>

@@ -81,7 +81,7 @@ public partial class BulkPanel : UserControl, ITabPanel
 
     public void SaveSettings(JsonObject s)
     {
-        s["out_dir"] = Folder.Text;
+        AppConfig.KeepFolder(s, "out_dir", Folder.Text);
         s["keep_structure"] = KeepFolders.IsChecked == true;
         Options.Settings.Save(s, SplitKeys);
     }

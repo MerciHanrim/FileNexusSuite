@@ -2,14 +2,15 @@
 
 [English](./README.md) | **한국어**
 
-Windows 네이티브 버전의 작업 폴더입니다. 핵심 로직, 여섯 탭, 설정, 도움말을 모두 만들었습니다.
+Windows 네이티브 버전의 작업 폴더입니다. 핵심 로직, 여섯 기능, 설정, 도움말을 모두 만들었습니다.
 
 | 폴더 | 내용 |
 |---|---|
 | `src/FileNexus.App` | 화면 (WPF). 번역 파일은 v1의 `fns_*.ts`를 그대로 쓰고, 도움말 `help_*.ts`는 v2에 맞게 고쳤습니다 |
 | `src/FileNexus.Core` | 인코딩, 병합, 줄바꿈 교정, EPUB, 문서 읽기, 이름 규칙 |
 | `tests/FileNexus.Core.Tests` | 자동 테스트 |
-| `tools` | v1.x 파이썬 코드(`../python`)와 같은 입력으로 결과를 비교하는 도구 |
+| `installer` | 설치판을 만드는 Inno Setup 스크립트 |
+| `tools` | `package.ps1`은 배포 꾸러미를 만듭니다. 나머지는 v1.x 파이썬 코드(`../python`)와 같은 입력으로 결과를 비교합니다 |
 
 ```powershell
 dotnet run -c Release --project src/FileNexus.App
@@ -75,15 +76,27 @@ python tools/compare.py ..\python <작업 폴더>
 - **두 번 실행했을 때:** 이미 열린 창이 앞으로 나옵니다. v1은 안내 창만 띄웠습니다.
 - **설정:** [적용] 버튼 없이 바로 적용하고, 설정 창을 닫을 때 저장합니다.
 - **창:** 마지막에 쓴 크기와 위치로 열리고, 최대화해 두었으면 최대화로 열립니다. 그 모니터가 연결되어 있지 않으면 남은 모니터에 열립니다.
-- **없어진 출력 폴더:** 칸 아래에 알려주고, 작업을 시작하면 다른 폴더를 고르거나 다시 만들 수 있습니다. v1은 폴더가 없다고만 했습니다. Text Merger는 설정을 잊지 않고 그대로 둡니다. 묻지 않고 만드는 폴더는 프로그램 옆의 `Output`뿐입니다.
+- **없어진 출력 폴더:** 칸 아래에 알려주고, 작업을 시작하면 다른 폴더를 고르거나 다시 만들 수 있습니다. v1은 폴더가 없다고만 했습니다. Text Merger는 설정을 잊지 않고 그대로 둡니다. 묻지 않고 만드는 폴더는 기본 폴더뿐입니다.
 - **출력 폴더:** 설정에서 바꾸면, 이전 기본 폴더를 쓰던 Text Converter와 Bulk Fixer도 따라 바뀝니다. 기능에서 따로 정한 폴더는 그대로 둡니다. 만들 수 없는 폴더는 받지 않습니다.
 - **단축키:** 다른 탭의 단축키를 고르면 서로 맞바꿉니다. v1은 둘 다 동작하지 않았습니다. 글자만 누르는 키나 `Ctrl+C`처럼 이미 쓰는 키는 받지 않습니다.
 - **도움말:** 바뀐 동작과 실제 버튼 이름에 맞게 고쳤고, 단축키 쪽에는 지금 설정된 키가 나옵니다.
 
+## 배포 꾸러미
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\package.ps1
+```
+
+- 무설치판(zip)과 설치판을 `artifacts\packages`에 만듭니다. 설치판을 만들려면 [Inno Setup](https://jrsoftware.org/isinfo.php) 6.6 이상이 필요합니다. 기본 위치에 없으면 `-Iscc <ISCC.exe 경로>`로 알려 줍니다.
+- 두 꾸러미 모두 SDK에 딸린 버전의 .NET이 들어 있습니다. 그래서 .NET 보안 업데이트를 전하려면 꾸러미를 다시 만들어야 합니다.
+- 설치판은 관리자 권한 없이 현재 사용자용으로 설치합니다. 제거해도 설정과 결과는 남습니다.
+- 기본 저장 위치는 설치판이 `문서\File Nexus Suite`, 무설치판이 프로그램 옆의 `Output`입니다. 두 폴더 모두 처음 저장할 때 만듭니다.
+- `installer/FileNexusSuite.iss`의 `AppId`는 절대 바꾸지 않습니다. `AppMutex`는 `App.xaml.cs`의 이름과 같아야 합니다.
+
 ## 저작권 연도와 라이선스
 
 - 연도는 `src/FileNexus.App/FileNexus.App.csproj`의 `Copyright` 한 곳에만 적습니다. 해가 바뀐 뒤 공개할 때 `2026-2027`처럼 고칩니다. 저장소 루트의 `LICENSE` 파일은 따로 고쳐야 합니다.
-- 라이브러리를 더하거나 빼면 `LicenseList.cs`도 고칩니다.
+- 라이브러리를 더하거나 빼면 `LicenseList.cs`와 `THIRD-PARTY-NOTICES.md`도 고칩니다.
 
 ## v1.1.3의 동작을 그대로 옮긴 점 (개선 여부 결정 필요)
 

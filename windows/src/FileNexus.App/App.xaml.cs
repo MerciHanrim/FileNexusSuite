@@ -80,7 +80,7 @@ public partial class App : Application
         {
             "ja" => "Yu Gothic UI, ", "zh_cn" => "Microsoft YaHei UI, ", "zh_tw" => "Microsoft JhengHei UI, ", _ => "",
         };
-        w.FontFamily = new FontFamily($"Pretendard, Segoe UI Variable Text, Segoe UI, {first}Malgun Gothic, Yu Gothic UI, Microsoft YaHei UI, Microsoft JhengHei UI");
+        w.FontFamily = new FontFamily($"Segoe UI Variable Text, Segoe UI, {first}Malgun Gothic, Yu Gothic UI, Microsoft YaHei UI, Microsoft JhengHei UI");
         w.Language = XmlLanguage.GetLanguage(Loc.Language switch { "zh_cn" => "zh-CN", "zh_tw" => "zh-TW", var l => l });
     }
 }

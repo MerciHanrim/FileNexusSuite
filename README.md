@@ -21,8 +21,21 @@
 
 File Nexus Suite is a Windows app for people who work with many text files: manuscripts, notes, subtitles, scans, e-books. It does six jobs that usually take six programs, and it does them on your own computer. Nothing is uploaded.
 
+## Download
+
+Get the newest version from the [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases/latest) page. There are two forms for 64-bit Windows 10 and 11, and nothing else has to be installed for either:
+
+| File | For whom |
+|---|---|
+| `FileNexusSuite_…_setup.exe` | Installs the app for your user account and adds it to the Start menu. No administrator rights needed |
+| `FileNexusSuite_…_portable.zip` | Unpack it and start `FileNexusSuite.exe`, also from a USB drive. Settings and results stay in its folder |
+
+The installed app saves to `Documents\File Nexus Suite` unless you choose another folder. Uninstalling it leaves your results where they are.
+
 > [!NOTE]
-> Version 2 is a new native Windows app and is still in development. Until it is released, the [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) page offers v1.1.4, the last version written in Python.
+> **Windows may show "Windows protected your PC" at the first start.** File Nexus Suite is a small free project without a code signing certificate, so Windows does not know who made it. The message does not mean that something harmful was found.
+>
+> If you downloaded the file from the page above, choose **More info** and then **Run anyway**. To be sure that it is the original, compare its SHA-256 value with the one on that page: `Get-FileHash <file>` in PowerShell shows it. The complete source code is in this repository.
 
 ## What it does
 
@@ -93,11 +106,13 @@ Tests, the structure of the code and everything that differs from v1 are describ
 
 | Folder | Version | Status |
 |---|---|---|
-| [`windows/`](./windows) | v2, native Windows app in C# and WPF | In development |
+| [`windows/`](./windows) | v2, native Windows app in C# and WPF | Current version |
 | [`python/`](./python) | v1.1.4, Python and PySide6 | Finished, no further development |
 
-More to read: [how the project began](./python/docs/STORY.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
+More to read: [how the project began](./python/docs/STORY.md) · [changes in v2](./windows/CHANGELOG.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
 
 ## License
 
 [MIT License](./LICENSE). Copyright © 2026 Hanrim
+
+The app is built with .NET, AvalonEdit, PdfPig and UTF.Unknown, and its installer with Inno Setup. Their licenses are in the [third-party notices](./windows/THIRD-PARTY-NOTICES.md) and in the app under **Settings → License**.

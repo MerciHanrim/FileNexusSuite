@@ -22,6 +22,7 @@
     <EmbeddedResource Include="Translations\*.ts" LogicalName="%(Filename)%(Extension)" />
     <ProjectReference Include="..\FileNexus.Core\FileNexus.Core.csproj" />
     <EmbeddedResource Include="Assets\Licenses\*.txt" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\installer\InnoSetup-LICENSE.txt" LogicalName="InnoSetup-LICENSE.txt" />
   </ItemGroup>
 
   <ItemGroup>

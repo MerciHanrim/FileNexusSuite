@@ -162,7 +162,7 @@ public partial class ConvertPanel : UserControl, ITabPanel
     public void SaveSettings(JsonObject s)
     {
         s["mode"] = _toText ? "epub2txt" : "txt2epub";
-        s["output_dir"] = Folder.Text;
+        AppConfig.KeepFolder(s, "output_dir", Folder.Text);
         s["chk_sep"] = Separator.IsChecked == true;
         s["chk_ttl"] = Titles.IsChecked == true;
         s["chk_trim"] = Trim.IsChecked == true;
