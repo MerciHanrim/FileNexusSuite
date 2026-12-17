@@ -96,7 +96,7 @@ Text Fixer의 로직을 여러 파일에 한 번에 적용합니다. 폴더 구�
 ```bash
 # 저장소 클론
 git clone https://github.com/MerciHanrim/FileNexusSuite.git
-cd FileNexusSuite
+cd FileNexusSuite/python
 
 # 의존성 설치 (requirements.txt 사용 권장)
 pip install -r requirements.txt
@@ -176,7 +176,7 @@ python FileNexusSuite.py
 - chardet (LGPL-2.1)
 - python-docx, pdfplumber, openpyxl, python-hwpx (MIT)
 
-전체 라이선스 정보는 앱 내 **[설정 → 라이선스]** 에서 확인할 수 있으며, 저장소 루트의 [`LICENSE`](./LICENSE) 파일에서도 확인 가능합니다.
+전체 라이선스 정보는 앱 내 **[설정 → 라이선스]** 에서 확인할 수 있으며, 저장소 루트의 [`LICENSE`](../LICENSE) 파일에서도 확인 가능합니다.
 
 Copyright © 2026 Hanrim
 

@@ -4,20 +4,25 @@ name: CI
 # to validate the test suite on a clean environment matching the developer's
 # local setup (529 tests at introduction; current count tracked in CHANGELOG).
 #
-# Design intent: per docs/TEST_MANAGEMENT_POLICY.md §2.1, automated tests catch
+# Design intent: per python/docs/TEST_MANAGEMENT_POLICY.md §2.1, automated tests catch
 # repeating, structural defects.
 
 on:
   push:
     branches: [main]
+    paths: ['python/**', '.github/workflows/ci.yml']
   pull_request:
     branches: [main]
+    paths: ['python/**', '.github/workflows/ci.yml']
   workflow_dispatch:   # manual trigger for debugging or re-validating specific commits
 
 jobs:
   test:
     name: Test on Windows / Python 3.10
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: python
 
     steps:
       - name: Checkout
@@ -28,6 +33,7 @@ jobs:
         with:
           python-version: '3.10'
           cache: 'pip'
+          cache-dependency-path: python/requirements.txt
 
       - name: Install dependencies
         run: |

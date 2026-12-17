@@ -96,7 +96,7 @@ Download the latest Windows executable from the [**Releases**](https://github.co
 ```bash
 # Clone the repository
 git clone https://github.com/MerciHanrim/FileNexusSuite.git
-cd FileNexusSuite
+cd FileNexusSuite/python
 
 # Install dependencies (requirements.txt recommended)
 pip install -r requirements.txt
@@ -176,7 +176,7 @@ Open-source libraries used:
 - chardet (LGPL-2.1)
 - python-docx, pdfplumber, openpyxl, python-hwpx (MIT)
 
-Full license information is available in the app at **[Settings → License]**, and also in the [`LICENSE`](./LICENSE) file in the repository root.
+Full license information is available in the app at **[Settings → License]**, and also in the [`LICENSE`](../LICENSE) file in the repository root.
 
 Copyright © 2026 Hanrim
 
