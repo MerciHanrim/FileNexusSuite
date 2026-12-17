@@ -14,7 +14,7 @@ Text merging · EPUB conversion · Filename tag editing · Batch renaming · Lin
 ![platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D4?style=flat-square&logo=windows&logoColor=white)
 [![CI](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml)
 [![Build](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml)
-![tests](https://img.shields.io/badge/tests-512%20passing-97CA00?style=flat-square)
+![tests](https://img.shields.io/badge/tests-519%20passing-97CA00?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-97CA00?style=flat-square)
 ![AI](https://img.shields.io/badge/AI_pair_programming-Claude-CC785C?style=flat-square)
 
@@ -45,7 +45,7 @@ This project was developed with **AI pair programming (Claude)**. The full sourc
 ## Highlights
 
 - 🗂️ **6 Integrated Tabs** — Six core tools in one window with a consistent UI
-- 🛡️ **Safe by Design** — Preview + undo + automatic tiered handling of partially corrupted files
+- 🛡️ **Safe by Design** — Preview + undo + numbered results instead of overwriting same-name files when converting or bulk fixing + automatic tiered handling of partially corrupted files
 - 🌐 **5 Languages** — 한국어 · English · 日本語 · 简体中文 · 繁體中文 (auto-detected from OS)
 - 📄 **HWPX Support** — Read Korea's standard document format directly in Text Merger
 
@@ -57,10 +57,10 @@ This project was developed with **AI pair programming (Claude)**. The full sourc
 Merge multiple files (TXT, MD, CSV, JSON, DOCX, PDF, XLSX, **HWPX**) into a single text file. Supports customizable separators, auto encoding detection, and smart save-encoding recommendation.
 
 ### 🔄 Text Converter
-Convert between TXT and EPUB formats. Create e-books from text manuscripts or extract text from EPUBs for editing.
+Convert between TXT and EPUB formats. Create e-books from text manuscripts or extract text from EPUBs for editing. If a file with the same name already exists, the result is numbered, such as `name (2)`, instead of overwriting it.
 
 ### 🏷️ Tag Editor
-Batch add/remove `[tag]` patterns from filenames. Includes a leading-zero removal mode.
+Batch add/remove `[tag]` patterns from filenames. Add several comma-separated tags at once, or replace existing tags with new ones. Includes a leading-zero removal mode.
 
 ### 📁 Batch Renamer
 Rename folders and files in bulk using smart number extraction or sequential numbering.
@@ -69,7 +69,7 @@ Rename folders and files in bulk using smart number extraction or sequential num
 Fix broken line breaks in OCR'd or extracted text. Intelligent paragraph reconstruction with Korean/English mode and visual diff highlighting.
 
 ### ✦ Bulk Fixer
-Apply Text Fixer's logic to multiple files at once. Preserves folder structure option.
+Apply Text Fixer's logic to multiple files at once. Can preserve the folder structure, and keeps same-name files from different folders by numbering them.
 
 ---
 

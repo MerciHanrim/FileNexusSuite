@@ -14,7 +14,7 @@
 ![platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D4?style=flat-square&logo=windows&logoColor=white)
 [![CI](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml)
 [![Build](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml)
-![tests](https://img.shields.io/badge/tests-512%20passing-97CA00?style=flat-square)
+![tests](https://img.shields.io/badge/tests-519%20passing-97CA00?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-97CA00?style=flat-square)
 ![AI](https://img.shields.io/badge/AI_pair_programming-Claude-CC785C?style=flat-square)
 
@@ -45,7 +45,7 @@ File Nexus Suite는 일상적인 파일 작업을 하나의 데스크톱 애플�
 ## 주요 특징
 
 - 🗂️ **6 Integrated Tabs** — 한 창에서 6개 핵심 도구 일관 UI로 운영
-- 🛡️ **Safe by Design** — 미리보기·실행취소 + 부분 손상 파일 자동 3-티어 처리
+- 🛡️ **Safe by Design** — 미리보기·실행취소 + 변환·일괄 교정에서 같은 이름의 파일을 덮어쓰지 않도록 번호 부여 + 부분 손상 파일 자동 3-티어 처리
 - 🌐 **5 Languages** — 한국어 · English · 日本語 · 简体中文 · 繁體中文 (OS 자동 감지)
 - 📄 **HWPX 지원** — 한국 문서 표준 포맷을 Text Merger에서 직접 읽기
 
@@ -57,10 +57,10 @@ File Nexus Suite는 일상적인 파일 작업을 하나의 데스크톱 애플�
 여러 파일(TXT, MD, CSV, JSON, DOCX, PDF, XLSX, **HWPX**)을 하나의 텍스트 파일로 병합합니다. 파일 구분선 삽입 옵션, 인코딩 자동 감지, 저장 인코딩 자동 추천을 지원합니다.
 
 ### 🔄 Text Converter
-TXT와 EPUB 형식을 상호 변환합니다. 텍스트 원고로 전자책을 만들거나, EPUB에서 텍스트를 추출해 편집 가능한 형태로 꺼낼 수 있습니다.
+TXT와 EPUB 형식을 상호 변환합니다. 텍스트 원고로 전자책을 만들거나, EPUB에서 텍스트를 추출해 편집 가능한 형태로 꺼낼 수 있습니다. 같은 이름의 파일이 이미 있으면 덮어쓰지 않고 `이름 (2)`처럼 번호를 붙여 저장합니다.
 
 ### 🏷️ Tag Editor
-파일명의 `[태그]` 패턴을 일괄 추가·제거합니다. 파일명 앞자리 0 제거 모드도 지원합니다.
+파일명의 `[태그]` 패턴을 일괄 추가·제거합니다. 쉼표로 구분해 여러 태그를 한 번에 붙이거나, 기존 태그를 새 태그로 교체할 수 있습니다. 파일명 앞자리 0 제거 모드도 지원합니다.
 
 ### 📁 Batch Renamer
 폴더와 파일 이름을 일괄 변경합니다. 숫자 자동 추출(스마트 추출)과 순차 번호 부여 두 방식을 지원합니다.
@@ -69,7 +69,7 @@ TXT와 EPUB 형식을 상호 변환합니다. 텍스트 원고로 전자책을 �
 OCR이나 전자책에서 추출한 텍스트의 잘못된 줄바꿈을 교정합니다. 한국어·영어 모드를 지원하며, 변경 위치를 시각적으로 확인할 수 있습니다.
 
 ### ✦ Bulk Fixer
-Text Fixer의 로직을 여러 파일에 한 번에 적용합니다. 폴더 구조 유지 옵션을 지원합니다.
+Text Fixer의 로직을 여러 파일에 한 번에 적용합니다. 폴더 구조 유지 옵션을 지원하며, 서로 다른 폴더의 같은 이름 파일도 번호를 붙여 모두 남깁니다.
 
 ---
 
