@@ -1,4 +1,7 @@
-# Language statistics on GitHub: count the current version only.
-# python/ holds the finished v1; the .isl files come from the Inno Setup project.
-python/** linguist-vendored
+# Language statistics on GitHub: the current version (C#) first, v1 (Python) beside it.
+# Left out are the largest files of the finished v1, and the .isl files, which come from
+# the Inno Setup project.
+python/FileNexusSuite.py linguist-vendored
+python/test_file_nexus.py linguist-vendored
+python/fns_icon.py linguist-vendored
 windows/installer/*.isl linguist-vendored
