@@ -1,5 +1,5 @@
 ═══════════════════════════════════════════════════
-  File Nexus Suite v1.1.3
+  File Nexus Suite v1.1.4
   Unified file operations for text, e-books, and media
 ═══════════════════════════════════════════════════
 

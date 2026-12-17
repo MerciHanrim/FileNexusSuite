@@ -117,19 +117,45 @@ def _build_tag_str(raw_tag, fmt):
 
 def add_tag_to_name(filename, tags, fmt, position, skip_exist,
                     replace_exist, space_after=True, space_before=True):
+    """Add every tag, reading in the given order.
+
+    skip_exist leaves out tags the name already has. replace_exist first removes
+    the tags standing on that side, and the new tags wherever they are.
+    """
     if not tags: return None
     name, ext = os.path.splitext(filename)
-    tag_str = _build_tag_str(tags[0], fmt)
-    exists = bool(re.search(re.escape(tag_str), name))
-    if exists and skip_exist: return None
-    if exists and replace_exist:
-        name = re.sub(r'\[' + re.escape(tags[0]) + r'\]', '', name).strip()
+    tag_strs = [_build_tag_str(t, fmt) for t in tags]
+    if skip_exist and all(t in name for t in tag_strs): return None
+    if replace_exist:
+        any_tag = f"(?:{_any_tag_pattern(fmt)})"
+        side = re.compile(r'^\s*' + any_tag + r'\s*' if position == "front" else r'\s*' + any_tag + r'\s*$')
+        while True:
+            trimmed = side.sub('', name)
+            if trimmed == name: break
+            name = trimmed
+        for t in tag_strs: name = re.sub(r'\s*' + re.escape(t) + r'\s*', ' ', name)
+        name = name.strip()
+        if not name:
+            # the name was nothing but tags, so the new ones become the name
+            new = (" " if space_after or space_before else "").join(tag_strs) + ext
+            return None if new == filename else new
+    if skip_exist: tag_strs = [t for t in tag_strs if t not in name]
     sp_a = " " if space_after else ""
     sp_b = " " if space_before else ""
-    if position == "front": new = f"{tag_str}{sp_a}{name}"
-    else: new = f"{name}{sp_b}{tag_str}"
+    if position == "front": new = "".join(t + sp_a for t in tag_strs) + name
+    else: new = name + "".join(sp_b + t for t in tag_strs)
     new = new.strip() + ext
     return None if new == filename else new
+
+def _any_tag_pattern(fmt):
+    """Regex for a tag in square brackets or in the given format, e.g. "(tag)" or "#tag"."""
+    brackets = r'\[+[^\]]+\]+'
+    before, found, after = fmt.partition("{tag}")
+    before, after = before.strip(), after.strip()
+    if not found or not before: return brackets
+    if after: return f"{brackets}|{re.escape(before)}[^{re.escape(after[0])}]+{re.escape(after)}"
+    # an open end is only clear for hash and at signs; "-01" may belong to the name
+    return f"{brackets}|{before}\\S+" if before in ("#", "@") else brackets
 
 def depad_name(filename):
     name, ext = os.path.splitext(filename)
@@ -141,13 +167,15 @@ def depad_name(filename):
     new = new + ext
     return None if new == filename else new
 
-def apply_renames(targets):
+def apply_renames(targets, done=None):
+    """Rename files; the targets that were really renamed are appended to `done`."""
     success, errors = 0, []
     for dirpath, old_name, new_name in targets:
         old_p = os.path.join(dirpath, old_name)
         new_p = os.path.join(dirpath, new_name)
         try:
             os.rename(old_p, new_p); success += 1
+            if done is not None: done.append((dirpath, old_name, new_name))
         except OSError as e:
             errors.append(f"{old_name}: {e}")
     return success, errors

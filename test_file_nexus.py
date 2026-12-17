@@ -5353,6 +5353,134 @@ class TestFnsUtils(unittest.TestCase):
                             "본체에 _SKIP_FILES = { 정의 자국이 아직 박혀 있음")
 
 
+# ════════════════════════════════════════════════════════════════════════
+# v1.1.4 — results and originals are never lost
+# ════════════════════════════════════════════════════════════════════════
+@unittest.skipUnless(HAS_MODULE, "FileNexusSuite 로드 실패")
+class TestV114Fixes(unittest.TestCase):
+    """Regression tests for the defects fixed in v1.1.4."""
+
+    def setUp(self):
+        self.td = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.td, ignore_errors=True)
+
+    def _write(self, name, data):
+        p = os.path.join(self.td, name)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, 'wb') as f: f.write(data if isinstance(data, bytes) else data.encode('utf-8'))
+        return p
+
+    def _read(self, *parts):
+        with open(os.path.join(self.td, *parts), 'rb') as f: return f.read().decode('utf-8')
+
+    def _bulk(self, files, out_dir='', **kw):
+        _BulkFixerWorker(files=files, out_dir=out_dir, do_mid=False, do_blank=False, max_blank=1, **kw).run()
+
+    # ── Bulk Fixer ───────────────────────────────
+    def test_bulk_keeps_files_with_the_same_name(self):
+        files = [self._write(f'{d}/a.txt', d) for d in ('one', 'two', 'three')]
+        out = os.path.join(self.td, 'out'); os.makedirs(out)
+        self._bulk(files, out)
+        self.assertEqual({n: self._read('out', n) for n in os.listdir(out)},
+                         {'[Fixed]a.txt': 'one', '[Fixed]a (2).txt': 'two', '[Fixed]a (3).txt': 'three'})
+
+    def test_bulk_never_overwrites_a_listed_original(self):
+        files = [self._write('a.txt', 'new'), self._write('[Fixed]a.txt', 'old')]
+        self._bulk(files)
+        self.assertEqual(self._read('[Fixed]a.txt'), 'old')
+        self.assertEqual(self._read('[Fixed]a (2).txt'), 'new')
+
+    def test_bulk_keeps_all_reports(self):
+        bad = ('한국어 문장입니다. ' * 20).encode('utf-8') + b'\xff'
+        files = [self._write(f'{d}/a.txt', bad) for d in ('one', 'two')]
+        out = os.path.join(self.td, 'out'); os.makedirs(out)
+        self._bulk(files, out)
+        self.assertEqual(len([n for n in os.listdir(out) if 'encoding_report' in n]), 2)
+
+    def test_bulk_keep_structure_across_drives(self):
+        w = _BulkFixerWorker(files=['C:\\x\\a.txt', 'D:\\y\\b.txt'], out_dir=self.td,
+                             do_mid=True, do_blank=True, max_blank=1, keep_structure=True)
+        self.assertEqual(os.path.dirname(w._make_save_path('C:\\x\\a.txt')), self.td)
+
+    # ── Text Converter ───────────────────────────
+    def test_converter_never_overwrites(self):
+        worker = _ns['ConvertWorker']
+        files = [self._write(f'{d}/book.txt', f'{d}\n본문') for d in ('one', 'two')]
+        out = os.path.join(self.td, 'out'); os.makedirs(out)
+        worker(files, 'txt2epub', {'title': 't', 'chapter_mode': 'single'}, out).run()
+        self.assertEqual(sorted(os.listdir(out)), ['book (2).epub', 'book.epub'])
+        self._write('out/book.txt', 'mine')
+        worker([os.path.join(out, 'book.epub')], 'epub2txt', {}, '').run()
+        self.assertEqual(self._read('out', 'book.txt'), 'mine')
+        self.assertIn('본문', self._read('out', 'book (2).txt'))
+
+    def test_epub_chapter_with_escaped_name(self):
+        src = self._write('a.txt', '제목\n본문입니다')
+        epub = os.path.join(self.td, 'a.epub'); moved = os.path.join(self.td, 'b.epub')
+        txt_to_epub(src, epub, {'title': 't', 'chapter_mode': 'single'})
+        with zipfile.ZipFile(epub) as a, zipfile.ZipFile(moved, 'w') as b:
+            for n in a.namelist():
+                data = a.read(n)
+                if n.endswith('.opf'): data = data.replace(b'chapter001.xhtml', b'chapter%20001.xhtml')
+                b.writestr(n.replace('chapter001', 'chapter 001'), data)
+        self.assertIn('본문입니다', _ns['epub_to_text'](moved, {})[0])
+
+    # ── Encoding ─────────────────────────────────
+    def test_slightly_broken_utf8_stays_utf8(self):
+        good = '한국어 문장입니다.\r\n둘째 줄입니다.\r\n' * 30
+        for bad in (b'\xff', b'\xed\x95', b'\xb0\xa1'):
+            p = self._write('b.txt', good.encode('utf-8') + bad + good.encode('utf-8'))
+            self.assertEqual(_alchemy_detect_enc(p)[0], 'utf-8')
+            text, enc, mode, count, _, _ = _safe_read_text(p)
+            self.assertEqual((enc, mode), ('utf-8', 'replace'))
+            self.assertIn('둘째 줄입니다.\n', text)
+            self.assertNotIn('\r', text)
+            self.assertLessEqual(count, 2)
+
+    def test_damage_after_the_sample_stays_utf8(self):
+        good = ('한국어 문장입니다. ' * 4000).encode('utf-8')
+        p = self._write('b.txt', good + b'\xff' + good)
+        text, enc, _, count, _, _ = _safe_read_text(p)
+        self.assertEqual((enc, count), ('utf-8', 1))
+
+    def test_other_encodings_are_not_taken_for_utf8(self):
+        for enc, text in (('cp949', '한국어 문장입니다. '), ('shift_jis', '日本語の文章です。'),
+                          ('gbk', '这是中文文章。'), ('big5', '這是中文文章。')):
+            self.assertFalse(_ns['_is_damaged_utf8']((text * 50).encode(enc)), enc)
+        self.assertFalse(_ns['_is_damaged_utf8'](('한' * 50).encode('utf-8')[:-1]))
+
+    # ── Tag Editor ───────────────────────────────
+    def test_all_tags_are_added_in_order(self):
+        f = _ns['add_tag_to_name']
+        self.assertEqual(f('n.txt', ['a', 'b'], '[{tag}]', 'front', False, False), '[a] [b] n.txt')
+        self.assertEqual(f('n.txt', ['a', 'b'], '[{tag}]', 'back', False, False), 'n [a] [b].txt')
+        self.assertEqual(f('[b] n.txt', ['a', 'b'], '[{tag}]', 'front', True, False), '[a] [b] n.txt')
+        self.assertIsNone(f('[b] n [a].txt', ['a', 'b'], '[{tag}]', 'front', True, False))
+
+    def test_replace_removes_the_tags_on_that_side(self):
+        f = _ns['add_tag_to_name']
+        for name, fmt, pos, expected in (
+                ('[자막] 드라마.mp4', '[{tag}]', 'front', '[완결] 드라마.mp4'),
+                ('[A][B] 드라마 [1080p].mp4', '[{tag}]', 'front', '[완결] 드라마 [1080p].mp4'),
+                ('[A] 드라마 [1080p].mp4', '[{tag}]', 'back', '[A] 드라마 [완결].mp4'),
+                ('드라마 [완결] 1화.mp4', '[{tag}]', 'front', '[완결] 드라마 1화.mp4'),
+                ('[자막].mp4', '[{tag}]', 'front', '[완결].mp4'),
+                ('[완결] 드라마.mp4', '[{tag}]', 'front', None),
+                ('(자막) [A] 드라마.mp4', '({tag})', 'front', '(완결) 드라마.mp4'),
+                ('#자막 #HD 드라마.mp4', '#{tag}', 'front', '#완결 드라마.mp4'),
+                ('드라마 -01.mp4', '-{tag}', 'back', '드라마 -01 -완결.mp4')):
+            self.assertEqual(f(name, ['완결'], fmt, pos, False, True), expected, name)
+
+    def test_apply_renames_reports_what_was_renamed(self):
+        for n in ('b.txt', 'c.txt'): self._write(n, n)
+        done = []
+        targets = [(self.td, 'missing.txt', 'x.txt'), (self.td, 'b.txt', 'y.txt'), (self.td, 'c.txt', 'z.txt')]
+        self.assertEqual(_ns['apply_renames'](targets, done)[0], 2)
+        self.assertEqual(done, targets[1:])
+
+
 class TestFileListBaseRefactor(unittest.TestCase):
     """v1.1.0 (라-B-1.5-B) — File list base classes.
 

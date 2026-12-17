@@ -11,6 +11,28 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [1.1.4] — 2026-12-17
+
+A maintenance release for defects that could lose a result, overwrite a file, or garble text, plus a few places where the app did not do what its labels said.
+
+### Fixed
+- **Bulk Fixer — files with the same name no longer overwrite each other** — When files with the same name from different folders were saved to one output folder, the later file silently replaced the earlier one. They are now numbered (`[Fixed]name (2).txt`), and so are their encoding reports. A file that is itself in the list is never overwritten.
+- **Bulk Fixer — "Preserve folder structure" with files on different drives** — Every file failed in this case. The results are now saved directly in the output folder.
+- **Text Converter — existing files are never overwritten** — If a file with the same name already exists, or two source files share a name, the result is numbered. Undo therefore only removes files created by the conversion.
+- **Text Converter — missing EPUB chapters** — Chapters whose file names are written with escapes such as `%20` were silently skipped.
+- **Text Fixer — opening a new file clears the previous result** — The previous result stayed on screen and could be saved under the new file's name. This also covers opening a file while a correction is still running.
+- **Encoding detection — slightly damaged UTF-8 files** — A few broken bytes could make the whole file be read as another encoding. Files that are mostly valid UTF-8 are now read as UTF-8, and only the damaged spots are replaced.
+- **Damaged files — doubled line breaks** — Corrected copies of damaged files with Windows line breaks were saved with `\r\r\n`.
+- **Tag Editor — Undo after a partly failed rename** — Undo could miss files that had been renamed. It now restores exactly the files that were renamed.
+- **Tag Editor — several tags** — Only the first of several comma-separated tags was added. All tags are now added in the given order.
+- **Tag Editor — "Replace existing tag"** — It only re-added the same tag. It now replaces the tags on the chosen side of the name with the new ones.
+- **Help** — DOCX and PDF files are turned into TXT with Text Merger, not Text Converter (all five languages).
+
+### Tests
+- `TestV114Fixes` added (12 tests); 519 passed, 5 skipped.
+
+---
+
 ## [1.1.3] — 2026-08-20
 
 Started from a user report that EPUB→TXT conversion output was more than twice the size of the source EPUB. Investigation split into two threads — one a real defect: malformed, spec-violating EPUBs with non-HTML resources referenced directly in the spine had that binary data force-decoded as text. The other turned out, after investigation, not to be a bug at all: a format-inherent characteristic (EPUB is stored as a compressed zip, TXT is uncompressed — a well-formed EPUB is expected to look larger once converted). Only the former needed fixing; the TXT→EPUB zip compression level was also bumped to maximum along the way.

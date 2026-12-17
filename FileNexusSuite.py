@@ -6,7 +6,7 @@
 # No external icon libraries used. No additional attribution required.
 
 """
-File Nexus Suite v1.1.3  —  Integrated File Management Tool
+File Nexus Suite v1.1.4  —  Integrated File Management Tool
 Tab 1: Text Merger     (Merge text/Word/PDF/Excel files)
 Tab 2: Text Converter  (EPUB ↔ TXT conversion)
 Tab 3: Tag Editor      (Bulk edit filename [tags])
@@ -107,7 +107,7 @@ from fns_icon import _APP_ICON_B64
 # ═══════════════════════════════════════════════
 # App Version
 # ═══════════════════════════════════════════════
-APP_VERSION = "1.1.3"
+APP_VERSION = "1.1.4"
 
 # ═══════════════════════════════════════════════
 # Sleep Prevention Utility (Windows only, no-op on other OSes)
@@ -1194,6 +1194,19 @@ _current_lang = _detect_os_lang()   # runtime current language — initialized f
 # ═══════════════════════════════════════════════
 # Text Converter core logic
 # ═══════════════════════════════════════════════
+def _is_damaged_utf8(raw: bytes) -> bool:
+    """True if the bytes are UTF-8 text with a few broken spots (v1.1.4).
+
+    Text in another encoding almost never forms valid multi-byte UTF-8, so ten good
+    characters for every broken one settle it. A character cut off at the end of the
+    sample is not counted.
+    """
+    text = _codecs_mod.getincrementaldecoder('utf-8')('replace').decode(raw)
+    bad = text.count('\ufffd') - raw.count(b'\xef\xbf\xbd')
+    good = sum(1 for ch in text if ch > '\x7f') - bad
+    return bad > 0 and good >= bad * 10
+
+
 def alchemy_detect_encoding(path):
     """File encoding detection — direct BOM check + chardet + fallback.
 
@@ -1212,6 +1225,8 @@ def alchemy_detect_encoding(path):
         with open(path, "rb") as f: raw = f.read(32768)
         if raw[:3] == bytes([0xef,0xbb,0xbf]): return ("utf-8-sig", 1.0)
         if raw[:2] in (bytes([0xff,0xfe]), bytes([0xfe,0xff])): return ("utf-16", 1.0)
+        # v1.1.4: a few broken bytes must not turn the whole file into another encoding
+        if _is_damaged_utf8(raw): return ("utf-8", 0.7)
         if HAS_CHARDET:
             result = _chardet.detect(raw); enc = (result.get("encoding") or "utf-8").lower()
             conf = float(result.get("confidence", 0) or 0.0)
@@ -1296,6 +1311,7 @@ MAX_TRACK_FAILURES = 5000
 # (replaces the prior O(N×K) slicing approach with a single O(N) pass via codecs.register_error)
 import codecs as _codecs_mod
 import bisect as _bisect_mod
+from urllib.parse import unquote as _url_unquote
 import threading as _threading_mod
 
 _decode_tracking_state = _threading_mod.local()
@@ -1459,6 +1475,13 @@ def safe_read_text_with_report(path: str) -> tuple:
     # Step 1: try the 8-way strict-decode fallback (preserves existing logic)
     candidates = (detected_enc, 'utf-8-sig', 'utf-8', 'cp949', 'euc-kr',
                   'shift_jis', 'gbk', 'big5')
+    if detected_enc in ('utf-8', 'utf-8-sig'):
+        # v1.1.4: damaged UTF-8 can pass as GBK or Big5 by accident, so do not try those
+        try:
+            with open(path, 'rb') as f:
+                if _is_damaged_utf8(f.read()): candidates = (detected_enc,)
+        except OSError:
+            return (None, detected_enc, 'strict', 0, [], 0)
     for enc in candidates:
         try:
             with open(path, 'r', encoding=enc) as f:
@@ -1481,6 +1504,8 @@ def safe_read_text_with_report(path: str) -> tuple:
     if text is None:
         return (None, replace_enc, 'replace', 0, [], 0)
 
+    # v1.1.4: same newlines as a text-mode read; otherwise saving writes \\r\\r\\n
+    text = text.replace('\r\n', '\n').replace('\r', '\n')
     replace_count = text.count('\ufffd')
     return (text, replace_enc, 'replace', replace_count, failures, total_failures)
 
@@ -1493,6 +1518,7 @@ def write_encoding_report(
     total_failures: int,
     action_taken: str,
     lang: str = None,
+    taken: set = None,
 ):
     """Generate an encoding report file (v1.0.6 Phase 2-a).
 
@@ -1512,6 +1538,7 @@ def write_encoding_report(
         total_failures: actual total failure count
         action_taken: 'processed' (Tier 1/2) or 'skipped' (Tier 3)
         lang: report language code (None uses the current UI language)
+        taken: paths this run already wrote, so reports of files with the same name are all kept
 
     Returns:
         path of the generated report file. None on failure or when total_failures == 0.
@@ -1528,6 +1555,7 @@ def write_encoding_report(
     fname = os.path.basename(original_path)
     report_name = f"{fname}.encoding_report.txt"
     report_path = os.path.join(save_dir, report_name)
+    if taken is not None: report_path = _free_path(report_path, taken)
 
     # current language (frozen at report-generation time)
     if lang is None:
@@ -1670,6 +1698,23 @@ def merger_recommend_save_encoding(enc_map: dict, conf_map: dict) -> tuple:
     return (rec_key, rec_key)
 
 
+def _path_key(path: str) -> str:
+    return os.path.normcase(os.path.abspath(path))
+
+
+def _free_path(path: str, taken: set, keep_existing: bool = False) -> str:
+    """Add " (2)", " (3)"… until the path is free, and reserve it in `taken` (v1.1.4).
+
+    taken holds _path_key() values. With keep_existing, files on disk count as taken too.
+    """
+    stem, ext = os.path.splitext(path)
+    n = 1; free = path
+    while _path_key(free) in taken or (keep_existing and os.path.exists(free)):
+        n += 1; free = f"{stem} ({n}){ext}"
+    taken.add(_path_key(free))
+    return free
+
+
 def epub_to_text(path, opts):
     """EPUB → TXT conversion (custom implementation using zipfile + regex)."""
     with zipfile.ZipFile(path,"r") as zf:
@@ -1704,6 +1749,7 @@ def epub_to_text(path, opts):
             entry=mf.get(iid)
             if not entry: continue
             href,mtype=entry
+            if href not in names: href=_url_unquote(href)  # e.g. "chapter%201.xhtml"
             if mtype and mtype not in ("application/xhtml+xml","text/html","text/x-oeb1-document"):
                 continue
             if not mtype and not re.search(r"\.(x?html?)$",href,re.I):
@@ -2756,6 +2802,7 @@ class ConvertWorker(QThread):
         _prevent_sleep()
         try:
             ok=fail=0; out_dir=self.odir or ""; n=len(self.files); created_files=[]
+            taken=set()  # v1.1.4: never overwrite an existing file or another result
             for i,path in enumerate(self.files):
                 self.sig_progress.emit(int((i/n)*95))
                 fname = os.path.basename(path)
@@ -2766,14 +2813,14 @@ class ConvertWorker(QThread):
                     d=self.odir if self.odir else str(Path(path).parent.resolve())
                     self.sig_file_progress.emit(20, fname)
                     if self.mode=="epub2txt":
-                        out_path=os.path.join(d,base+".txt")
                         res,ch=epub_to_text(path,self.opts)
+                        out_path=_free_path(os.path.join(d,base+".txt"),taken,keep_existing=True)
                         self.sig_file_progress.emit(70, fname)
                         enc=self.opts.get("encoding","utf-8")
                         with open(out_path,"w",encoding=enc,errors="replace") as f: f.write(res)
                         self.sig_log.emit(f"  → {os.path.basename(out_path)}  ({ch} ch)","ok")
                     else:
-                        out_path=os.path.join(d,base+".epub")
+                        out_path=_free_path(os.path.join(d,base+".epub"),taken,keep_existing=True)
                         file_opts=dict(self.opts); file_opts["encoding"], _ = alchemy_detect_encoding(path)
                         self.sig_file_progress.emit(30, fname)
                         ch=txt_to_epub(path,out_path,file_opts)
@@ -5424,10 +5471,12 @@ class TagEditorPanel(QWidget):
         label=labels.get(self._mode, self.tr('Remove Tag'))
         if not _dlg_question(self, self.tr('Confirm'), _tr_args(self.tr('Rename %1 file(s).\nContinue?'), len(self._targets))): return
         _glog(f"▶ running {label} — {len(self._targets)} item(s)")
-        undo_map=[(os.path.join(dp,new), os.path.join(dp,old)) for dp,old,new in self._targets]
-        success,errors=apply_renames(self._targets)
+        renamed=[]
+        success,errors=apply_renames(self._targets, renamed)
+        # v1.1.4: only files that were really renamed, last one first (names may follow each other)
+        undo_map=[(os.path.join(dp,new), os.path.join(dp,old)) for dp,old,new in reversed(renamed)]
         msg=_tr_args(self.tr('%1 file(s) %2 complete.'), success, label)
-        for dp,old,new in self._targets:
+        for dp,old,new in renamed:
             _glog(f"  ✅ {old}  →  {new}")
         if errors:
             for e in errors: _glog(f"  ❌ {e}")
@@ -5435,7 +5484,7 @@ class TagEditorPanel(QWidget):
         else: _dlg_info(self, self.tr('Done'), msg)
         _glog(f"  Done: {success} succeeded, {len(errors)} failed")
         if success > 0:
-            self._undo_data = undo_map[:success]
+            self._undo_data = undo_map
             self._btn_undo.setEnabled(True)
         self._status_lbl.setText(msg); self._targets=[]
         # v1.1.0 (라-B-1.5-B): clear in place + model refresh (keeps widget+panel ref aligned)
@@ -6067,6 +6116,7 @@ class TextFixerPanel(QWidget):
         self._undo_data = None
         self._last_original = ''
         self._loaded_path = None   # Original path saved when loaded from a file
+        self._fix_stale = False    # True = the running correction belongs to a text that is gone
         self._build()
 
     def _build(self):
@@ -6379,6 +6429,7 @@ class TextFixerPanel(QWidget):
         if text is None:
             _tr = self.tr('Cannot read file with supported encodings')
             _dlg_error(self, self.tr('Encoding Error'), f"{_tr}:\n{path}"); return
+        self._drop_result()  # v1.1.4: the previous result must not be saved under the new name
         self._input_edit.setPlainText(text)
         self._input_edit.verticalScrollBar().setValue(0)
         self._start_keep_top()  # Prevent async layout scroll-jump on large files
@@ -6396,6 +6447,17 @@ class TextFixerPanel(QWidget):
         else:
             self._lbl_status.setText(f'📂  {fname}  ({used_enc.upper()})')
             _glog(f"[Text Fixer] File loaded: {fname} ({used_enc})")
+
+    def _drop_result(self):
+        """Forget the previous correction, including one that is still running."""
+        self._fix_stale = self.is_busy()
+        self._output_edit.clear()
+        self._last_original = ''; self._undo_data = None
+        for btn in (self._btn_copy, self._btn_save, self._btn_undo): btn.setEnabled(False)
+        self._lbl_mid_fix.setText(self.tr('Merged lines: -'))
+        self._lbl_blank_fix.setText(self.tr('Blanks reduced: -'))
+        self._lbl_orig.setText(self.tr('Original lines: -'))
+        self._lbl_new.setText(self.tr('Fixed lines: -'))
 
     def _start_keep_top(self, edits=None):
         """Prevent scroll drift during async layout of large documents.
@@ -6444,6 +6506,7 @@ class TextFixerPanel(QWidget):
         text = self._input_edit.toPlainText()
         if not text.strip(): return
         self._last_original = text
+        self._fix_stale = False
         self._btn_run.setEnabled(False)
         self._lbl_status.setText(self.tr('✨  Fixing...'))
         # Initialize and show progress bar
@@ -6472,7 +6535,14 @@ class TextFixerPanel(QWidget):
         self._worker.progress.connect(self._progress_bar.setValue)
         self._worker.start()
 
+    def _ignore_stale(self) -> bool:
+        if not self._fix_stale: return False
+        self._fix_stale = False
+        self._btn_run.setEnabled(True); self._progress_bar.setVisible(False)
+        return True
+
     def _on_fix_done(self, result, fixed_mid, fixed_blank, orig, new):
+        if self._ignore_stale(): return
         self._output_edit.unlock_scroll()  # Unlock any prior scroll lock
         self._output_edit.setPlainText(result)
         for edit in (self._input_edit, self._output_edit):
@@ -6482,7 +6552,7 @@ class TextFixerPanel(QWidget):
             edit.verticalScrollBar().setValue(0)
         _orig = self._last_original
         def _do_highlight():
-            self._highlight_diff(_orig, result)
+            if self._last_original == _orig: self._highlight_diff(_orig, result)
         QTimer.singleShot(100, _do_highlight)
         self._start_keep_top()  # Prevent async layout scroll-jump in both panels
         self._lbl_mid_fix.setText(_tr_args(self.tr('Merged: %1 lines'), fixed_mid))
@@ -6662,6 +6732,7 @@ class TextFixerPanel(QWidget):
                 edit.ensureCursorVisible()
 
     def _on_fix_error(self, msg):
+        if self._ignore_stale(): return
         self._btn_run.setEnabled(True)
         self._progress_bar.setVisible(False)
         _dlg_error(self, self.tr('An error occurred'), msg)
@@ -6732,14 +6803,8 @@ class TextFixerPanel(QWidget):
 
     # ── Reset ─────────────────────────────────────────────────────────
     def clear_all(self):
-        self._input_edit.clear(); self._output_edit.clear()
-        self._last_original = ''; self._undo_data = None; self._loaded_path = None
-        self._btn_copy.setEnabled(False); self._btn_save.setEnabled(False)
-        self._btn_undo.setEnabled(False)
-        self._lbl_mid_fix.setText(self.tr('Merged lines: -'))
-        self._lbl_blank_fix.setText(self.tr('Blanks reduced: -'))
-        self._lbl_orig.setText(self.tr('Original lines: -'))
-        self._lbl_new.setText(self.tr('Fixed lines: -'))
+        self._drop_result()
+        self._input_edit.clear(); self._loaded_path = None
         self._lbl_status.setText(self.tr('Cleared'))
 
     # ── Undo ──────────────────────────────────────────────────────────
@@ -7290,11 +7355,12 @@ class BulkFixerWorker(QThread):
                 src_dir = os.path.dirname(src)
                 if not hasattr(self, '_common_base'):
                     dirs = [os.path.dirname(f) for f in self.files]
-                    self._common_base = os.path.commonpath(dirs) if dirs else src_dir
-                try:
+                    try: self._common_base = os.path.commonpath(dirs) if dirs else src_dir
+                    except ValueError: self._common_base = None  # files on different drives
+                if self._common_base:
                     rel = os.path.relpath(src_dir, self._common_base)
                     save_dir = os.path.join(self.out_dir, rel)
-                except ValueError:
+                else:
                     save_dir = self.out_dir
                 os.makedirs(save_dir, exist_ok=True)  # Only needed when reproducing structure
             else:
@@ -7309,6 +7375,8 @@ class BulkFixerWorker(QThread):
         # v1.0.6 Phase 2-a: 4 counters (ok: strict success / warn: encoding Tier 1/2 processed
         # / skip: encoding Tier 3 (original protected, skipped) / fail: I/O or other exception)
         ok = 0; warn = 0; skip = 0; fail = 0
+        # v1.1.4: files with the same name from different folders get a number, originals stay untouched
+        taken = {_path_key(f) for f in self.files}
         try:
             for idx, path in enumerate(self.files):
                 if self._abort: break
@@ -7343,6 +7411,7 @@ class BulkFixerWorker(QThread):
                                 failures=failures,
                                 total_failures=total_failures,
                                 action_taken='skipped',
+                                taken=taken,
                             )
                             report_info = (f", report: {os.path.basename(report_path)}"
                                            if report_path else "")
@@ -7361,6 +7430,7 @@ class BulkFixerWorker(QThread):
                                 failures=failures,
                                 total_failures=total_failures,
                                 action_taken='processed',
+                                taken=taken,
                             )
                             report_info = (f", report: {os.path.basename(report_path)}"
                                            if report_path else "")
@@ -7383,6 +7453,7 @@ class BulkFixerWorker(QThread):
                     fixed, _, _ = self._fix_text(text, _progress_cb, chunk)
                     self.sig_file_progress.emit(85, fname)
                     # Save
+                    save_path = _free_path(save_path, taken)
                     with open(save_path, 'w', encoding='utf-8') as f: f.write(fixed)
                     self.sig_file_progress.emit(100, fname)
 

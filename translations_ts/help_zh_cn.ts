@@ -507,8 +507,8 @@
     </message>
     <message>
         <location filename="../fns_help.py" line="290" />
-        <source>Only TXT files are supported. Convert DOCX, PDF, etc. to TXT with Text Converter first.</source>
-        <translation>仅支持TXT文件。请先用Text Converter将DOCX、PDF等格式转换为TXT后再使用。</translation>
+        <source>Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.</source>
+        <translation>仅支持TXT文件。请先用Text Merger将DOCX、PDF等格式保存为TXT后再使用。</translation>
     </message>
     <message>
         <location filename="../fns_help.py" line="292" />

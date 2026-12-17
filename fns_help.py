@@ -287,7 +287,7 @@ class HelpDialog(QDialog):
               ('step', tr('<b>Click <code>[▶ Start batch fix]</code></b> — Progress is shown during processing; a summary of successes and failures is displayed on completion.')),
               ('tip', tr('Click any file in the list to preview the corrected result in the preview panel on the right.')),
               ('tip', tr('The default output folder is <code>Output/</code>. You can change it globally in ⚙ Settings or per-tab individually. The folder opens automatically after saving.')),
-              ('warn', tr('Only TXT files are supported. Convert DOCX, PDF, etc. to TXT with Text Converter first.')),
+              ('warn', tr('Only TXT files are supported. Save DOCX, PDF, etc. as TXT with Text Merger first.')),
               ('divider',),
               ('note', tr('<b>Automatic corruption tiering</b> — Bulk Fixer classifies partially corrupted files into three tiers based on damage severity:<br>• <b>Tier 1</b> (1–500 damaged chars): Fixed + report generated<br>• <b>Tier 2</b> (501–5,000 damaged chars): Fixed + report generated (review recommended)<br>• <b>Tier 3</b> (5,001+ damaged chars): <b>Automatically skipped (original preserved)</b> + report only')),
               ('tip', tr('Reports are created next to the fixed output as <code>{original_filename}.encoding_report.txt</code>, detailing damaged line/column positions for up to 5,000 entries.')),
