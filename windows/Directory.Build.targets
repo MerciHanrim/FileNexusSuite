@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- Packages with .NET inside: the web runtime is not needed, so it is not downloaded either. -->
+  <Target Name="NoWebRuntime" BeforeTargets="ProcessFrameworkReferences">
+    <ItemGroup>
+      <KnownFrameworkReference Remove="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+  </Target>
+
+</Project>

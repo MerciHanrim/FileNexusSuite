@@ -1,0 +1,28 @@
+<UserControl x:Class="FileNexus.App.FixRules"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Focusable="False">
+  <StackPanel>
+    <TextBlock x:Name="PresetTitle" Style="{StaticResource Heading}"/>
+    <local:Choice x:Name="Preset" Style="{StaticResource Segments}"/>
+    <TextBlock x:Name="LanguageTitle" Style="{StaticResource Heading}" Margin="0,16,0,8"/>
+    <local:Choice x:Name="LanguageBox" Style="{StaticResource Segments}"/>
+    <TextBlock x:Name="OptionsTitle" Style="{StaticResource Heading}" Margin="0,16,0,2"/>
+    <CheckBox x:Name="Join" Style="{StaticResource Switch}"/>
+    <CheckBox x:Name="Space" Style="{StaticResource Switch}"/>
+    <Grid>
+      <CheckBox x:Name="Collapse" Style="{StaticResource Switch}"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,48,0" IsEnabled="{Binding IsChecked, ElementName=Collapse}">
+        <local:NumberBox x:Name="BlankCount" Width="66" Minimum="1" Maximum="10"/>
+        <TextBlock x:Name="BlankUnit" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+      </StackPanel>
+    </Grid>
+    <Grid>
+      <CheckBox x:Name="Split" Style="{StaticResource Switch}"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,48,0" IsEnabled="{Binding IsChecked, ElementName=Split}">
+        <local:NumberBox x:Name="SplitLength" Width="66" Minimum="30" Maximum="300"/>
+        <TextBlock x:Name="SplitUnit" Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,43 @@
+<UserControl x:Class="FileNexus.App.MergePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <UserControl.Resources>
+    <!-- Last column of the list: encoding or format, and how sure the detection is -->
+    <DataTemplate x:Key="FileKind">
+      <DockPanel Margin="8,0,16,0" Background="Transparent" ToolTip="{Binding Tip}">
+        <Ellipse Width="8" Height="8" Fill="{Binding Color}" VerticalAlignment="Center"/>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Confidence}" FontSize="12" VerticalAlignment="Center">
+          <TextBlock.Style>
+            <Style TargetType="TextBlock">
+              <Setter Property="Foreground" Value="{DynamicResource Muted}"/>
+              <Style.Triggers><DataTrigger Binding="{Binding Doubtful}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Caution}"/></DataTrigger></Style.Triggers>
+            </Style>
+          </TextBlock.Style>
+        </TextBlock>
+        <TextBlock Text="{Binding Kind}" FontSize="12" Margin="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+  <DockPanel>
+    <local:RunBar x:Name="Run" DockPanel.Dock="Bottom" Started="Start" Stopped="Stop" Undone="Undo"/>
+    <Grid Margin="26,0,15,18">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition Width="323"/></Grid.ColumnDefinitions>
+      <local:FileCard x:Name="Files" FilesWanted="PickFiles" FolderWanted="PickFolder" RowsChanged="ListChanged"/>
+      <ScrollViewer Grid.Column="2" Style="{StaticResource HintScroll}">
+        <StackPanel Width="312" HorizontalAlignment="Left" Margin="0,2,0,0">
+          <TextBlock x:Name="FolderTitle" Style="{StaticResource Heading}"/>
+          <local:FolderBox x:Name="Folder"/>
+          <TextBlock x:Name="EncodingTitle" Style="{StaticResource Heading}" Margin="0,22,0,8"/>
+          <ComboBox x:Name="EncodingBox" Height="36" SelectionChanged="EncodingChanged"/>
+          <DockPanel x:Name="Advice" Margin="2,4,0,0" LastChildFill="False">
+            <TextBlock x:Name="Hint" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+            <Button x:Name="Apply" Style="{StaticResource Quiet}" Foreground="{DynamicResource Accent}" Height="28" Click="ApplyRecommendation"/>
+          </DockPanel>
+          <TextBlock x:Name="OptionsTitle" Style="{StaticResource Heading}" Margin="0,22,0,2"/>
+          <CheckBox x:Name="Separator" Style="{StaticResource Switch}"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>

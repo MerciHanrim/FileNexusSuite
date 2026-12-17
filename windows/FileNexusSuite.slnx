@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileNexus.App/FileNexus.App.csproj" />
+    <Project Path="src/FileNexus.Core/FileNexus.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FileNexus.Core.Tests/FileNexus.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FileNexus.Compare/FileNexus.Compare.csproj" />
+  </Folder>
+</Solution>

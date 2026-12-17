@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <!-- source of app.ico; sizes up to 32 px use a stroke width of 27 -->
+  <defs><linearGradient id="b" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="90" y2="234"><stop stop-color="#5C8CF2"/><stop offset="1" stop-color="#2850BE"/></linearGradient></defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#b)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" stroke="#FFF" stroke-opacity=".15" stroke-width="3"/>
+  <path d="M106,84 L60,84 L60,176 M60,131 L98,131 M140,176 L140,84 L196,176 L196,84" stroke="#FFF" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

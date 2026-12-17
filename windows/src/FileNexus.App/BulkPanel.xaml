@@ -1,0 +1,25 @@
+<UserControl x:Class="FileNexus.App.BulkPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <DockPanel>
+    <local:RunBar x:Name="Run" DockPanel.Dock="Bottom" Started="Start" Stopped="Stop"/>
+    <Grid Margin="26,0,15,18">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition Width="323"/></Grid.ColumnDefinitions>
+
+      <local:FileCard x:Name="Files" FilesWanted="PickFiles" FolderWanted="PickFolder" RowsChanged="ListChanged" SelectionChanged="SelectionMoved"/>
+
+      <!-- Options. The column is wider than they are, for the scroll bar -->
+      <ScrollViewer Grid.Column="2" local:Fill.MinHeight="590" Style="{StaticResource HintScroll}">
+        <DockPanel Width="312" HorizontalAlignment="Left">
+          <local:FixRules x:Name="Options" DockPanel.Dock="Top" Margin="0,2,0,0"/>
+          <TextBlock x:Name="SaveTitle" DockPanel.Dock="Top" Style="{StaticResource Heading}" Margin="0,16,0,8"/>
+          <local:FolderBox x:Name="Folder" DockPanel.Dock="Top" Changed="FolderChanged"/>
+          <CheckBox x:Name="KeepFolders" DockPanel.Dock="Top" Style="{StaticResource Switch}" Margin="0,4,0,0"/>
+          <TextBlock x:Name="PreviewTitle" DockPanel.Dock="Top" Style="{StaticResource Heading}" Margin="0,14,0,8"/>
+          <local:TextPane x:Name="Preview" IsReadOnly="True"/>
+        </DockPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>

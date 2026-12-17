@@ -1,195 +1,118 @@
 <div align="center">
 
+<img src="./docs/images/icon.png" width="88" alt="">
+
 # File Nexus Suite
 
-**Integrated File Utility**
+**Merge, convert, tidy up and rename files, all in one window.**
 
-Text merging · EPUB conversion · Filename tag editing · Batch renaming · Line-break correction
+![Windows](https://img.shields.io/badge/Windows-native-2F5FD0)
+![C#](https://img.shields.io/badge/C%23-.NET%2010-2F5FD0)
+[![License](https://img.shields.io/badge/license-MIT-2F5FD0)](./LICENSE)
 
-<br>
+**English** · [한국어](./README_KO.md) · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-![version](https://img.shields.io/badge/version-1.1.4-7B6FA3?style=flat-square)
-![python](https://img.shields.io/badge/python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
-![PySide6](https://img.shields.io/badge/PySide6-Qt_6-41CD52?style=flat-square&logo=qt&logoColor=white)
-![platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D4?style=flat-square&logo=windows&logoColor=white)
-[![CI](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/ci.yml)
-[![Build](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/MerciHanrim/FileNexusSuite/actions/workflows/build.yml)
-![tests](https://img.shields.io/badge/tests-519%20passing-97CA00?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-97CA00?style=flat-square)
-![AI](https://img.shields.io/badge/AI_pair_programming-Claude-CC785C?style=flat-square)
-
-<br>
-
-**English** | [한국어](./README_KO.md)
-
-<br>
-
-[![Download Latest Release](https://img.shields.io/badge/⬇%20Download%20Latest%20Release-CC785C?style=for-the-badge&logoColor=white)](https://github.com/MerciHanrim/FileNexusSuite/releases/latest)
-
-[Report Bug](https://github.com/MerciHanrim/FileNexusSuite/issues) · [Request Feature](https://github.com/MerciHanrim/FileNexusSuite/issues)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/en/bulk-fixer-dark.png">
+  <img src="./docs/images/en/bulk-fixer.png" width="860" alt="Bulk Fixer with seven corrected files, the options and a preview">
+</picture>
 
 </div>
 
----
+File Nexus Suite is a Windows app for people who work with many text files: manuscripts, notes, subtitles, scans, e-books. It does six jobs that usually take six programs, and it does them on your own computer. Nothing is uploaded.
 
-## About
+## Download
 
-File Nexus Suite integrates everyday file tasks into a single Windows desktop application — text merging, EPUB conversion, filename tag editing, batch renaming, and line-break correction — **six core features with a consistent UI**.
+Get the newest version from the [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases/latest) page. There are two forms for 64-bit Windows 10 and 11, and nothing else has to be installed for either:
 
-This project was developed with **AI pair programming (Claude)**. The full source code is published in this repository for open review and study.
+| File | For whom |
+|---|---|
+| `FileNexusSuite_…_setup.exe` | Installs the app for your user account and adds it to the Start menu. No administrator rights needed |
+| `FileNexusSuite_…_portable.zip` | Unpack it and start `FileNexusSuite.exe`, also from a USB drive. Settings and results stay in its folder |
 
-> 📖 For project origin, design philosophy, and safety architecture, see [docs/STORY.md](docs/STORY.md) *(English & Korean)*.
+The installed app saves to `Documents\File Nexus Suite` unless you choose another folder. Uninstalling it leaves your results where they are.
 
----
+> [!NOTE]
+> **Windows may show "Windows protected your PC" at the first start.** File Nexus Suite is a small free project without a code signing certificate, so Windows does not know who made it. The message does not mean that something harmful was found.
+>
+> If you downloaded the file from the page above, choose **More info** and then **Run anyway**. To be sure that it is the original, compare its SHA-256 value with the one on that page: `Get-FileHash <file>` in PowerShell shows it. The complete source code is in this repository.
 
-## Highlights
+## What it does
 
-- 🗂️ **6 Integrated Tabs** — Six core tools in one window with a consistent UI
-- 🛡️ **Safe by Design** — Preview + undo + numbered results instead of overwriting same-name files when converting or bulk fixing + automatic tiered handling of partially corrupted files
-- 🌐 **5 Languages** — 한국어 · English · 日本語 · 简体中文 · 繁體中文 (auto-detected from OS)
-- 📄 **HWPX Support** — Read Korea's standard document format directly in Text Merger
+| | |
+|---|---|
+| **Text Merger** | Joins many files into one text |
+| **Text Converter** | Turns TXT into EPUB, and EPUB back into TXT |
+| **Text Fixer** | Repairs broken lines in one text and shows every change |
+| **Bulk Fixer** | Repairs broken lines in many files at once |
+| **Tag Editor** | Adds or removes `[tags]` in file names |
+| **Batch Renamer** | Renames and numbers folders and files by a rule |
 
----
+## Text Merger
 
-## Features
+Drop in files in any order, arrange them and save one text. It reads TXT, Markdown, CSV, HTML and other text files as well as DOCX, PDF, XLSX and HWPX. The encoding of every file is detected and shown before you merge.
 
-### 📋 Text Merger
-Merge multiple files (TXT, MD, CSV, JSON, DOCX, PDF, XLSX, **HWPX**) into a single text file. Supports customizable separators, auto encoding detection, and smart save-encoding recommendation.
+<p align="center"><img src="./docs/images/en/text-merger.png" width="800" alt="Text Merger with eight files and their encodings"></p>
 
-### 🔄 Text Converter
-Convert between TXT and EPUB formats. Create e-books from text manuscripts or extract text from EPUBs for editing. If a file with the same name already exists, the result is numbered, such as `name (2)`, instead of overwriting it.
+## Text Converter
 
-### 🏷️ Tag Editor
-Batch add/remove `[tag]` patterns from filenames. Add several comma-separated tags at once, or replace existing tags with new ones. Includes a leading-zero removal mode.
+Make an e-book from a text file, with a title, an author and chapters split by separator lines or blank lines. Choose an image and it becomes the cover. The other direction works too, and can save the images of the book next to the text. Every file shows its own progress and result.
 
-### 📁 Batch Renamer
-Rename folders and files in bulk using smart number extraction or sequential numbering.
+<p align="center"><img src="./docs/images/en/text-converter.png" width="800" alt="Text Converter after converting seven files to EPUB"></p>
 
-### ✦ Text Fixer
-Fix broken line breaks in OCR'd or extracted text. Intelligent paragraph reconstruction with Korean/English mode and visual diff highlighting.
+## Text Fixer and Bulk Fixer
 
-### ✦ Bulk Fixer
-Apply Text Fixer's logic to multiple files at once. Can preserve the folder structure, and keeps same-name files from different folders by numbering them.
+Text copied from a PDF or an old document often breaks in the middle of a sentence. The fixers join those lines, reduce extra blank lines and split paragraphs that are too long. There are presets for documents and for novels, and rules for Korean and for English.
 
----
+Use Text Fixer to compare one text before and after, and Bulk Fixer for a whole folder. The corrected texts are saved as new files, and **Continue with…** opens them in the next function, for example to merge them.
 
-## 🎨 Screenshots
+<p align="center"><img src="./docs/images/en/text-fixer.png" width="800" alt="Text Fixer showing the original and the fixed text side by side with the changes marked"></p>
 
-<div align="center">
+## Tag Editor
 
-| Text Merger | Text Fixer | Bulk Fixer |
-|:---:|:---:|:---:|
-| ![Text Merger](https://github.com/user-attachments/assets/f4792f57-6162-470a-8a1a-6137225ede5c) | ![Text Fixer](https://github.com/user-attachments/assets/16c2b9c2-e7b3-4343-86dc-691a8007d0c9) | ![Bulk Fixer](https://github.com/user-attachments/assets/00e042fd-9703-4fa7-b6ea-53fc7efc38d1) |
+Add tags, remove them or replace old ones with new ones. The new names appear next to the old ones while you type, so you see the result before anything is renamed.
 
-</div>
+<p align="center"><img src="./docs/images/en/tag-editor.png" width="800" alt="Tag Editor showing the old and new file names side by side"></p>
 
----
+## Batch Renamer
 
-## Installation
+Give photos the name of their folder and a number, or rename the folders themselves. Names that would collide are marked in red, and nothing is renamed until they are solved.
 
-### Download Executable (End Users)
+<p align="center"><img src="./docs/images/en/batch-renamer.png" width="800" alt="Batch Renamer numbering photos by the name of their folder"></p>
 
-Download the latest Windows executable from the [**Releases**](https://github.com/MerciHanrim/FileNexusSuite/releases) page.
+## Made to be safe
 
-### Run from Source (Developers)
+- **Your files stay on your computer.** The app does not use the network.
+- **Merging, converting and correcting create new files.** If a file with the same name exists, you are asked first.
+- **Renaming can be undone**, also when you stopped it halfway.
+- **Damaged files are reported**, not silently changed.
 
-```bash
-# Clone the repository
-git clone https://github.com/MerciHanrim/FileNexusSuite.git
-cd FileNexusSuite
+## Languages and themes
 
-# Install dependencies (requirements.txt recommended)
-pip install -r requirements.txt
+The app speaks English, Korean, Japanese, Simplified Chinese and Traditional Chinese. It comes in light and dark and can follow the setting of Windows. The shortcuts can be changed.
 
-# Run
-python FileNexusSuite.py
+## Building from source
+
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```powershell
+cd windows
+dotnet run -c Release --project src/FileNexus.App
 ```
 
-### Uninstallation
+Tests, the structure of the code and everything that differs from v1 are described in [windows/README.md](./windows/README.md).
 
-This is a fully portable application — no installer, no registry entries, no system file modifications.
+## In this repository
 
-Delete the `FileNexusSuite` folder. All settings (`FileNexusSuite.json`), output files (`Output/`), and application data are stored in the same folder.
+| Folder | Version | Status |
+|---|---|---|
+| [`windows/`](./windows) | v2, native Windows app in C# and WPF | Current version |
+| [`python/`](./python) | v1.1.4, Python and PySide6 | Finished, no further development |
 
----
-
-## Tech Stack
-
-| Category | Technology |
-|---|---|
-| Language | Python 3.10+ |
-| GUI Framework | PySide6 (Qt 6) |
-| File Format Support | chardet, python-docx, pdfplumber, openpyxl, python-hwpx |
-| Build | PyInstaller (Windows executable) |
-| AI Collaboration | Anthropic Claude |
-
----
-
-## Themes & Languages
-
-<details>
-<summary><strong>🎨 9 Themes + Auto Mode</strong></summary>
-
-<br>
-
-| Theme | Mood |
-|---|---|
-| **Light** | Clean, bright |
-| **Dark** | Deep, focused |
-| **Sakura** | Cherry blossom |
-| **Choco** | Warm cacao, antique bronze |
-| **Mint** | Fresh, natural |
-| **Ocean** | Cool blue |
-| **Sand** | Desert warm |
-| **Honey** | Golden amber |
-| **Lavender** | Soft purple |
-| **Auto** | Follows OS dark mode |
-
-</details>
-
-<details>
-<summary><strong>🌐 5 Supported Languages</strong></summary>
-
-<br>
-
-- 🇰🇷 한국어 (Korean)
-- 🇺🇸 English
-- 🇯🇵 日本語 (Japanese)
-- 🇨🇳 简体中文 (Simplified Chinese)
-- 🇹🇼 繁體中文 (Traditional Chinese)
-
-Language is auto-detected from OS settings on first launch and can be changed anytime in Settings.
-
-</details>
-
----
+More to read: [how the project began](./python/docs/STORY.md) · [changes in v2](./windows/CHANGELOG.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
 
 ## License
 
-This software is distributed under the **MIT License**. Free to use, modify, redistribute, and sell, provided that the copyright notice is retained.
+[MIT License](./LICENSE). Copyright © 2026 Hanrim
 
-Originally built as a personal tool, now released under MIT in the hope it may help others with similar workflows.
-
-Open-source libraries used:
-- Python (PSF License 2.0)
-- PySide6 (LGPL-3.0)
-- chardet (LGPL-2.1)
-- python-docx, pdfplumber, openpyxl, python-hwpx (MIT)
-
-Full license information is available in the app at **[Settings → License]**, and also in the [`LICENSE`](./LICENSE) file in the repository root.
-
-Copyright © 2026 Hanrim
-
----
-
-## Feedback
-
-Issues, feedback, and feature requests are welcome in any of the 5 supported languages — 한국어 / English / 日本語 / 中文 (简体·繁體).
-
----
-
-## Author
-
-**Hanrim** — [@MerciHanrim](https://github.com/MerciHanrim)
-
-Product planning · UX design · Quality management · AI direction · Release management
+The app is built with .NET, AvalonEdit, PdfPig and UTF.Unknown, and its installer with Inno Setup. Their licenses are in the [third-party notices](./windows/THIRD-PARTY-NOTICES.md) and in the app under **Settings → License**.

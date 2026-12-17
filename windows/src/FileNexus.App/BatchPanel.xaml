@@ -1,0 +1,102 @@
+<UserControl x:Class="FileNexus.App.BatchPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <DockPanel>
+    <local:RunBar x:Name="Run" DockPanel.Dock="Bottom" Started="Start" Stopped="Stop" Undone="Undo"/>
+    <local:Choice x:Name="ModeBox" DockPanel.Dock="Top" Style="{StaticResource Segments}" HorizontalAlignment="Left" MinWidth="340" Margin="26,2,26,14" SelectionChanged="ChoiceChanged"/>
+    <Grid Margin="26,0,15,18">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition Width="323"/></Grid.ColumnDefinitions>
+
+      <local:Card x:Name="Zone" Style="{StaticResource Card}" Padding="0">
+        <Grid>
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Height="50" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" Padding="8,0">
+              <DockPanel LastChildFill="False">
+                <Button x:Name="AddFolder" Height="34" Padding="12,0" BorderThickness="1" local:Icon.Kind="folder_line" Click="AddFolderClick"/>
+                <Button x:Name="DeleteAll" DockPanel.Dock="Right" Style="{StaticResource Quiet}" local:Icon.Kind="trash_line" Click="DeleteAllClick"/>
+                <TextBlock x:Name="Count" DockPanel.Dock="Right" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+              </DockPanel>
+            </Border>
+            <local:GroupTable x:Name="Table" EmptyClick="PickFolder"/>
+          </DockPanel>
+          <ContentControl Style="{StaticResource DropCover}"/>
+        </Grid>
+      </local:Card>
+
+      <ScrollViewer Grid.Column="2" Style="{StaticResource HintScroll}">
+        <StackPanel x:Name="Options" Width="312" HorizontalAlignment="Left" Margin="0,2,0,0">
+          <StackPanel x:Name="FolderOptions">
+            <TextBlock x:Name="MethodTitle" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+            <local:Choice x:Name="MethodBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+            <StackPanel x:Name="SmartOptions">
+              <TextBlock Margin="1,8,0,18" FontSize="12" LineHeight="19" Foreground="{DynamicResource Muted}"><Run>Project 2-2  →  02-2</Run><LineBreak/><Run>Volume3-1ch  →  03-1ch</Run></TextBlock>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock x:Name="SmartPrefixLabel" Style="{StaticResource Heading}"/>
+                  <TextBox x:Name="SmartPrefix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock x:Name="SmartSuffixLabel" Style="{StaticResource Heading}"/>
+                  <TextBox x:Name="SmartSuffix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock x:Name="CommonTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+              <local:Choice x:Name="CommonBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+              <TextBox x:Name="CommonField" Style="{StaticResource Field}" Margin="0,8,0,0" TextChanged="OptionChanged"/>
+            </StackPanel>
+            <StackPanel x:Name="SequentialOptions" Margin="0,18,0,0" Visibility="Collapsed">
+              <DockPanel>
+                <local:Choice x:Name="FolderStart" DockPanel.Dock="Right" Width="132" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+                <TextBlock x:Name="FolderStartLabel" VerticalAlignment="Center"/>
+              </DockPanel>
+              <TextBlock x:Name="FolderDigitsTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+              <local:Choice x:Name="FolderDigits" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+              <TextBlock x:Name="ResetTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+              <local:Choice x:Name="ResetBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+              <Border Height="18"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock x:Name="SeqPrefixLabel" Style="{StaticResource Heading}"/>
+                  <TextBox x:Name="SeqPrefix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock x:Name="SeqSuffixLabel" Style="{StaticResource Heading}"/>
+                  <TextBox x:Name="SeqSuffix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock x:Name="NameTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+              <local:Choice x:Name="NameBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+              <DockPanel x:Name="SeqSeparatorRow" Margin="0,8,0,0">
+                <TextBox x:Name="SeqSeparator" DockPanel.Dock="Right" Width="132" Style="{StaticResource Field}" TextAlignment="Center" Text="_" TextChanged="OptionChanged"/>
+                <TextBlock x:Name="SeqSeparatorLabel" VerticalAlignment="Center"/>
+              </DockPanel>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel x:Name="FileOptions" Visibility="Collapsed">
+            <TextBlock x:Name="PrefixTitle" Style="{StaticResource Heading}" Margin="0,0,0,8"/>
+            <local:Choice x:Name="PrefixBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+            <TextBox x:Name="PrefixField" Style="{StaticResource Field}" Margin="0,8,0,0" TextChanged="OptionChanged"/>
+            <Border Height="18"/>
+            <DockPanel>
+                <local:Choice x:Name="FileStart" DockPanel.Dock="Right" Width="132" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+                <TextBlock x:Name="FileStartLabel" VerticalAlignment="Center"/>
+              </DockPanel>
+            <DockPanel Margin="0,8,0,0">
+                <TextBox x:Name="FileSeparator" DockPanel.Dock="Right" Width="132" Style="{StaticResource Field}" TextAlignment="Center" Text="-" TextChanged="OptionChanged"/>
+                <TextBlock x:Name="FileSeparatorLabel" VerticalAlignment="Center"/>
+              </DockPanel>
+            <TextBlock x:Name="FileDigitsTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+            <local:Choice x:Name="FileDigits" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+            <TextBlock x:Name="FilterTitle" Style="{StaticResource Heading}" Margin="0,18,0,8"/>
+            <local:Choice x:Name="FilterBox" Style="{StaticResource Segments}" SelectionChanged="ChoiceChanged"/>
+            <TextBox x:Name="FilterField" Style="{StaticResource Field}" Margin="0,8,0,0" TextChanged="OptionChanged"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>
