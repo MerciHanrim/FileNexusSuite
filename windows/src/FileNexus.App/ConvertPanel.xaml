@@ -1,0 +1,86 @@
+<UserControl x:Class="FileNexus.App.ConvertPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,8,0,8">
+      <RadioButton x:Name="ToEpub" GroupName="ConvertMode" Style="{StaticResource ModeTab}" Content="TXT → EPUB" IsChecked="True" Checked="ModeChecked"/>
+      <RadioButton x:Name="ToText" GroupName="ConvertMode" Style="{StaticResource ModeTab}" Content="EPUB → TXT" Checked="ModeChecked"/>
+    </StackPanel>
+    <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Border}"/>
+
+    <Grid Margin="14,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="5*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="4*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Left: file list -->
+      <DockPanel>
+        <Button x:Name="Zone" DockPanel.Dock="Top" Style="{StaticResource DropZone}" Click="AddFilesClick"/>
+        <DockPanel DockPanel.Dock="Top" Margin="0,8" LastChildFill="False">
+          <Button x:Name="AddFiles" Style="{StaticResource Primary}" local:Icon.Kind="document" Click="AddFilesClick"/>
+          <Button x:Name="DeleteAll" DockPanel.Dock="Right" local:Icon.Kind="trash" Click="DeleteAllClick"/>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" LastChildFill="False">
+          <Button x:Name="DeleteButton" local:Icon.Kind="trash" Click="DeleteSelected"/>
+          <Button x:Name="Up" local:Icon.Kind="arrow_up" Margin="6,0,0,0" Click="UpClick"/>
+          <Button x:Name="Down" local:Icon.Kind="arrow_down" Margin="6,0,0,0" Click="DownClick"/>
+          <TextBlock x:Name="Count" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+        </DockPanel>
+        <local:FileTable x:Name="Files" RowsChanged="ShowCount" DeletePressed="DeleteSelected"/>
+      </DockPanel>
+
+      <!-- Right: options and actions -->
+      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel>
+          <StackPanel x:Name="BookOptions">
+            <TextBlock x:Name="BookTitle" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock x:Name="TitleLabel" Margin="0,0,0,4" Foreground="{DynamicResource Muted}"/>
+                <TextBox x:Name="TitleField" Style="{StaticResource Field}"/>
+                <TextBlock x:Name="AuthorLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                <TextBox x:Name="AuthorField" Style="{StaticResource Field}"/>
+                <TextBlock x:Name="LanguageLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                <ComboBox x:Name="LanguageBox"/>
+                <TextBlock x:Name="ChapterLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                <ComboBox x:Name="ChapterBox"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <StackPanel x:Name="TextOptions" Visibility="Collapsed">
+            <TextBlock x:Name="TextTitle" Style="{StaticResource CardTitle}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <CheckBox x:Name="Separator" HorizontalAlignment="Left"/>
+                <CheckBox x:Name="Titles" HorizontalAlignment="Left" Margin="0,10"/>
+                <CheckBox x:Name="Trim" HorizontalAlignment="Left"/>
+                <DockPanel Margin="0,14,0,0">
+                  <TextBlock x:Name="EncodingLabel" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Muted}"/>
+                  <ComboBox x:Name="EncodingBox" Width="150" HorizontalAlignment="Left"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <TextBlock x:Name="FolderTitle" Style="{StaticResource CardTitle}" Margin="16,16,0,4"/>
+          <Border Style="{StaticResource Card}">
+            <DockPanel>
+              <Button x:Name="OpenFolder" DockPanel.Dock="Right" Width="40" Padding="0" Margin="6,0,0,0" Click="OpenFolderClick">
+                <local:Icon Kind="folder_open" Width="18" Height="18" Foreground="{DynamicResource Accent}"/>
+              </Button>
+              <Button x:Name="Browse" DockPanel.Dock="Right" Style="{StaticResource Primary}" local:Icon.Kind="folder" Margin="6,0,0,0" Click="BrowseClick"/>
+              <TextBox x:Name="FolderField" Style="{StaticResource Field}"/>
+            </DockPanel>
+          </Border>
+
+          <Button x:Name="Convert" Style="{StaticResource Primary}" Height="50" Margin="0,16,0,0" FontWeight="Bold" local:Icon.Kind="refresh" Click="ConvertClick"/>
+          <Button x:Name="Undo" Height="44" Margin="0,10,0,0" IsEnabled="False" Click="UndoClick"/>
+          <ProgressBar x:Name="Bar" Margin="0,12,0,0" Visibility="Hidden"/>
+          <TextBlock x:Name="Status" Margin="0,10,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>

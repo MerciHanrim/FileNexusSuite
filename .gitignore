@@ -1,0 +1,8 @@
+# python/ and windows/ have their own .gitignore
+.pytest_cache/
+.vscode/
+.idea/
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+*.zip

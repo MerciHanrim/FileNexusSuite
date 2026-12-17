@@ -1,0 +1,87 @@
+<UserControl x:Class="FileNexus.App.FixerPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <ScrollViewer local:Fill.MinHeight="540" VerticalScrollBarVisibility="Auto" Focusable="False">
+    <Border Padding="14,12">
+      <DockPanel>
+        <!-- Drop zone and options -->
+        <Grid DockPanel.Dock="Top">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition MinWidth="200"/><ColumnDefinition Width="12"/><ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Button x:Name="Zone" Style="{StaticResource DropZone}" Height="Auto" local:Icon.Kind="document_line" Click="OpenClick"/>
+          <local:FixOptions x:Name="Options" Grid.Column="2"/>
+        </Grid>
+
+        <!-- Actions -->
+        <DockPanel DockPanel.Dock="Top" Margin="0,10,0,4" LastChildFill="False">
+          <Button x:Name="Open" local:Icon.Kind="folder_open" Click="OpenClick"/>
+          <Button x:Name="Fix" Style="{StaticResource Primary}" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="refresh" Click="FixClick"/>
+          <Button x:Name="Undo" Margin="8,0,0,0" IsEnabled="False" Click="UndoClick"/>
+          <Button x:Name="CopyButton" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="clipboard_line" Click="CopyClick"/>
+          <Button x:Name="Save" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="save" Click="SaveClick"/>
+          <Button x:Name="SaveMore" Margin="3,0,0,0" Padding="8,0" IsEnabled="False" Content="▾" Click="SaveMoreClick">
+            <Button.ContextMenu>
+              <ContextMenu Placement="Bottom">
+                <MenuItem x:Name="SaveBeside" Click="SaveBesideClick"/>
+                <MenuItem x:Name="SaveAs" Click="SaveAsClick"/>
+              </ContextMenu>
+            </Button.ContextMenu>
+          </Button>
+          <Button x:Name="Clear" Margin="8,0,0,0" local:Icon.Kind="trash" Click="ClearClick"/>
+          <Button x:Name="FindButton" DockPanel.Dock="Right" Style="{StaticResource IconOnly}" Height="36" local:Icon.Kind="magnifier" ToolTip="Ctrl+F" Click="FindClick"/>
+        </DockPanel>
+        <ProgressBar x:Name="Bar" DockPanel.Dock="Top" Visibility="Hidden"/>
+
+        <!-- Figures and status -->
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" TextElement.FontSize="12">
+          <StackPanel Orientation="Horizontal" TextElement.Foreground="{DynamicResource Muted}">
+            <TextBlock x:Name="JoinedCount"/>
+            <TextBlock x:Name="BlanksCount" Margin="16,0,0,0"/>
+            <TextBlock x:Name="OriginalCount" Margin="16,0,0,0"/>
+            <TextBlock x:Name="ResultCount" Margin="16,0,0,0"/>
+          </StackPanel>
+          <TextBlock x:Name="Status" Margin="16,0,0,0" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+
+        <!-- Changes -->
+        <DockPanel x:Name="ChangeBar" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="PreviousChange" Height="28" Padding="10,0" FontSize="12" Click="PreviousChangeClick"/>
+            <TextBlock x:Name="ChangePosition" MinWidth="80" TextAlignment="Center" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Muted}"/>
+            <Button x:Name="NextChange" Height="28" Padding="10,0" FontSize="12" Click="NextChangeClick"/>
+          </StackPanel>
+          <WrapPanel VerticalAlignment="Center" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource Muted}">
+            <Border x:Name="JoinedColor" Width="14" Height="14" CornerRadius="3"/><TextBlock x:Name="JoinedLegend" Margin="5,0,14,0"/>
+            <Border x:Name="RemovedColor" Width="14" Height="14" CornerRadius="3"/><TextBlock x:Name="RemovedLegend" Margin="5,0,14,0"/>
+            <Border x:Name="AddedColor" Width="14" Height="14" CornerRadius="3"/><TextBlock x:Name="AddedLegend" Margin="5,0,0,0"/>
+          </WrapPanel>
+        </DockPanel>
+
+        <!-- Search -->
+        <DockPanel x:Name="SearchBar" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+          <Button x:Name="CloseSearch" DockPanel.Dock="Right" Height="30" Padding="10,0" Margin="6,0,0,0" Content="✕" Click="CloseSearchClick"/>
+          <Button x:Name="NextMatch" DockPanel.Dock="Right" Height="30" Padding="10,0" Margin="6,0,0,0" FontSize="12" Click="NextMatchClick"/>
+          <Button x:Name="PreviousMatch" DockPanel.Dock="Right" Height="30" Padding="10,0" FontSize="12" Click="PreviousMatchClick"/>
+          <TextBlock x:Name="MatchCount" DockPanel.Dock="Right" MinWidth="80" TextAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+          <TextBox x:Name="SearchField" Style="{StaticResource Field}" Height="30" TextChanged="SearchChanged" PreviewKeyDown="SearchKeyDown"/>
+        </DockPanel>
+
+        <!-- Texts -->
+        <Grid Margin="0,4,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition MinWidth="180"/><ColumnDefinition Width="10"/><ColumnDefinition MinWidth="180"/></Grid.ColumnDefinitions>
+          <DockPanel>
+            <TextBlock x:Name="OriginalTitle" DockPanel.Dock="Top" Style="{StaticResource CardTitle}"/>
+            <local:TextPane x:Name="Original" Edited="OriginalEdited"/>
+          </DockPanel>
+          <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent" Focusable="False"/>
+          <DockPanel Grid.Column="2">
+            <TextBlock x:Name="ResultTitle" DockPanel.Dock="Top" Style="{StaticResource CardTitle}"/>
+            <local:TextPane x:Name="Result" IsResult="True" IsReadOnly="True"/>
+          </DockPanel>
+        </Grid>
+      </DockPanel>
+    </Border>
+  </ScrollViewer>
+</UserControl>

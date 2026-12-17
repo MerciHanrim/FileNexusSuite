@@ -1,0 +1,38 @@
+<UserControl x:Class="FileNexus.App.RenameTable"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App">
+  <Border BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource Surface}">
+    <DockPanel>
+      <Border DockPanel.Dock="Top" Background="{DynamicResource Srf2}" BorderBrush="{DynamicResource Border}" BorderThickness="0,0,0,1" CornerRadius="7,7,0,0">
+        <DockPanel Height="34" TextElement.FontSize="12" TextElement.FontWeight="SemiBold" TextElement.Foreground="{DynamicResource Muted}">
+          <TextBlock x:Name="FolderHeader" Width="{Binding FolderWidth, RelativeSource={RelativeSource AncestorType=local:RenameTable}}" Padding="10,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <Thumb Width="7" Margin="-7,0,0,0" Cursor="SizeWE" DragDelta="ResizeFolderColumn">
+            <Thumb.Template>
+              <ControlTemplate><Border Background="Transparent"><Border Width="1" Background="{DynamicResource Border}"/></Border></ControlTemplate>
+            </Thumb.Template>
+          </Thumb>
+          <UniformGrid Columns="2">
+            <TextBlock x:Name="OldHeader" Padding="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="NewHeader" Padding="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </UniformGrid>
+        </DockPanel>
+      </Border>
+      <ListBox x:Name="Preview" AlternationCount="2" BorderThickness="0" Background="Transparent" Margin="1,0,1,4" Foreground="{DynamicResource Text}"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling" ItemContainerStyle="{StaticResource FileLine}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="{x:Type local:RenameRow}">
+            <DockPanel>
+              <TextBlock Text="{Binding Folder}" ToolTip="{Binding Folder}" Width="{Binding FolderWidth, RelativeSource={RelativeSource AncestorType=local:RenameTable}}"
+                         Padding="10,0" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
+              <UniformGrid Columns="2">
+                <TextBlock Text="{Binding OldName}" ToolTip="{Binding OldName}" Padding="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding NewName}" ToolTip="{Binding NewName}" Padding="8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Accent}"/>
+              </UniformGrid>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </Border>
+</UserControl>
