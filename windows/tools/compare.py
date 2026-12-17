@@ -106,6 +106,7 @@ def encodings():
 def damaged():
     r = Report("damaged files (test_data): text, failure count, positions")
     d = os.path.join(SRC, "test_data")
+    if not os.path.isdir(d): return print("     skipped: the sample files are not in this repository")
     for f in sorted(os.listdir(d)):
         p = os.path.join(d, f)
         t0 = time.perf_counter(); a = v1.safe_read_text_with_report(p); ta = (time.perf_counter() - t0) * 1000
@@ -260,7 +261,9 @@ def epub():
     h2t = v1._h2t  # v2 leaves out the invisible <title>
     v1._h2t = lambda html, titles=True: h2t(re.sub(r"<head\b[^>]*>[\s\S]*?</head>", "", html, count=1, flags=re.I), titles)
     d = os.path.join(SRC, "test")
-    for f in sorted(x for x in os.listdir(d) if x.endswith(".epub")):
+    samples = sorted(x for x in os.listdir(d) if x.endswith(".epub")) if os.path.isdir(d) else []
+    if not samples: print("     skipped: the sample files are not in this repository")
+    for f in samples:
         for titles, sep, trim in itertools.product((True, False), repeat=3):
             p = os.path.join(d, f)
             t0 = time.perf_counter(); a = py(v1.epub_to_text, p, dict(titles=titles, separator=sep, trim_blank=trim)); ta = time.perf_counter() - t0

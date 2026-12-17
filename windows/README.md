@@ -17,7 +17,7 @@ python tools/make_pdfs.py ..\python <작업 폴더>
 python tools/compare.py ..\python <작업 폴더>
 ```
 
-`compare.py`는 v1 코드를 작업 폴더에 복사해서 실행하므로 원본 폴더를 바꾸지 않습니다.
+`compare.py`는 v1 코드를 작업 폴더에 복사해서 실행하므로 원본 폴더를 바꾸지 않습니다. 손상 파일과 EPUB 견본은 저장소에 넣지 않았으므로, 견본이 없으면 그 비교는 건너뜁니다.
 
 ## v1.1.3과 일부러 다르게 한 점
 
