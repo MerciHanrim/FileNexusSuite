@@ -1,6 +1,7 @@
 using System.IO;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Markup;
 using System.Windows.Media;
 
@@ -16,6 +17,10 @@ public partial class App : Application
 
     private Mutex? _single;
     private bool _crashed;
+
+    static App() => ToolTipService.InitialShowDelayProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(250));
+
+    public App() => Loc.Changed += () => Resources["DropHint"] = Loc.Tr("TagDropZone", "Drop to load the file!");
 
     protected override void OnStartup(StartupEventArgs e)
     {

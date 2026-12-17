@@ -28,7 +28,7 @@
             <Button x:Name="CancelButton" DockPanel.Dock="Right" Margin="10,0,0,0" Click="CancelClick"/>
             <StackPanel VerticalAlignment="Center">
               <ProgressBar x:Name="Bar"/>
-              <TextBlock x:Name="ProgressText" Margin="0,4,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
+              <TextBlock x:Name="ProgressText" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="0,4,0,0" FontSize="12" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
             </StackPanel>
           </DockPanel>
           <UniformGrid DockPanel.Dock="Bottom" Columns="3" Margin="-4,10,-4,0">
@@ -41,12 +41,12 @@
       </ScrollViewer>
 
       <!-- Right: naming options -->
-      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <ScrollViewer Grid.Column="2" Style="{StaticResource HintScroll}">
         <StackPanel x:Name="Options">
-          <Button x:Name="HintButton" Style="{StaticResource Flat}" HorizontalAlignment="Left" Click="HintClick"/>
-          <Border x:Name="HintBox" Style="{StaticResource Card}" Padding="16,12" Margin="0,4,0,0" Visibility="Collapsed">
+          <Button x:Name="HintButton" Style="{StaticResource FlatAccent}" HorizontalAlignment="Left" Click="HintClick"/>
+          <local:Card x:Name="HintBox" Style="{StaticResource Card}" Padding="16,12" Margin="0,4,0,0" Visibility="Collapsed">
             <TextBlock x:Name="Hint" TextWrapping="Wrap" LineHeight="20" Foreground="{DynamicResource Muted}"/>
-          </Border>
+          </local:Card>
 
           <StackPanel x:Name="FolderOptions">
             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
@@ -56,50 +56,50 @@
             <Border Height="1" Background="{DynamicResource Border}"/>
 
             <StackPanel x:Name="SmartOptions">
-              <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,12,0,0">
+              <local:Card Style="{StaticResource Card}" Padding="16,12" Margin="0,12,0,0">
                 <Grid TextElement.FontSize="12">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
                   <TextBlock LineHeight="20" Foreground="{DynamicResource Muted}"><Run>Report 1.0</Run><LineBreak/><Run>Project 2-2</Run><LineBreak/><Run>Volume3-1ch</Run><LineBreak/><Run>Part03End</Run></TextBlock>
                   <TextBlock Grid.Column="1" Margin="14,0,0,0" LineHeight="20" Foreground="{DynamicResource Accent}"><Run>→  01.0</Run><LineBreak/><Run>→  02-2</Run><LineBreak/><Run>→  03-1ch</Run><LineBreak/><Run>→  03</Run></TextBlock>
                 </Grid>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="SmartAffixTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <StackPanel>
                   <TextBlock x:Name="SmartPrefixLabel" Margin="0,0,0,4" Foreground="{DynamicResource Muted}"/>
                   <TextBox x:Name="SmartPrefix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
                   <TextBlock x:Name="SmartSuffixLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
                   <TextBox x:Name="SmartSuffix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
                 </StackPanel>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="CommonTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <StackPanel>
                   <RadioButton x:Name="CommonAuto" GroupName="Common" IsChecked="True" HorizontalAlignment="Left" Checked="OptionChanged"/>
                   <RadioButton x:Name="CommonManual" GroupName="Common" HorizontalAlignment="Left" Margin="0,8" Checked="OptionChanged"/>
                   <RadioButton x:Name="CommonNone" GroupName="Common" HorizontalAlignment="Left" Checked="OptionChanged"/>
                   <TextBox x:Name="CommonField" Style="{StaticResource Field}" Margin="0,10,0,0" IsEnabled="{Binding IsChecked, ElementName=CommonManual}" TextChanged="OptionChanged"/>
                 </StackPanel>
-              </Border>
+              </local:Card>
             </StackPanel>
 
             <StackPanel x:Name="SequentialOptions" Visibility="Collapsed">
               <TextBlock x:Name="ResetTitle" Style="{StaticResource CardTitle}" Margin="16,12,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <WrapPanel>
                   <RadioButton x:Name="Continuous" GroupName="Reset" IsChecked="True" Margin="0,0,16,0" Checked="OptionChanged"/>
                   <RadioButton x:Name="ResetPerGroup" GroupName="Reset" Checked="OptionChanged"/>
                 </WrapPanel>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="StartTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <WrapPanel>
                   <RadioButton x:Name="FolderFrom0" GroupName="FolderStart" IsChecked="True" Margin="0,0,16,0" Checked="OptionChanged"/>
                   <RadioButton x:Name="FolderFrom1" GroupName="FolderStart" Checked="OptionChanged"/>
                 </WrapPanel>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="DigitsTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="130"/><ColumnDefinition/></Grid.ColumnDefinitions>
                   <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
@@ -108,18 +108,18 @@
                   <RadioButton x:Name="Digits3" GroupName="Digits" Grid.Row="1" Checked="OptionChanged"/>
                   <RadioButton x:Name="Digits4" GroupName="Digits" Grid.Row="1" Grid.Column="1" Checked="OptionChanged"/>
                 </Grid>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="SeqAffixTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <StackPanel>
                   <TextBlock x:Name="SeqPrefixLabel" Margin="0,0,0,4" Foreground="{DynamicResource Muted}"/>
                   <TextBox x:Name="SeqPrefix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
                   <TextBlock x:Name="SeqSuffixLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
                   <TextBox x:Name="SeqSuffix" Style="{StaticResource Field}" TextChanged="OptionChanged"/>
                 </StackPanel>
-              </Border>
+              </local:Card>
               <TextBlock x:Name="NameTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-              <Border Style="{StaticResource Card}" Padding="16,12">
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
                 <StackPanel>
                   <RadioButton x:Name="NumberOnly" GroupName="NameMode" IsChecked="True" HorizontalAlignment="Left" Margin="0,0,0,8" Checked="OptionChanged"/>
                   <RadioButton x:Name="KeepName" GroupName="NameMode" HorizontalAlignment="Left" Checked="OptionChanged"/>
@@ -128,27 +128,27 @@
                     <TextBox x:Name="SeqSeparator" Style="{StaticResource Field}" Width="70" HorizontalAlignment="Left" Text="_" TextChanged="OptionChanged"/>
                   </DockPanel>
                 </StackPanel>
-              </Border>
+              </local:Card>
             </StackPanel>
           </StackPanel>
 
           <StackPanel x:Name="FileOptions" Visibility="Collapsed">
-            <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,8,0,0">
+            <local:Card Style="{StaticResource Card}" Padding="16,12" Margin="0,8,0,0">
               <StackPanel>
                 <TextBlock x:Name="FormatTitle" FontWeight="SemiBold" Margin="0,0,0,4"/>
                 <TextBlock x:Name="FormatText" TextWrapping="Wrap" Foreground="{DynamicResource Accent}"/>
               </StackPanel>
-            </Border>
+            </local:Card>
             <TextBlock x:Name="PrefixTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-            <Border Style="{StaticResource Card}" Padding="16,12">
+            <local:Card Style="{StaticResource Card}" Padding="16,12">
               <StackPanel>
                 <RadioButton x:Name="PrefixFolder" GroupName="Prefix" IsChecked="True" HorizontalAlignment="Left" Margin="0,0,0,8" Checked="OptionChanged"/>
                 <RadioButton x:Name="PrefixCustom" GroupName="Prefix" HorizontalAlignment="Left" Checked="OptionChanged"/>
                 <TextBox x:Name="PrefixField" Style="{StaticResource Field}" Margin="0,10,0,0" IsEnabled="{Binding IsChecked, ElementName=PrefixCustom}" TextChanged="OptionChanged"/>
               </StackPanel>
-            </Border>
+            </local:Card>
             <TextBlock x:Name="SeparatorTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-            <Border Style="{StaticResource Card}" Padding="16,12">
+            <local:Card Style="{StaticResource Card}" Padding="16,12">
               <StackPanel>
                 <DockPanel Margin="0,0,0,10">
                   <TextBlock x:Name="FileSeparatorLabel" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource Muted}"/>
@@ -159,9 +159,9 @@
                   <RadioButton x:Name="FileFrom1" GroupName="FileStart" IsChecked="True" Checked="OptionChanged"/>
                 </WrapPanel>
               </StackPanel>
-            </Border>
+            </local:Card>
             <TextBlock x:Name="PadTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-            <Border Style="{StaticResource Card}" Padding="16,12">
+            <local:Card Style="{StaticResource Card}" Padding="16,12">
               <Grid>
                   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" MinWidth="130"/><ColumnDefinition/></Grid.ColumnDefinitions>
                   <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
@@ -170,15 +170,15 @@
                 <RadioButton x:Name="Pad2" GroupName="Pad" Grid.Row="1" Checked="OptionChanged"/>
                 <RadioButton x:Name="Pad3" GroupName="Pad" Grid.Row="1" Grid.Column="1" Checked="OptionChanged"/>
               </Grid>
-            </Border>
+            </local:Card>
             <TextBlock x:Name="FilterTitle" Style="{StaticResource CardTitle}" Margin="16,14,0,4"/>
-            <Border Style="{StaticResource Card}" Padding="16,12">
+            <local:Card Style="{StaticResource Card}" Padding="16,12">
               <StackPanel>
                 <RadioButton x:Name="AllFiles" GroupName="Filter" IsChecked="True" HorizontalAlignment="Left" Margin="0,0,0,8" Checked="OptionChanged"/>
                 <RadioButton x:Name="SomeFiles" GroupName="Filter" HorizontalAlignment="Left" Checked="OptionChanged"/>
                 <TextBox x:Name="FilterField" Style="{StaticResource Field}" Margin="0,10,0,0" IsEnabled="{Binding IsChecked, ElementName=SomeFiles}" TextChanged="OptionChanged"/>
               </StackPanel>
-            </Border>
+            </local:Card>
           </StackPanel>
         </StackPanel>
       </ScrollViewer>

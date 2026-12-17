@@ -72,4 +72,22 @@ public sealed class ConverterTests : IDisposable
         Assert.Empty(BatchConverter.ToText(epub, "", Plain, "utf-8-sig", true).Lossy);
         Assert.Equal(Encoding.UTF8.Preamble.ToArray(), File.ReadAllBytes(Path.Combine(_dir, "a.txt"))[..3]);
     }
+
+    private sealed class Steps : List<int>, IProgress<int> { public void Report(int value) => Add(value); }
+
+    [Fact]
+    public void Progress_follows_the_chapters()
+    {
+        var source = Save("a.txt", string.Join("\n\n\n", Enumerable.Range(1, 20).Select(i => $"{i}장\n글.")));
+        var epub = Path.Combine(_dir, "a.epub");
+        Steps write = [], read = [];
+        Assert.Equal(20, EpubConverter.FromText(source, epub, new(Mode: ChapterMode.EmptyLines), write));
+        EpubConverter.ToText(epub, Plain, read);
+        foreach (var steps in new[] { write, read })
+        {
+            Assert.Equal(20, steps.Distinct().Count());
+            Assert.Equal(steps.Order(), steps);
+            Assert.All(steps, p => Assert.InRange(p, 0, 99));
+        }
+    }
 }

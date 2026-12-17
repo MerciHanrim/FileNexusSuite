@@ -31,56 +31,63 @@
       </DockPanel>
 
       <!-- Right: options and actions -->
-      <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Focusable="False">
-        <StackPanel>
-          <StackPanel x:Name="BookOptions">
-            <TextBlock x:Name="BookTitle" Style="{StaticResource CardTitle}"/>
-            <Border Style="{StaticResource Card}">
-              <StackPanel>
-                <TextBlock x:Name="TitleLabel" Margin="0,0,0,4" Foreground="{DynamicResource Muted}"/>
-                <TextBox x:Name="TitleField" Style="{StaticResource Field}"/>
-                <TextBlock x:Name="AuthorLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
-                <TextBox x:Name="AuthorField" Style="{StaticResource Field}"/>
-                <TextBlock x:Name="LanguageLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
-                <ComboBox x:Name="LanguageBox"/>
-                <TextBlock x:Name="ChapterLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
-                <ComboBox x:Name="ChapterBox"/>
-              </StackPanel>
-            </Border>
-          </StackPanel>
-
-          <StackPanel x:Name="TextOptions" Visibility="Collapsed">
-            <TextBlock x:Name="TextTitle" Style="{StaticResource CardTitle}"/>
-            <Border Style="{StaticResource Card}">
-              <StackPanel>
-                <CheckBox x:Name="Separator" HorizontalAlignment="Left"/>
-                <CheckBox x:Name="Titles" HorizontalAlignment="Left" Margin="0,10"/>
-                <CheckBox x:Name="Trim" HorizontalAlignment="Left"/>
-                <DockPanel Margin="0,14,0,0">
-                  <TextBlock x:Name="EncodingLabel" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Muted}"/>
-                  <ComboBox x:Name="EncodingBox" Width="150" HorizontalAlignment="Left"/>
-                </DockPanel>
-              </StackPanel>
-            </Border>
-          </StackPanel>
-
-          <TextBlock x:Name="FolderTitle" Style="{StaticResource CardTitle}" Margin="16,16,0,4"/>
-          <Border Style="{StaticResource Card}">
-            <DockPanel>
-              <Button x:Name="OpenFolder" DockPanel.Dock="Right" Width="40" Padding="0" Margin="6,0,0,0" Click="OpenFolderClick">
-                <local:Icon Kind="folder_open" Width="18" Height="18" Foreground="{DynamicResource Accent}"/>
-              </Button>
-              <Button x:Name="Browse" DockPanel.Dock="Right" Style="{StaticResource Primary}" local:Icon.Kind="folder" Margin="6,0,0,0" Click="BrowseClick"/>
-              <TextBox x:Name="FolderField" Style="{StaticResource Field}"/>
-            </DockPanel>
-          </Border>
-
-          <Button x:Name="Convert" Style="{StaticResource Primary}" Height="50" Margin="0,16,0,0" FontWeight="Bold" local:Icon.Kind="refresh" Click="ConvertClick"/>
-          <Button x:Name="Undo" Height="44" Margin="0,10,0,0" IsEnabled="False" Click="UndoClick"/>
-          <ProgressBar x:Name="Bar" Margin="0,12,0,0" Visibility="Hidden"/>
-          <TextBlock x:Name="Status" Margin="0,10,0,0" TextWrapping="Wrap"/>
+      <DockPanel Grid.Column="2">
+        <!-- outside the scrolling part, so that the progress can always be seen -->
+        <StackPanel DockPanel.Dock="Bottom">
+          <Button x:Name="Convert" Style="{StaticResource Primary}" Height="48" Margin="0,12,0,0" FontWeight="Bold" local:Icon.Kind="refresh" Click="ConvertClick"/>
+          <Button x:Name="Undo" Height="40" Margin="0,8,0,0" IsEnabled="False" Click="UndoClick"/>
+          <Grid Margin="0,12,0,0" MinHeight="64">
+            <TextBlock x:Name="Status" TextWrapping="Wrap"/>
+            <local:ProgressView x:Name="Progress"/>
+          </Grid>
         </StackPanel>
-      </ScrollViewer>
+        <ScrollViewer Style="{StaticResource HintScroll}">
+          <StackPanel>
+            <StackPanel x:Name="BookOptions">
+              <TextBlock x:Name="BookTitle" Style="{StaticResource CardTitle}"/>
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
+                <StackPanel>
+                  <TextBlock x:Name="TitleLabel" Margin="0,0,0,4" Foreground="{DynamicResource Muted}"/>
+                  <TextBox x:Name="TitleField" Style="{StaticResource Field}"/>
+                  <TextBlock x:Name="AuthorLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                  <TextBox x:Name="AuthorField" Style="{StaticResource Field}"/>
+                  <TextBlock x:Name="LanguageLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                  <ComboBox x:Name="LanguageBox"/>
+                  <TextBlock x:Name="ChapterLabel" Margin="0,10,0,4" Foreground="{DynamicResource Muted}"/>
+                  <ComboBox x:Name="ChapterBox"/>
+                </StackPanel>
+              </local:Card>
+            </StackPanel>
+
+            <StackPanel x:Name="TextOptions" Visibility="Collapsed">
+              <TextBlock x:Name="TextTitle" Style="{StaticResource CardTitle}"/>
+              <local:Card Style="{StaticResource Card}" Padding="16,12">
+                <StackPanel>
+                  <CheckBox x:Name="Separator" HorizontalAlignment="Left"/>
+                  <CheckBox x:Name="Titles" HorizontalAlignment="Left" Margin="0,10"/>
+                  <CheckBox x:Name="Trim" HorizontalAlignment="Left"/>
+                  <DockPanel Margin="0,14,0,0">
+                    <TextBlock x:Name="EncodingLabel" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Muted}"/>
+                    <ComboBox x:Name="EncodingBox" Width="150" HorizontalAlignment="Left"/>
+                  </DockPanel>
+                </StackPanel>
+              </local:Card>
+            </StackPanel>
+
+            <TextBlock x:Name="FolderTitle" Style="{StaticResource CardTitle}" Margin="16,16,0,4"/>
+            <local:Card Style="{StaticResource Card}" Padding="16,12">
+              <DockPanel>
+                <Button x:Name="OpenFolder" DockPanel.Dock="Right" Width="40" Padding="0" Margin="6,0,0,0" Click="OpenFolderClick">
+                  <local:Icon Kind="folder_open" Width="18" Height="18" Foreground="{DynamicResource Accent}"/>
+                </Button>
+                <Button x:Name="Browse" DockPanel.Dock="Right" Style="{StaticResource Primary}" local:Icon.Kind="folder" Margin="6,0,0,0" Click="BrowseClick"/>
+                <TextBox x:Name="FolderField" Style="{StaticResource Field}"/>
+              </DockPanel>
+            </local:Card>
+
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
     </Grid>
   </DockPanel>
 </UserControl>

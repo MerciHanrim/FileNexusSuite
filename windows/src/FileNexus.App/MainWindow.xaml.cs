@@ -114,7 +114,7 @@ public partial class MainWindow : Window
         if (busy.Count > 0)
         {
             var message = string.Join('\n', busy) + "\n\n" + T("A task is currently running. Quitting now may result in data loss.\n\nAre you sure you want to quit?");
-            if (MessageDialog.Show(this, "warn", T("Task in Progress"), message, T("Cancel"), T("Quit")) != false)
+            if (MessageDialog.Show(this, "warn", T("Task in Progress"), message, T("Cancel"), T("Quit"), danger: true) != false)
             {
                 e.Cancel = true;
                 return;

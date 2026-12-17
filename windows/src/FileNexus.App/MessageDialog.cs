@@ -12,8 +12,9 @@ public static partial class MessageDialog
     /// <param name="kind">info, warn, error or question.</param>
     /// <param name="message">May contain &lt;b&gt;, &lt;code&gt; and &lt;br&gt; when <paramref name="rich"/> is set.</param>
     /// <param name="other">Label of a second button. Without it there is only OK.</param>
+    /// <param name="danger">Paints the second button red.</param>
     /// <returns>True for the main button, false for the second one, null when the window was closed.</returns>
-    public static bool? Show(Window? owner, string kind, string title, string message, string? main = null, string? other = null, bool rich = false)
+    public static bool? Show(Window? owner, string kind, string title, string message, string? main = null, string? other = null, bool rich = false, bool danger = false)
     {
         bool? result = null;
         var dialog = new Window
@@ -48,6 +49,7 @@ public static partial class MessageDialog
                 b.Style = (Style)Application.Current.FindResource("Primary");
                 b.Loaded += (_, _) => b.Focus();
             }
+            else if (danger) b.Style = (Style)Application.Current.FindResource("Danger");
             b.Click += (_, _) => { result = value; dialog.Close(); };
             buttons.Children.Add(b);
         }

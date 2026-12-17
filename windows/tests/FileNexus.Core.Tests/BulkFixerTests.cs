@@ -20,7 +20,7 @@ public sealed class BulkFixerTests : IDisposable
 
     private string Folder(string name) => Directory.CreateDirectory(Path.Combine(_dir, name)).FullName;
 
-    private static IReadOnlyList<BulkFile> Run(string[] files, string folder = "", bool keep = false, bool overwrite = true, CancellationToken cancel = default, IProgress<BulkProgress>? progress = null) =>
+    private static IReadOnlyList<BulkFile> Run(string[] files, string folder = "", bool keep = false, bool overwrite = true, CancellationToken cancel = default, IProgress<FileProgress>? progress = null) =>
         BulkFixer.Run(files, folder, keep, new(), overwrite, s => s, progress, cancel);
 
     private static byte[] Damaged(int count) => [.. Encoding.UTF8.GetBytes(string.Concat(Enumerable.Repeat("정상 문장입니다. 오늘은 날씨가 맑습니다.\n", count))), .. Enumerable.Repeat((byte)0xFF, count), .. Encoding.UTF8.GetBytes("\n끝.")];
@@ -114,9 +114,9 @@ public sealed class BulkFixerTests : IDisposable
         Assert.All(r.Take(2), f => Assert.False(string.IsNullOrEmpty(f.Error)));
     }
 
-    private sealed class Each(Action<BulkProgress> action) : IProgress<BulkProgress>
+    private sealed class Each(Action<FileProgress> action) : IProgress<FileProgress>
     {
-        public void Report(BulkProgress value) => action(value);
+        public void Report(FileProgress value) => action(value);
     }
 
     [Fact]

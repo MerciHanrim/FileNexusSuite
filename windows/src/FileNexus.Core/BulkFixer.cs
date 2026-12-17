@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Globalization;
 
 namespace FileNexus.Core;
@@ -10,9 +9,6 @@ public enum BulkOutcome { Fixed, Damaged, Skipped, Failed }
 /// <param name="Damaged">How many characters could not be read.</param>
 /// <param name="Error">Why it failed; null if no encoding fits.</param>
 public sealed record BulkFile(string Source, BulkOutcome Outcome, string? Saved = null, string? Report = null, int Damaged = 0, string Encoding = "", string? Error = null);
-
-/// <param name="Percent">All files together.</param>
-public readonly record struct BulkProgress(int Done, string Name, double Percent);
 
 /// <summary>Corrects many text files at once. One bad file does not stop the others.</summary>
 public static class BulkFixer
@@ -64,38 +60,31 @@ public static class BulkFixer
     /// <param name="translate">Gives the report texts in the language of the user.</param>
     /// <returns>The files dealt with. After a cancellation the rest is missing.</returns>
     public static IReadOnlyList<BulkFile> Run(IReadOnlyList<string> files, string folder, bool keepFolders, LineFixOptions options, bool overwrite,
-        Func<string, string> translate, IProgress<BulkProgress>? progress = null, CancellationToken cancel = default)
+        Func<string, string> translate, IProgress<FileProgress>? progress = null, CancellationToken cancel = default)
     {
         using var awake = new KeepAwake();
         var targets = Targets(files, folder, keepFolders);
         var results = new List<BulkFile>(files.Count);
         // neither the results nor the files still to be read may be replaced
         var taken = files.Select(Path.GetFullPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var throttle = Stopwatch.StartNew();
+        var reporter = new FileReporter(files, progress);
         try
         {
             for (int i = 0; i < files.Count; i++)
             {
-                var name = Path.GetFileName(files[i]);
-                void Tell(int percent)
-                {
-                    if (i > 0 && throttle.ElapsedMilliseconds < 50) return;
-                    progress?.Report(new(i, name, (i + percent / 100.0) * 100 / files.Count));
-                    throttle.Restart();
-                }
                 cancel.ThrowIfCancellationRequested();
-                Tell(0);
-                results.Add(One(files[i], targets[i], options, overwrite, translate, taken, new Direct(Tell), cancel));
+                reporter.Begin(i);
+                results.Add(One(files[i], targets[i], options, overwrite, translate, taken, reporter, cancel));
             }
-            progress?.Report(new(files.Count, "", 100));
+            reporter.Finish();
         }
         catch (OperationCanceledException) { }
         return results;
     }
 
-    private sealed class Direct(Action<int> report) : IProgress<int>
+    private sealed class Part(IProgress<int> whole, int from, int to) : IProgress<int>
     {
-        public void Report(int value) => report(value);
+        public void Report(int value) => whole.Report(from + value * (to - from) / 100);
     }
 
     private static BulkFile One(string source, string wanted, LineFixOptions options, bool overwrite,
@@ -106,12 +95,14 @@ public static class BulkFixer
             using (File.OpenRead(source)) { }   // says why a file cannot be opened
             var read = TextEncodings.ReadSafe(source);
             if (read.Text == null) return new(source, BulkOutcome.Failed);
+            // reading and finding the encoding, correcting, saving
+            progress.Report(40);
 
             bool skip = read.Lossy && read.TotalFailures > MostDamage;
             string? saved = null;
             if (!skip)
             {
-                var text = LineFixer.FixBulk(read.Text, options, progress, cancel).Text;
+                var text = LineFixer.FixBulk(read.Text, options, new Part(progress, 40, 85), cancel).Text;
                 saved = Free(wanted, taken, keepExisting: !overwrite);
                 Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
                 TextMerger.Save(saved, text, "UTF-8");

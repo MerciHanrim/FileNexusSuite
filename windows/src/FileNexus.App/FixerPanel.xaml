@@ -20,7 +20,7 @@
           <Button x:Name="Fix" Style="{StaticResource Primary}" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="refresh" Click="FixClick"/>
           <Button x:Name="Undo" Margin="8,0,0,0" IsEnabled="False" Click="UndoClick"/>
           <Button x:Name="CopyButton" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="clipboard_line" Click="CopyClick"/>
-          <Button x:Name="Save" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="save" Click="SaveClick"/>
+          <Button x:Name="Save" Cursor="Hand" Margin="8,0,0,0" IsEnabled="False" local:Icon.Kind="save" Click="SaveClick"/>
           <Button x:Name="SaveMore" Margin="3,0,0,0" Padding="8,0" IsEnabled="False" Content="▾" Click="SaveMoreClick">
             <Button.ContextMenu>
               <ContextMenu Placement="Bottom">
@@ -42,7 +42,7 @@
             <TextBlock x:Name="OriginalCount" Margin="16,0,0,0"/>
             <TextBlock x:Name="ResultCount" Margin="16,0,0,0"/>
           </StackPanel>
-          <TextBlock x:Name="Status" Margin="16,0,0,0" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
+          <TextBlock x:Name="Status" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" Margin="16,0,0,0" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
 
         <!-- Changes -->

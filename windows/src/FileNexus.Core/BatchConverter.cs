@@ -29,36 +29,37 @@ public static class BatchConverter
 
     /// <param name="meta">A blank title stands for the file name. The encoding is detected for each file.</param>
     /// <param name="overwrite">Otherwise existing files are kept and the new one gets a number.</param>
-    /// <param name="progress">Number of files finished so far.</param>
     public static ConvertResult ToEpub(IReadOnlyList<string> files, string folder, EpubMetadata meta, bool overwrite,
-        IProgress<int>? progress = null, CancellationToken cancel = default) =>
-        Run(files, folder, ".epub", overwrite, (source, temp) =>
+        IProgress<FileProgress>? progress = null, CancellationToken cancel = default) =>
+        Run(files, folder, ".epub", overwrite, (source, temp, inFile) =>
         {
             var title = Py.IsBlank(meta.Title) ? Path.GetFileNameWithoutExtension(source) : meta.Title;
-            EpubConverter.FromText(source, temp, meta with { Title = title, Encoding = TextEncodings.Detect(source).Name });
+            EpubConverter.FromText(source, temp, meta with { Title = title, Encoding = TextEncodings.Detect(source).Name }, inFile);
             return false;
         }, progress, cancel);
 
     /// <inheritdoc cref="ToEpub"/>
     public static ConvertResult ToText(IReadOnlyList<string> files, string folder, EpubToTextOptions options, string encoding, bool overwrite,
-        IProgress<int>? progress = null, CancellationToken cancel = default) =>
-        Run(files, folder, ".txt", overwrite, (source, temp) =>
+        IProgress<FileProgress>? progress = null, CancellationToken cancel = default) =>
+        Run(files, folder, ".txt", overwrite, (source, temp, inFile) =>
         {
-            var text = EpubConverter.ToText(source, options).Text;
+            var text = EpubConverter.ToText(source, options, inFile).Text;
             File.WriteAllBytes(temp, TextEncodings.Encode(text.Replace("\n", "\r\n"), encoding));
             return TextEncodings.CheckCompat(text, encoding).Lossy;
         }, progress, cancel);
 
     private static ConvertResult Run(IReadOnlyList<string> files, string folder, string extension, bool overwrite,
-        Func<string, string, bool> convert, IProgress<int>? progress, CancellationToken cancel)
+        Func<string, string, IProgress<int>, bool> convert, IProgress<FileProgress>? progress, CancellationToken cancel)
     {
         using var awake = new KeepAwake();
         List<string> created = [], lossy = [];
         var failures = new List<ConvertFailure>();
         var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var reporter = new FileReporter(files, progress);
         for (int i = 0; i < files.Count; i++)
         {
             cancel.ThrowIfCancellationRequested();
+            reporter.Begin(i);
             try
             {
                 var wanted = Target(files[i], folder, extension);
@@ -66,7 +67,7 @@ public static class BatchConverter
                 // two sources with the same name must never replace each other
                 for (int n = 2; taken.Contains(target) || (!overwrite && File.Exists(target)); n++) target = Numbered(wanted, n);
                 bool lost = false;
-                SafeFile.Write(target, temp => lost = convert(files[i], temp));
+                SafeFile.Write(target, temp => lost = convert(files[i], temp, reporter));
                 taken.Add(target);
                 created.Add(target);
                 if (lost) lossy.Add(target);
@@ -75,8 +76,8 @@ public static class BatchConverter
             {
                 failures.Add(new(Path.GetFileName(files[i]), e.Message));
             }
-            progress?.Report(i + 1);
         }
+        reporter.Finish();
         return new(created, failures, lossy);
     }
 }

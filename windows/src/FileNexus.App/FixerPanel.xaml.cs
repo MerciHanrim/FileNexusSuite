@@ -216,6 +216,7 @@ public partial class FixerPanel : UserControl, ITabPanel
     private async void FixClick(object sender, RoutedEventArgs e)
     {
         if (IsBusy || Original.IsBlank) return;
+        bool done = false;
         var original = Original.Text;
         var options = Options.Value;
         using var work = Begin();
@@ -233,6 +234,7 @@ public partial class FixerPanel : UserControl, ITabPanel
             (_corrected, _correctedLength, _result, _changes) = (original, Original.TextLength, result, changes);
             Result.Text = result.Text;
             SetStatus(() => T("🌿  Done — %1 merges, %2 blanks fixed", result.JoinedLines, result.RemovedBlanks));
+            done = true;
             Log.Write($"✅ [Text Fixer] Done — {result.JoinedLines} merges, {result.RemovedBlanks} blank lines");
         }
         catch (OperationCanceledException) { }
@@ -240,6 +242,12 @@ public partial class FixerPanel : UserControl, ITabPanel
         ShowFigures();
         ShowChanges();
         if (SearchBar.Visibility == Visibility.Visible) Search(jump: false);
+        if (!done) return;
+        // leave the full bar for a moment, so that short work can be seen to finish
+        Bar.Value = 100;
+        Bar.Visibility = Visibility.Visible;
+        await Task.Delay(600);
+        if (!IsBusy) Bar.Visibility = Visibility.Hidden;
     }
 
     private void UndoClick(object sender, RoutedEventArgs e)

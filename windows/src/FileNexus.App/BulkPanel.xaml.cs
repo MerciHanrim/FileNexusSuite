@@ -94,7 +94,8 @@ public partial class BulkPanel : UserControl, ITabPanel
     private void End()
     {
         _work = null;
-        Bar.Visibility = Visibility.Hidden;
+        Progress.Stop();
+        Status.Visibility = Visibility.Visible;
         SetEnabled(true);
     }
 
@@ -221,21 +222,13 @@ public partial class BulkPanel : UserControl, ITabPanel
 
         var options = Options.Value;
         using var work = Begin();
-        Bar.Value = 0;
-        Bar.Visibility = Visibility.Visible;
-        SetStatus(() => T("⏳ Processing…"));
+        Progress.Start(() => Loc.Plain(T("⏳ Processing…")), files.Count, Path.GetFileName(files[0]));
+        Status.Visibility = Visibility.Hidden;
         Log.Write($"▶ [Bulk Fixer] {files.Count} files");
         IReadOnlyList<BulkFile> results;
         try
         {
-            // reports can still arrive after the work is done
-            var progress = new Progress<BulkProgress>(p =>
-            {
-                if (!IsBusy || p.Done == files.Count) return;
-                Bar.Value = p.Percent;
-                SetStatus(() => $"{Loc.Plain(T("⏳ Processing…"))}  {p.Done + 1} / {files.Count}\n{p.Name}");
-            });
-            results = await Task.Run(() => BulkFixer.Run(files, folder, keep, options, overwrite, s => Loc.Tr("FileNexusSuite", s), progress, work.Token));
+            results = await Task.Run(() => BulkFixer.Run(files, folder, keep, options, overwrite, s => Loc.Tr("FileNexusSuite", s), Progress, work.Token));
         }
         finally { End(); }
         Report(results, files.Count, folder);

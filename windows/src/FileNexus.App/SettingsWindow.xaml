@@ -27,7 +27,7 @@
     <TabItem x:Name="GeneralPage" Style="{StaticResource SideTab}" local:Icon.Kind="globe_line">
       <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="28,24">
         <TextBlock x:Name="LanguageTitle" Style="{StaticResource PageTitle}"/>
-        <Border Style="{StaticResource Card}" Margin="0,4,0,28"><StackPanel x:Name="LanguageList" Margin="0,-5"/></Border>
+        <local:Card Style="{StaticResource Card}" Margin="0,4,0,28"><StackPanel x:Name="LanguageList" Margin="0,-5"/></local:Card>
         <TextBlock x:Name="FolderTitle" Style="{StaticResource PageTitle}"/>
         <TextBlock x:Name="FolderNote" Style="{StaticResource Note}" Margin="0,0,0,8"/>
         <DockPanel>

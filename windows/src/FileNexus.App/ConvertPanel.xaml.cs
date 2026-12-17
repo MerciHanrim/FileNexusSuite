@@ -225,32 +225,25 @@ public partial class ConvertPanel : UserControl, ITabPanel
         var meta = new EpubMetadata(TitleField.Text.Trim(), author.Length > 0 ? author : T("Unknown"), BookLanguages[LanguageBox.SelectedIndex].Code,
             Mode: (ChapterMode)ChapterBox.SelectedIndex);
 
-        void ShowProgress(int done)
-        {
-            Bar.Value = done * 100.0 / files.Count;
-            if (done < files.Count) SetStatus(() => $"{Loc.Plain(T("⏳ Converting…"))}  {done + 1} / {files.Count}\n{Path.GetFileName(files[done])}");
-        }
-
         using var work = _work = new CancellationTokenSource();
         SetEnabled(false);
-        ShowProgress(0);
-        Bar.Visibility = Visibility.Visible;
+        Progress.Start(() => Loc.Plain(T("⏳ Converting…")), files.Count, Path.GetFileName(files[0]));
+        Status.Visibility = Visibility.Hidden;
         Log.Write($"▶ [Text Converter] {Direction} — {files.Count} files");
         ConvertResult? result = null;
         try
         {
-            // reports can still arrive after the work is done
-            var progress = new Progress<int>(done => { if (IsBusy) ShowProgress(done); });
             result = await Task.Run(() => toText
-                ? BatchConverter.ToText(files, folder, options, encoding, overwrite, progress, work.Token)
-                : BatchConverter.ToEpub(files, folder, meta, overwrite, progress, work.Token), work.Token);
+                ? BatchConverter.ToText(files, folder, options, encoding, overwrite, Progress, work.Token)
+                : BatchConverter.ToEpub(files, folder, meta, overwrite, Progress, work.Token), work.Token);
             if (result.Created.Count > 0) _created = result.Created;
         }
         catch (OperationCanceledException) { }
         finally
         {
             _work = null;
-            Bar.Visibility = Visibility.Hidden;
+            Progress.Stop();
+            Status.Visibility = Visibility.Visible;
             SetEnabled(true);
         }
         if (result != null) Report(result, encoding);

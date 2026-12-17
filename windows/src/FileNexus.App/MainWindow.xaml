@@ -6,8 +6,8 @@
         Width="1160" Height="880" MinWidth="960" MinHeight="640" WindowStartupLocation="CenterScreen">
   <DockPanel Margin="20,14,20,12">
     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-      <Button x:Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource IconOnly}" local:Icon.Kind="gear_line" Margin="6,0,0,0" Click="OpenSettings"/>
-      <Button x:Name="HelpButton" DockPanel.Dock="Right" Style="{StaticResource IconOnly}" local:Icon.Kind="question_line" Click="OpenHelp"/>
+      <Button x:Name="SettingsButton" DockPanel.Dock="Right" Style="{StaticResource IconOnly}" local:Icon.Kind="gear_line" local:HoverMotion.Kind="spin" Margin="6,0,0,0" Click="OpenSettings"/>
+      <Button x:Name="HelpButton" DockPanel.Dock="Right" Style="{StaticResource IconOnly}" local:Icon.Kind="question_line" local:HoverMotion.Kind="bounce" Click="OpenHelp"/>
       <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <TextBlock Text="File Nexus Suite" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Accent}"/>
         <TextBlock Text="·" FontSize="14" Margin="10,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>

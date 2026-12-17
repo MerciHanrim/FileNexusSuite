@@ -28,7 +28,7 @@ public static partial class EpubConverter
     [GeneratedRegex(@"\n{3,}")] private static partial Regex BlankRuns();
     [GeneratedRegex(@"\n[ \t]*(?:={3,}|-{3,}|\*{3,}|~{3,}|_{3,}|─{3,})[ \t]*\n")] private static partial Regex ChapterRule();
 
-    public static (string Text, int Chapters) ToText(string path, EpubToTextOptions o)
+    public static (string Text, int Chapters) ToText(string path, EpubToTextOptions o, IProgress<int>? progress = null)
     {
         using var zip = ZipFile.OpenRead(path);
         var entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
@@ -63,8 +63,11 @@ public static partial class EpubConverter
 
         int chapters = 0;
         var lastPageTitle = "";
-        foreach (Match r in IdRef().Matches(Spine().Match(opf).Groups[1].Value))
+        var pages = IdRef().Matches(Spine().Match(opf).Groups[1].Value);
+        for (int i = 0; i < pages.Count; i++)
         {
+            var r = pages[i];
+            progress?.Report(i * 95 / pages.Count);
             if (!manifest.TryGetValue(r.Groups[1].Value, out var item)) continue;
             // a malformed spine can list images or fonts; only real documents become text
             bool skip = item.Type.Length > 0
@@ -102,7 +105,7 @@ public static partial class EpubConverter
     }
 
     /// <summary>Writes an EPUB 2 book and returns the number of chapters.</summary>
-    public static int FromText(string textPath, string epubPath, EpubMetadata meta)
+    public static int FromText(string textPath, string epubPath, EpubMetadata meta, IProgress<int>? progress = null)
     {
         var text = HtmlText.StripIllegalXml(TextEncodings.ReadText(textPath, meta.Encoding));
         var chapters = SplitChapters(text, meta.Mode);
@@ -128,6 +131,7 @@ public static partial class EpubConverter
         StringBuilder items = new(), spine = new(), nav = new();
         for (int i = 0; i < chapters.Count; i++)
         {
+            progress?.Report(10 + (int)(i * 85L / chapters.Count));
             int n = i + 1;
             var file = $"chapter{n:000}.xhtml";
             var heading = HtmlText.Escape(chapters[i].Title);
