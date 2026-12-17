@@ -1,0 +1,4 @@
+# Language statistics on GitHub: count the current version only.
+# python/ holds the finished v1; the .isl files come from the Inno Setup project.
+python/** linguist-vendored
+windows/installer/*.isl linguist-vendored
