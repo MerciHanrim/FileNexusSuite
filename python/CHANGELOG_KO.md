@@ -1,15 +1,10 @@
-# Changelog
+# Python 버전의 변경 기록
 
-[English](./CHANGELOG.md) | **한국어**
+[English](./CHANGELOG.md) · **한국어**
 
-본 프로젝트의 주요 변경사항을 버전별로 기록합니다.
+Python으로 만든 File Nexus Suite 1.0.1부터 1.1.4까지의 기록입니다. 버전 2는 새로 만든 Windows 네이티브 앱이며 [변경 기록](../windows/CHANGELOG_KO.md)이 따로 있습니다.
 
-각 버전의 사용자 안내는 [GitHub Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) 페이지를 참조하세요.
-포맷은 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/)를 따릅니다.
-
-**v1.0.x ~ v1.1.0 이력:** [`docs/changelog/CHANGELOG_archive_KO.md`](docs/changelog/CHANGELOG_archive_KO.md)
-
----
+2026년 12월에 내용을 간추렸습니다. 자세한 원문은 v1.1.4의 소스에 남아 있습니다. [v1.1.1~v1.1.4](https://github.com/MerciHanrim/FileNexusSuite/blob/v1.1.4/CHANGELOG_KO.md), [v1.0.1~v1.1.0](https://github.com/MerciHanrim/FileNexusSuite/blob/v1.1.4/docs/changelog/CHANGELOG_archive_KO.md)
 
 ## [1.1.4] — 2026-12-17
 
@@ -28,57 +23,244 @@
 - **Tag Editor — "기존 태그를 새 태그로 교체"** — 같은 태그만 다시 붙였습니다. 이제 선택한 쪽(앞 또는 뒤)에 있던 태그를 새 태그로 바꿉니다.
 - **도움말** — DOCX·PDF를 TXT로 바꾸는 탭은 Text Converter가 아니라 Text Merger입니다(5개 언어 모두 수정).
 
-### Tests
-- `TestV114Fixes` 12개 추가. 519개 통과, 5개 건너뜀.
+### 알아둘 점
+- Text Converter로 같은 파일을 다시 변환하면 이전 결과를 덮어쓰지 않고 `이름 (2)`처럼 새로 저장합니다.
 
----
+### 개발자를 위한 내용
+- 테스트 12개를 더해 519개가 통과합니다. Python으로 만든 마지막 버전입니다.
 
 ## [1.1.3] — 2026-08-20
 
-사용자가 EPUB→TXT 변환 결과물의 용량이 원본 EPUB보다 2배 이상 커지는 현상을 제보하며 시작된 자리. 실제 조사는 두 갈래로 나뉘었다 — 하나는 스펙을 벗어난 손상 EPUB에 대한 방어 결함(spine이 비HTML 리소스를 직접 참조할 때 그 바이너리가 텍스트로 잘못 디코딩되는 문제)이었고, 다른 하나는 조사 끝에 버그가 아닌 것으로 밝혀진 포맷 자체의 특성(EPUB은 zip 압축 저장, TXT는 비압축 — 정상 EPUB이라면 변환 후 용량이 커 보이는 게 당연함)이었다. 전자만 수정 대상이었고, 겸사겸사 TXT→EPUB의 zip 압축 레벨도 최댓값으로 올렸다.
-
-### Fixed
-- **`epub_to_text()` — spine 항목의 media-type 미검증으로 인한 바이너리 오디코딩 방지** — manifest `<item>` 파싱 시 `media-type` 속성을 함께 읽어, spine 순회 단계에서 `application/xhtml+xml` / `text/html` / `text/x-oeb1-document`가 아닌 항목(이미지 등 비HTML 리소스가 spine에 직접 걸린 손상된 EPUB의 경우)을 건너뛰도록 수정. media-type 속성이 없는 항목은 확장자(`.html`/`.xhtml`)로 폴백 판단. 기존에는 이런 항목의 바이너리 데이터를 `decode("utf-8","replace")`로 강제 디코딩해, 손상된 바이트가 U+FFFD 치환 문자(UTF-8 3바이트)로 부풀려지며 결과 텍스트 용량이 불필요하게 커지고 있었음.
+손상된 EPUB을 변환하면 텍스트 파일이 지나치게 커지던 문제를 고쳤습니다.
 
 ### Changed
-- **`txt_to_epub()` — zip 압축 레벨 명시** — `zipfile.ZipFile` 호출에 `compresslevel=9`를 명시해, zlib 기본값(레벨 6 상당) 대신 최대 압축을 사용하도록 변경. 실측 절감폭은 미미(~0.75%)하나 비용 없는 개선이라 반영.
+- **Text Converter, TXT를 EPUB으로** — 가장 높은 압축을 써서 책 파일이 조금 작아집니다.
 
----
+### Fixed
+- **Text Converter, 손상된 EPUB** — 이미지를 챕터처럼 적어 둔 손상된 책에서 이미지 데이터가 텍스트로 들어가 용량이 커졌습니다. 이제 그런 항목은 건너뜁니다.
+
+### 알아둘 점
+- 텍스트 파일이 원래 EPUB보다 큰 것은 정상입니다. EPUB은 압축되어 있고 텍스트는 그렇지 않기 때문입니다.
 
 ## [1.1.2] — 2026-05-14
 
-Text Merger에 MD 출력 형식 선택 기능이 추가된 자리. 기존 `.txt` 고정 출력에서 `.txt` / `.md` 라디오버튼 선택으로 확장되며, `.md` 출력 시 파일 구분선이 `## 파일명` 헤더 + `---` 마크다운 양식으로 자동 전환된다. 내부적으로는 앱 아이콘 base64 데이터(`_APP_ICON_B64`, 1,090줄)가 `fns_icon.py`로 분리되어 메인 모듈 규모가 줄었다.
+Text Merger의 결과를 Markdown으로 저장할 수 있습니다.
 
 ### Added
-- **Text Merger — MD 출력 형식 추가** — 저장 설정 영역에 `출력 형식: TXT / MD` 라디오버튼이 추가됨. MD 선택 시 기본 파일명 `merged.md`, 저장 필터 `Markdown Files (*.md)`, 파일 구분선 양식 `## 파일명\n\n내용\n\n---`으로 자동 전환. 구분선 체크박스를 끄면 형식 무관하게 구분선 없이 병합되는 기존 동작 유지. 출력 형식 선택은 설정으로 저장·복원됨. 5개 언어 번역(`Output Format:`) 추가.
+- **Text Merger, 출력 형식** — TXT와 MD 중에서 고릅니다. MD를 고르면 파일마다 `## 파일명` 제목과 `---` 구분선이 들어가고, 기본 파일명은 `merged.md`가 됩니다. 고른 형식은 저장됩니다.
 
-### Internal
-- **`fns_icon.py` 분리** — 메인 모듈에 인라인으로 존재하던 앱 아이콘 base64 데이터(`_APP_ICON_B64`, 1,090줄)를 `fns_icon.py`로 분리. PySide6 의존 없는 순수 데이터 파일. 메인 모듈은 `from fns_icon import _APP_ICON_B64`로 참조. 사용자 가시 변화 없음.
-
----
+### 개발자를 위한 내용
+- 앱 아이콘 데이터를 `fns_icon.py`로 나눴습니다.
 
 ## [1.1.1] — 2026-05-13
 
-v1.1.0의 *모듈화와 디자인 폴리싱* 다음 자리에서 도움말 모듈이 Qt Linguist 런타임 양식으로 마지막 합류하고 본체에 남아있던 i18n 결함이 정리되는 자리. 두 묶음(도움말 모듈의 5개 언어 분기 제거와 인스턴스 메서드 재구성, 본체 6곳의 한글 하드코드 `self.tr()`/`QT_TR_NOOP`/`QCoreApplication.translate` 정리)으로 구성. 한림(@MerciHanrim)과 Claude Opus 4.7의 페어 프로그래밍 합작품으로 v1.0.5부터 누적된 운영 패턴을 그대로 살린다 — 도움말 모듈 전환은 한림이 짚어주신 *도움말 시스템도 본체와 같은 Qt Linguist 워크플로로 통합하자*는 방향에서 출발해 인스턴스 메서드 재구성으로 자리잡았고, 본체 i18n 결함 정리는 도움말 버튼 툴팁 한 곳의 발견에서 본체 전체의 AST 기반 전수 검사로 확장된 자연스러운 호흡을 따랐다.
+도움말이 다섯 언어로 표시됩니다.
 
 ### Changed
-- **도움말 모듈의 Qt Linguist 전환 마무리 (v1.1.1 다국어 트랙 — 도움말 모듈 합류)** — `fns_help.py`의 `_build_help_html()`이 5개 언어(ko/en/ja/zh_cn/zh_tw) Python 분기 약 1,100줄을 직접 보유하던 양식에서, `HelpDialog`의 인스턴스 메서드 세 개 (`_get_intro()`, `_get_sections()`, `_render_section()`)로 재구성됨. 모든 사용자 가시 도움말 콘텐츠는 영문 base + `self.tr()` wrap 양식으로 통일되어, 런타임에 `QTranslator`를 통해 `help_*.qm`으로 해석. `_section_icons` 매핑이 다국어 번역된 section title을 key로 lookup하던 양식에서 section index 기반으로 단순화 (`_SECTION_ICONS` 클래스 상수 8개 항목 — 언어 변경 시 lookup이 깨지지 않는 안정성 확보). `_render_section()`은 기존 `_build_help_html()` 내부의 헬퍼 함수와 `HelpDialog._build` 내부 인라인 렌더 로직 두 군데에 중복 존재하던 HTML 렌더를 `HelpDialog._render_section(entry)` 인스턴스 메서드로 통합, 단일 렌더 경로로 응집. 동시에 `_build_help_html()`의 legacy full-page HTML 렌더 경로(약 180줄, `_data_only=False` 분기)가 본체와 `preview_ui` 양쪽에서 호출되지 않아 통째로 제거되었고, `_get_help_data()` 모듈 함수도 제거. `fns_help.py`는 약 1,486 → 829줄로 축소 (-657줄, -44%). v1.1.0에서 본체 UI 문자열에 적용되었던 Qt Linguist 워크플로가 도움말 콘텐츠까지 일관되게 확장됨.
-- **`LicenseDialog` 클래스 신설 — `build_html()` static 메서드 패턴** — 기존 `_build_license_html()` 모듈 함수가 `LicenseDialog` 클래스의 `build_html()` static 메서드로 이전. License HTML 빌드 책임이 단일 클래스에 응집되어, `SettingsDialog`의 License 탭(`SettingsDialog._page_license()` 경유)과 독립 다이얼로그(`preview_ui.py._show_license()` 경유) 양쪽에서 동일 메서드를 재사용. 라이선스 페이지 상단의 summary banner 한 줄("Licensed under the MIT License · Free to use, modify, distribute, and sell · Copyright notice must be retained.")이 기존 `QCoreApplication.translate()` 호출에서 영문 하드코드로 전환 — MIT 라이선스 자체가 영문 표준 법률 문서이므로 summary 한 줄의 번역 가치가 낮고, 영문 표기가 라이선스 페이지의 사실상 표준. `preview_ui.py._show_license()`가 18줄의 인라인 다이얼로그 빌드에서 `LicenseDialog(self).exec()` 한 줄로 단축.
-- **본체 i18n 결함 정리 (v1.1.1 i18n 위생 트랙)** — v1.0.x 시절 단일 한국어 코드의 잔재로 본체에 남아있던 한글 하드코드 6곳이 정리됨. AST 기반 전수 검사(`audit_hardcoded_korean.py`, 아래 Added 참고)로 발견된 결함을 처리 패턴별로 분류해 적절한 wrap 방식 적용. **Pattern A (메서드 안, `self.tr()` 직접 적용)** — `AppSuite`의 도움말 버튼 setToolTip과 시작 로그 메시지가 `self.tr()`로 wrap, 본체 언어 설정에 따라 정상 다국어 표시. **Pattern B (모듈 레벨 함수, `QCoreApplication.translate` 사용)** — `epub_to_text()` 모듈 함수의 EPUB 메타데이터 `'저자: '` 출력이 `QCoreApplication.translate('EpubConverter', 'Author: ')`로 wrap, self가 없는 모듈 함수에 적용되는 표준 패턴. **Pattern C (클래스 변수, `QT_TR_NOOP`으로 mark only)** — `SettingsDialog._SECTIONS` 클래스 변수의 4개 사이드바 라벨(`'테마'`, `'언어 설정'`, `'단축키'`, `'라이선스'`)이 `QT_TR_NOOP('Theme')`/`QT_TR_NOOP('Language')`/`QT_TR_NOOP('Shortcuts')`/`QT_TR_NOOP('License')`로 mark, 실제 번역은 `__init__`/`_build`에서 `self.tr(label)` 호출 시점에 처리. `audit_hardcoded_korean.py`는 AST 기반이라 false positive 패턴(`LANG_NATIVE_FALLBACK`의 native locale name, `_combo_lang`의 EPUB 메타데이터, CSS font-family의 한글 폰트 식별자 3건)을 그대로 다시 검출하지만, 재실행 시 보고서의 false positive 목록을 가이드로 활용.
-- **코드 위생 정리** — 사용되지 않던 모듈 코드 -45줄 제거, `svg_html_img` 호출은 no-op stub로 전환. 외부 사용자 가시 변화 없음, 후속 작업 시 참조점 보존.
+- **도움말** — Windows 언어나 설정에서 고른 언어를 따르고, 언어를 바꾸면 바로 함께 바뀝니다.
 
 ### Fixed
-- **Debug Log 토글 시 Text Converter Book Info 패널 레이아웃 깨짐** — Text Converter 탭의 우측 Book Info 패널에서 Title / Author / Language / Chapter Split 4개 입력 필드의 라벨이 입력 박스에 가려지던 현상. Debug Log 패널 토글로 메인 윈도우 세로 공간이 줄어들 때 widgets가 충분한 height를 못 받아 spacing이 collapse되는 결함. 수정 방법: Book Info 패널을 `ScrollHintArea`로 wrap하여 세로 공간이 줄어도 입력 박스의 height와 spacing이 보장되도록 처리, 동시에 우측 사이드바의 다른 2개 패널도 `ScrollHintArea`로 선제 wrap하여 동일 결함의 잠재적 재발을 차단. v1.1.0부터 존재하던 문제.
-- **`preview_ui.py`의 dead `_t` import** — `preview_ui.py` L24에서 `FileNexusSuite`로부터 `_t` 심볼을 import하던 라인이 ImportError를 일으키던 상태. 본체에서 이미 `_t` 심볼이 사라졌으나 `preview_ui.py`만 import 목록 갱신을 누락했음. preview UI 안에서 `_t`가 실제로 호출되는 곳은 없는 dead reference. 수정: import 목록에서 `_t,` 제거. `preview_ui.py` 라인 수 약 753 → 738줄 (-15줄, `_show_license()` 단축 포함).
+- **Text Converter** — 디버그 로그를 펼치면 제목, 저자, 언어, 챕터 항목의 이름이 입력 칸에 가려지던 문제를 고쳤습니다.
+- **번역** — 설정 화면의 이름과 변환한 글의 저자 표시 등 여섯 곳이 어느 언어에서나 한국어로 나오던 문제를 고쳤습니다.
+
+### 개발자를 위한 내용
+- 도움말도 앱의 나머지 부분처럼 Qt Linguist를 씁니다. `audit_hardcoded_korean.py`로 번역 처리가 빠진 글을 찾을 수 있습니다.
+
+## [1.1.0] — 2026-05-12
+
+앱이 언어를 스스로 고르고, 긴 목록을 가볍게 다루며, 화면이 더 고르게 정돈되었습니다.
 
 ### Added
-- **`audit_hardcoded_korean.py` 검사 도구** — `FileNexusSuite.py`에서 `self.tr()`/`QT_TR_NOOP`/`QCoreApplication.translate` wrap이 누락된 한글 string literal을 AST 기반으로 전수 검사하는 신규 도구. docstring 제외, 번역 호출의 인자 자동 판별. 본 릴리즈 작업 중 6개 진짜 결함과 3개 false positive를 분류한 가이드로 사용됨. 본체 코드 변경 후 동일 검사를 재실행해 새로운 i18n 결함을 조기 발견하는 용도로 재사용 가능. 검사 도구 정착 과정에서 상대 경로 fix 후속 처리.
+- **처음 실행할 때의 언어** — Windows 언어를 따릅니다. 설정에서 바꿀 수 있습니다.
 
-### Tests
-- **513 → 512 passing (한림 환경, -1 변화)**, 0 failures / 0 errors / 5 intentional skips. `TestBuildHelpHtml`의 재작성(아래)으로 인한 net 변화.
-- **`TestBuildHelpHtml` 재작성 — Qt Linguist 런타임 양식** — 기존 9개 테스트 메서드는 `_build_help_html(_data_only=False, _lang=...)` 시그니처에 의존했으나, `_lang` 파라미터가 제거되면서 통째로 재작성. 새 양식은 `QTranslator` install/remove 사이클로 언어별 도움말 표시를 검증.
-- **i18n 결함 정리 검증 테스트 추가** — 본체 한글 하드코드 6곳이 모두 적절히 wrap되었는지 AST 기반 검증 (`audit_hardcoded_korean.py` 통합); `LicenseDialog.build_html()` static 메서드 호출 가능성 검증 (인스턴스 생성 없이 호출 가능).
+### Changed
+- **긴 파일 목록** — 모든 목록이 화면에 보이는 줄만 그려서, 파일이 많아도 덜 느려집니다.
+- **옆 패널** — 카드 사이가 더 또렷하게 나뉘고 제목에 색이 들어갑니다.
+- **Batch Renamer** — 진행 창이 앱의 테마와 어울립니다.
 
----
+### Fixed
+- **Text Merger** — 파일을 많이 선택하면 오른쪽 패널이 창 밖으로 밀려나던 문제를 고쳤습니다.
 
-> 이전 버전들의 변경 이력은 [`docs/changelog/CHANGELOG_archive_KO.md`](docs/changelog/CHANGELOG_archive_KO.md)에서 확인할 수 있습니다.
+### 개발자를 위한 내용
+- 도우미 함수와 테마를 `fns_utils.py`와 `fns_theme.py`로, 번역을 Qt Linguist 파일로 나눴습니다. 본체 파일이 약 15,660줄에서 13,270줄로 줄었습니다. 테스트 513개가 통과하며, 예전 번역 표만 읽던 테스트는 뺐습니다.
+
+## [1.0.11] — 2026-05-08
+
+Batch Renamer가 아주 큰 폴더에서도 멈추지 않습니다.
+
+### Added
+- **Batch Renamer, 툴팁** — 폴더 줄과 바뀔 이름에서도 전체 경로를 볼 수 있습니다.
+
+### Changed
+- **Batch Renamer, 많은 파일** — 추가와 이름 변경을 뒤에서 처리하고 진행 상황과 취소 버튼을 보여 줍니다. 폴더 1,767개, 파일 103,716개로 확인했습니다. 전에는 파일이 15만 개쯤 되면 창이 길게는 몇 분 동안 멈췄습니다.
+
+### Fixed
+- **Batch Renamer, 번호 자릿수** — 폴더마다 필요한 자릿수를 씁니다. 전에는 파일이 가장 많은 폴더를 모두가 따라갔습니다.
+- **Batch Renamer, 빈 폴더** — 폴더마다 창을 띄우지 않고 한 번에 알려 줍니다. 전에는 창이 쏟아져 앱이 꺼질 수 있었습니다.
+- **중국어** — 간체와 번체가 섞여 있던 글을 바로잡았습니다.
+
+### 개발자를 위한 내용
+- 코드 주석과 테스트, 주요 문서를 영어로 바꿨습니다. 테스트 594개가 통과합니다(+59).
+
+## [1.0.10] — 2026-04-25
+
+File Nexus Suite가 MIT 라이선스의 오픈 소스가 되었습니다.
+
+### Added
+- **LGPL 라이브러리** — 라이선스 화면에서 교체하는 방법을 안내합니다.
+- **README.txt** — 앱에 필요한 `_internal` 폴더를 지우지 말라는 안내를 넣었습니다.
+
+### Changed
+- **라이선스** — 저작권 표시만 남기면 자유롭게 쓰고, 고치고, 나누고, 판매할 수 있습니다. 이전 버전은 허락 없는 재배포와 판매를 금지했습니다.
+
+### 개발자를 위한 내용
+- 의존 라이브러리 7개의 라이선스가 MIT와 맞는지 확인했습니다. 테스트 535개가 통과합니다.
+
+## [1.0.9] — 2026-04-25
+
+기능은 그대로이고 내부를 정리한 버전입니다.
+
+### Changed
+- **중국어 간체** — 번역이 없는 글은 한국어보다 중국어 번체를 먼저 보여 줍니다.
+
+### 개발자를 위한 내용
+- 두 중국어에서 똑같던 번역 40개를 하나로 줄였습니다. `build_pyinstaller.py --strict`는 버전 번호가 서로 다르면 빌드를 멈춥니다. 테스트 535개가 통과합니다.
+
+## [1.0.8] — 2026-04-25
+
+테마를 바꾼 뒤에도 설정 창의 색이 바르게 나옵니다.
+
+### Changed
+- **설정 창의 출력 폴더** — 테마나 언어를 바꿔도 아직 저장하지 않은 경로가 남아 있습니다.
+
+### Fixed
+- **설정 창의 색** — 밝은 테마와 어두운 테마를 오가면 일부 글자와 테두리가 창을 다시 열 때까지 예전 색으로 남았습니다. v1.0.5부터 있던 문제입니다.
+- **설정 창의 언어** — 출력 폴더 버튼이 예전 언어로 남던 문제를 고쳤습니다.
+
+### 개발자를 위한 내용
+- 테마나 언어가 바뀌면 창의 페이지를 새로 만듭니다. 이를 지키는 테스트 3개를 더해 534개가 통과합니다.
+
+## [1.0.7] — 2026-04-22
+
+내부를 정리한 버전입니다. 이제 바뀐 내용을 GitHub에서 자동으로 시험합니다.
+
+### Fixed
+- **버전 번호** — 앱과 파일 속성, README가 같은 버전을 보여 줍니다.
+- **소스에서 실행할 때** — 필요한 패키지 목록에 없는 패키지가 적혀 있었고, HWPX에 필요한 `python-hwpx`가 빠져 있었습니다.
+
+### 알려진 문제
+- 밝은 테마에서 어두운 테마로 바꾸면 설정 창 일부가 다시 열 때까지 예전 색으로 남습니다. v1.0.8에서 고쳤습니다.
+
+### 개발자를 위한 내용
+- GitHub Actions가 Windows와 Python 3.10에서 테스트를 돌립니다. 쓰지 않는 번역 15개를 지우고, 테스트 관리 방법을 `TEST_MANAGEMENT_POLICY.md`에 적었습니다. 테스트 531개가 통과합니다.
+
+## [1.0.6] — 2026-04-21
+
+손상된 텍스트 파일을 안전하게 다루고, Text Merger가 HWPX를 읽습니다.
+
+### Added
+- **Bulk Fixer의 손상된 파일** — 손상된 글자가 5,000자 이하이면 교정하고 리포트를 남깁니다. 그보다 많으면 원본을 건드리지 않고 리포트만 남깁니다.
+- **Text Fixer의 손상된 파일** — 경고와 함께 파일을 열고, 손상된 곳은 `�`로 표시합니다.
+- **Text Merger, HWPX** — 한컴오피스의 HWPX 문서를 병합할 수 있습니다. 예전 HWP 형식은 지원하지 않는다고 안내합니다.
+- **Text Merger, 추천 인코딩** — 목록의 파일에 맞는 저장 인코딩을 추천합니다.
+
+### Changed
+- **Text Converter** — Bulk Fixer처럼 파일을 놓는 곳을 따로 둔 새 배치입니다.
+- **속도** — 몇 분씩 걸리던 손상된 파일을 1초 안에 읽고, 아주 큰 파일의 미리보기도 바로 나옵니다.
+
+### Fixed
+- **Text Merger** — 목록에서 지운 파일이 병합 결과에 들어갈 수 있던 문제를 고쳤습니다.
+- **목록** — 열 제목을 눌러 정렬하는 기능이 다시 동작합니다.
+- **설정 창** — 중국어 번체에서 다른 언어로 바꾸면 일부 글이 중국어로 남던 문제를 고쳤습니다.
+- **짧은 한국어 파일** — CP949 파일의 신뢰도가 0%로 나오지 않고 알맞게 표시됩니다.
+
+### 알려진 문제
+- 밝은 테마에서 어두운 테마로 바꾸면 설정 창 일부가 다시 열 때까지 예전 색으로 남습니다. v1.0.8에서 고쳤습니다.
+
+### 개발자를 위한 내용
+- 테스트 527개가 통과합니다(+25).
+
+## [1.0.5] — 2026-04-19
+
+Text Merger에서 인코딩을 고르기 쉬워졌습니다.
+
+### Added
+- **Text Merger, 인코딩** — Shift-JIS (일본어)처럼 관련 언어를 함께 적고, 잘 모르겠으면 UTF-8을 고르라고 안내합니다.
+
+### Fixed
+- **Text Merger, 안내 글** — 언어를 바꿔도 아래쪽 상태 글이 한국어로 남던 문제를 고쳤습니다.
+
+### 개발자를 위한 내용
+- 겹치는 번역 74개를 지웠습니다. 이 버전부터 커밋과 태그에 서명합니다. 테스트 502개가 통과합니다(+30).
+
+## [1.0.4] — 2026-04-18
+
+Text Merger가 더 많은 인코딩으로 저장하고, 글자가 사라지기 전에 알려 줍니다.
+
+### Added
+- **Text Merger, 인코딩 3가지 추가** — Shift-JIS, GBK, Big5로 저장할 수 있습니다.
+- **저장하기 전 경고** — 고른 인코딩으로 담을 수 없는 글자가 있으면 얼마나 바뀌는지 보여 주고 계속할지 묻습니다.
+- **신뢰도 색** — 인코딩을 얼마나 확실하게 찾았는지 네 가지 색으로 보여 줍니다.
+
+### Fixed
+- **인코딩 감지** — 영어로 시작하는 일본어와 중국어 파일을 한국어로 잘못 읽던 문제를 고쳤습니다.
+- **인코딩 표시** — Shift-JIS, GBK, Big5가 목록에서 각자의 색으로 나옵니다.
+
+### 개발자를 위한 내용
+- 두 개였던 인코딩 감지 함수를 하나로 합쳤습니다. 테스트 472개가 통과합니다(+21).
+
+## [1.0.3] — 2026-04-18
+
+Text Fixer와 Bulk Fixer가 더 많은 인코딩을 바르게 읽습니다.
+
+### Fixed
+- **UTF-16** — 두 기능에서 UTF-16 파일의 글자가 깨지던 문제를 고쳤습니다.
+- **일본어와 중국어** — Shift-JIS, GBK, Big5 파일의 글자가 깨지던 문제를 고쳤습니다.
+
+### 개발자를 위한 내용
+- 다섯 언어와 다섯 인코딩으로 만든 견본 25개를 모두 바르게 읽습니다. 전에는 13개였습니다. 테스트와 견본 파일을 공개했습니다.
+
+## [1.0.2] — 2026-04-17
+
+Tag Editor, Bulk Fixer, Text Converter의 문제를 하나씩 고쳤습니다.
+
+### Fixed
+- **Tag Editor** — 폴더를 읽는 동안 앱을 닫으면 먼저 확인합니다.
+- **Bulk Fixer** — 중국어 화면에서 설명 하나가 한국어로 나오던 문제를 고쳤습니다.
+- **Text Converter** — EPUB에서 챕터의 첫 줄이 제목과 본문에 두 번 나오던 문제를 고쳤습니다.
+
+### 개발자를 위한 내용
+- 쓰지 않는 코드를 지우고, 빌드할 때 README.txt를 자동으로 복사합니다.
+
+## [1.0.1] — 2026-04-14
+
+언어와 인코딩 문제를 고쳤습니다.
+
+### Added
+- **도움말** — Text Fixer의 Ctrl+F 검색을 설명합니다.
+
+### Changed
+- **Text Merger와 Text Fixer** — 저장 창이 Output 폴더에서 열립니다.
+- **화면** — Text Converter와 Bulk Fixer의 진행 막대가 같아지고, 선택 상자의 글이 잘리지 않습니다.
+
+### Fixed
+- **언어** — 영어, 일본어, 중국어 화면에서 글 100곳쯤이 한국어로 나오던 문제를 고쳤습니다.
+- **Text Fixer와 Bulk Fixer, 인코딩 감지** — BOM이 있는 UTF-8 파일의 글자가 깨지던 문제를 고쳤습니다.
+- **파일 크기** — 원본의 인코딩으로 저장합니다. 전에는 늘 UTF-8로 저장해서 65MB 파일이 125MB로 커지기도 했습니다.
+
+[1.1.4]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.4
+[1.1.3]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.3
+[1.1.2]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.2
+[1.1.1]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.1
+[1.1.0]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.0
+[1.0.11]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.11
+[1.0.10]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.10
+[1.0.9]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.9
+[1.0.8]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.8
+[1.0.7]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.7
+[1.0.6]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.6
+[1.0.5]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.5
+[1.0.4]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.4
+[1.0.3]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.3
+[1.0.2]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.2
+[1.0.1]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.1

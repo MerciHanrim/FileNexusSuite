@@ -1,15 +1,10 @@
-# Changelog
+# Changelog of the Python version
 
-**English** | [한국어](./CHANGELOG_KO.md)
+**English** · [한국어](./CHANGELOG_KO.md)
 
-This document records the major changes for this project, version by version.
+The versions 1.0.1 to 1.1.4 of File Nexus Suite, written in Python. Version 2 is a new native Windows app with [its own changelog](../windows/CHANGELOG.md).
 
-For user-facing release notes, refer to the [GitHub Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) page.
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-
-**v1.0.x ~ v1.1.0 history:** [`docs/changelog/CHANGELOG_archive.md`](docs/changelog/CHANGELOG_archive.md)
-
----
+These entries were shortened in December 2026. The detailed originals are kept with the source of v1.1.4: [v1.1.1 to v1.1.4](https://github.com/MerciHanrim/FileNexusSuite/blob/v1.1.4/CHANGELOG.md), [v1.0.1 to v1.1.0](https://github.com/MerciHanrim/FileNexusSuite/blob/v1.1.4/docs/changelog/CHANGELOG_archive.md).
 
 ## [1.1.4] — 2026-12-17
 
@@ -28,57 +23,244 @@ A maintenance release for defects that could lose a result, overwrite a file, or
 - **Tag Editor — "Replace existing tag"** — It only re-added the same tag. It now replaces the tags on the chosen side of the name with the new ones.
 - **Help** — DOCX and PDF files are turned into TXT with Text Merger, not Text Converter (all five languages).
 
-### Tests
-- `TestV114Fixes` added (12 tests); 519 passed, 5 skipped.
+### Good to know
+- Converting the same file again in Text Converter saves a new file such as `name (2)` instead of overwriting the earlier result.
 
----
+### For developers
+- 12 tests were added; 519 pass. This is the last version written in Python.
 
 ## [1.1.3] — 2026-08-20
 
-Started from a user report that EPUB→TXT conversion output was more than twice the size of the source EPUB. Investigation split into two threads — one a real defect: malformed, spec-violating EPUBs with non-HTML resources referenced directly in the spine had that binary data force-decoded as text. The other turned out, after investigation, not to be a bug at all: a format-inherent characteristic (EPUB is stored as a compressed zip, TXT is uncompressed — a well-formed EPUB is expected to look larger once converted). Only the former needed fixing; the TXT→EPUB zip compression level was also bumped to maximum along the way.
-
-### Fixed
-- **`epub_to_text()` — guard against binary mis-decoding from unvalidated spine media-type** — Manifest `<item>` parsing now also captures the `media-type` attribute, and spine traversal skips any item whose media-type isn't `application/xhtml+xml` / `text/html` / `text/x-oeb1-document` (i.e., non-HTML resources such as images incorrectly referenced directly in a malformed EPUB's spine). Items without a media-type attribute fall back to extension matching (`.html`/`.xhtml`). Previously such items had their binary content force-decoded via `decode("utf-8","replace")`, turning invalid bytes into U+FFFD replacement characters (3 bytes in UTF-8) and needlessly inflating the output text size.
+Converting a damaged EPUB could produce a text file that was far too large.
 
 ### Changed
-- **`txt_to_epub()` — explicit zip compression level** — `zipfile.ZipFile` now passes `compresslevel=9` instead of relying on zlib's default (~level 6), for maximum compression. Measured savings are marginal (~0.75%) but the change is cost-free.
+- **Text Converter, TXT to EPUB** — New books use the strongest compression and become slightly smaller.
 
----
+### Fixed
+- **Text Converter, damaged EPUBs** — Some damaged books list images as if they were chapters. Their data was written into the text and inflated it. Such entries are now skipped.
+
+### Good to know
+- A text file that is larger than its EPUB is normal: an EPUB is compressed, a text file is not.
 
 ## [1.1.2] — 2026-05-14
 
-Text Merger gains an MD output format option. The previously fixed `.txt` output now offers a `.txt` / `.md` radio button selection; when MD is selected, file separators automatically switch to `## filename` header + `---` Markdown form. Internally, the app icon base64 data (`_APP_ICON_B64`, 1,090 lines) is extracted to `fns_icon.py`, reducing the main module's line count.
+Text Merger can save its result as Markdown.
 
 ### Added
-- **Text Merger — MD output format** — A `Output Format: TXT / MD` radio button group is added to the save settings area. When MD is selected, the default filename becomes `merged.md`, the save filter switches to `Markdown Files (*.md)`, and the file separator format changes to `## filename\n\ncontent\n\n---`. Disabling the separator checkbox preserves the existing no-separator merge behavior regardless of format. The output format selection is saved and restored with other settings. Translations for `Output Format:` added for all 5 languages.
+- **Text Merger, output format** — Choose TXT or MD. With MD, every file begins with a `## filename` heading and ends with `---`, and the default name is `merged.md`. The choice is remembered.
 
-### Internal
-- **`fns_icon.py` extracted** — App icon base64 data (`_APP_ICON_B64`, 1,090 lines) extracted from the main module into `fns_icon.py`. Pure data file with no PySide6 dependency. Main module references it via `from fns_icon import _APP_ICON_B64`. No user-visible change.
-
----
+### For developers
+- The data of the app icon moved into its own file, `fns_icon.py`.
 
 ## [1.1.1] — 2026-05-13
 
-v1.1.1 follows v1.1.0's *modularization and design polishing* by bringing the help module into the Qt Linguist runtime fold and cleaning up the i18n defects still lingering in the main module. The release bundles two threads (help module's five-language Python branch removal with instance-method reorganization, and main module's six Korean-hardcode sites wrapped in `self.tr()`/`QT_TR_NOOP`/`QCoreApplication.translate`). The release is a pair programming collaborative work of Hanrim (@MerciHanrim) and Claude Opus 4.7, retaining the operational pattern accumulated since v1.0.5 — the help module migration started from Hanrim's direction of *bringing the help system into the same Qt Linguist workflow as the main UI* and landed as instance-method reorganization, while the main-module i18n cleanup followed a natural rhythm starting from a single help-button tooltip discovery and expanding into an AST-based audit of the entire main module.
+The help now appears in all five languages.
 
 ### Changed
-- **Help module Qt Linguist migration finalized (v1.1.1 localization track — help module joining)** — `fns_help.py`'s `_build_help_html()` reorganized from five-language Python branches (~1,100 lines) into three instance methods of `HelpDialog` (`_get_intro()`, `_get_sections()`, `_render_section()`). All user-visible help content unified under English base + `self.tr()` wrap, resolved at runtime via `QTranslator` against `help_*.qm`. `_section_icons` mapping switched from translated-title lookup to index-based lookup (`_SECTION_ICONS` class constant, 8 entries — stable across language switches). `_render_section()` absorbed as `HelpDialog._render_section(entry)` instance method, consolidating two previously duplicated render paths in `_build_help_html()`'s internal helper and `HelpDialog._build`'s inline render logic into a single render path. The legacy `_data_only=False` full-page render path (~180 lines) was removed along with the `_get_help_data()` module helper — neither was called by main or `preview_ui`. `fns_help.py` shrinks from ~1,486 → 829 lines (-657 lines, -44%). The Qt Linguist workflow established for main UI strings in v1.1.0 now extends consistently to help content.
-- **`LicenseDialog` class introduced with reusable `build_html()` staticmethod** — `_build_license_html()` module function migrated to `LicenseDialog.build_html()` staticmethod, consolidating license HTML build responsibility into a single class. The same staticmethod is reused by `SettingsDialog`'s License tab (via `SettingsDialog._page_license()`) and by the standalone dialog (via `preview_ui.py._show_license()`). The license page's summary banner — "Licensed under the MIT License · Free to use, modify, distribute, and sell · Copyright notice must be retained." — switched from `QCoreApplication.translate()` to hard-coded English, since the MIT License is an English-standard legal text and English representation is the de facto standard for the license page. `preview_ui.py._show_license()` shortened from 18-line inline dialog build to a single `LicenseDialog(self).exec()` call.
-- **Main module i18n defects cleaned up (v1.1.1 i18n hygiene track)** — Six remaining Korean-hardcode sites in the main module — leftovers from v1.0.x single-language code — cleaned up. AST-based audit (`audit_hardcoded_korean.py`, see Added below) classified defects by handling pattern, applying the appropriate wrap form to each. **Pattern A (within methods, `self.tr()` applied directly)** — `AppSuite`'s help button setToolTip and startup log message wrapped in `self.tr()`, displaying correctly in the configured UI language. **Pattern B (module-level functions, `QCoreApplication.translate` used)** — `epub_to_text()`'s EPUB metadata `'저자: '` output wrapped in `QCoreApplication.translate('EpubConverter', 'Author: ')`, the standard pattern for module-level functions without `self`. **Pattern C (class variables, marked with `QT_TR_NOOP` only)** — `SettingsDialog._SECTIONS`'s four sidebar labels (`'테마'`, `'언어 설정'`, `'단축키'`, `'라이선스'`) marked with `QT_TR_NOOP('Theme')`/`QT_TR_NOOP('Language')`/`QT_TR_NOOP('Shortcuts')`/`QT_TR_NOOP('License')`, with actual translation occurring at `self.tr(label)` call sites in `__init__`/`_build`. `audit_hardcoded_korean.py` retains its AST-based form, which re-detects three false-positive patterns (`LANG_NATIVE_FALLBACK`'s native locale names, `_combo_lang`'s EPUB metadata, CSS font-family Korean font identifiers); the false-positive list in the report serves as a guide for re-runs.
-- **Code hygiene cleanup** — Removed 45 lines of dead module code; `svg_html_img` call reduced to no-op stub. No user-visible change; anchor retained for future work.
+- **Help** — It follows the language of Windows or the one chosen in Settings, and changes at once when you switch.
 
 ### Fixed
-- **Text Converter Book Info panel layout breakage when Debug Log toggled** — In the Text Converter tab's right-hand Book Info panel, the labels of the four input fields (Title / Author / Language / Chapter Split) were hidden under the input boxes. When the Debug Log panel was expanded, the main window's vertical space shrank, widgets failed to receive sufficient height, and spacing collapsed. Fixed by wrapping the Book Info panel in `ScrollHintArea` to preserve input height and spacing under reduced vertical space, with the other two right-sidebar panels also preemptively wrapped in `ScrollHintArea` to block the same defect pattern from recurring. Issue had been present since v1.1.0.
-- **Dead `_t` import in `preview_ui.py`** — At L24 of `preview_ui.py`, an import of the `_t` symbol from `FileNexusSuite` was causing an ImportError. The main module had already removed the `_t` symbol, but `preview_ui.py`'s import list missed the update. `_t` was never actually called inside `preview_ui.py` — a dead reference. Fixed by removing `_t,` from the import list. `preview_ui.py` line count ~753 → 738 (-15 lines, including the `_show_license()` shortening).
+- **Text Converter** — With the debug log open, the labels of title, author, language and chapters were hidden behind the input boxes.
+- **Translations** — Six texts were still Korean in every language, among them the labels in Settings and the author line in converted texts.
+
+### For developers
+- The help uses Qt Linguist like the rest of the app. `audit_hardcoded_korean.py` finds texts that were not prepared for translation.
+
+## [1.1.0] — 2026-05-12
+
+The app chooses its language by itself, handles long lists smoothly and looks more even.
 
 ### Added
-- **`audit_hardcoded_korean.py` audit tool** — New tool that performs an AST-based audit of Korean string literals lacking `self.tr()`/`QT_TR_NOOP`/`QCoreApplication.translate` wrap in `FileNexusSuite.py`. Excludes docstrings and detects translation-call arguments. Used during this release to classify six real defects and three false positives. Reusable for catching new i18n defects after future main-module changes. Relative-path fix applied during tool stabilization.
+- **Language at the first start** — The app follows the language of Windows. You can change it in Settings.
 
-### Tests
-- **513 → 512 passing on Hanrim's environment (-1 change)**, 0 failures / 0 errors / 5 intentional skips. Net change reflects `TestBuildHelpHtml` rewrite (below).
-- **`TestBuildHelpHtml` rewritten — Qt Linguist runtime form** — The previous 9 test methods depended on the `_build_help_html(_data_only=False, _lang=...)` signature; with the `_lang` parameter removed, the test class was rewritten wholesale. The new form uses `QTranslator` install/remove cycles to verify per-language help rendering.
-- **i18n defect cleanup verification tests added** — AST-based verification that all six main-module Korean hardcodes are properly wrapped (integrating `audit_hardcoded_korean.py`); verification that `LicenseDialog.build_html()` is callable as a staticmethod without instance creation.
+### Changed
+- **Long file lists** — All lists draw only the rows you can see, so many files no longer slow them down.
+- **Side panels** — Cards are set apart more clearly and have coloured titles.
+- **Batch Renamer** — The progress window matches the theme of the app.
 
----
+### Fixed
+- **Text Merger** — Selecting many files pushed the right panel out of the window.
 
-> For the change history of earlier versions, see [`docs/changelog/CHANGELOG_archive.md`](docs/changelog/CHANGELOG_archive.md).
+### For developers
+- Helper functions and themes moved into `fns_utils.py` and `fns_theme.py`, translations into Qt Linguist files. The main file shrank from about 15,660 to 13,270 lines. 513 tests pass; tests that only read the old translation table were removed.
+
+## [1.0.11] — 2026-05-08
+
+Batch Renamer stays responsive with very large folders.
+
+### Added
+- **Batch Renamer, tooltips** — Folder rows and new names also show the full path.
+
+### Changed
+- **Batch Renamer, many files** — Adding and renaming run in the background, with progress and a cancel button. Tested with 103,716 files in 1,767 folders; before, about 150,000 files froze the window for up to minutes.
+
+### Fixed
+- **Batch Renamer, number of digits** — Every folder now uses the digits it needs. Before, the largest folder decided for all.
+- **Batch Renamer, empty folders** — They are reported in one message instead of one per folder, which could crash the app.
+- **Chinese** — Texts in the wrong script were corrected.
+
+### For developers
+- Comments, tests and the main documents are in English. 594 tests pass (+59).
+
+## [1.0.10] — 2026-04-25
+
+File Nexus Suite is open source under the MIT License.
+
+### Added
+- **Libraries under the LGPL** — The license page explains how to replace them.
+- **README.txt** — A note asks you not to delete the `_internal` folder, which the app needs.
+
+### Changed
+- **License** — You may use, change, share and sell the app, as long as the copyright notice stays. Earlier versions did not allow sharing or reselling without permission.
+
+### For developers
+- The licenses of all seven dependencies were checked against MIT. 535 tests pass.
+
+## [1.0.9] — 2026-04-25
+
+A maintenance version without changes to the functions.
+
+### Changed
+- **Simplified Chinese** — If a text is missing, the app shows the Traditional Chinese one before Korean.
+
+### For developers
+- 40 translations that were the same in both Chinese languages are kept once. `build_pyinstaller.py --strict` stops when version numbers differ. 535 tests pass.
+
+## [1.0.8] — 2026-04-25
+
+The Settings window shows the right colours after the theme changes.
+
+### Changed
+- **Settings, output folder** — A path that is not saved yet stays when the theme or language changes.
+
+### Fixed
+- **Settings, colours** — After a switch between light and dark, some labels and frames kept the old colours until the window was opened again. The problem had been there since v1.0.5.
+- **Settings, language** — The buttons of the output folder kept the old language.
+
+### For developers
+- The pages of the window are built again after such a change. Three tests guard this; 534 pass.
+
+## [1.0.7] — 2026-04-22
+
+A maintenance version: every change is now tested automatically on GitHub.
+
+### Fixed
+- **Version number** — The app, the file properties and the README show the same version.
+- **Running from source** — The list of required packages named one that does not exist and lacked `python-hwpx`, which HWPX files need.
+
+### Known issue
+- After a switch from a light to a dark theme, parts of the Settings window keep the old colours until it is opened again. Fixed in v1.0.8.
+
+### For developers
+- GitHub Actions runs the tests on Windows with Python 3.10. 15 unused translations were removed, and `TEST_MANAGEMENT_POLICY.md` describes how tests are kept. 531 tests pass.
+
+## [1.0.6] — 2026-04-21
+
+Damaged text files are handled with care, and Text Merger reads HWPX.
+
+### Added
+- **Damaged files in Bulk Fixer** — Files with up to 5,000 damaged characters are corrected and get a report. Files with more are left alone, and only the report is written.
+- **Damaged files in Text Fixer** — The file opens with a warning, and damaged spots appear as `�`.
+- **Text Merger, HWPX** — Documents of Hancom Office can be merged. For the older HWP format a message explains that it is not supported.
+- **Text Merger, recommended encoding** — The app suggests one that suits the files in the list.
+
+### Changed
+- **Text Converter** — New layout with a separate drop zone, like Bulk Fixer.
+- **Speed** — Damaged files that took minutes are read in under a second, and previews of very large files appear at once.
+
+### Fixed
+- **Text Merger** — Files that had been removed from the list could still end up in the merged text.
+- **Lists** — Sorting by a click on the column title works again.
+- **Settings** — After a switch from Traditional Chinese, some texts stayed Chinese.
+- **Short Korean files** — Files in CP949 show a sensible confidence instead of 0 %.
+
+### Known issue
+- After a switch from a light to a dark theme, parts of the Settings window keep the old colours until it is opened again. Fixed in v1.0.8.
+
+### For developers
+- 527 tests pass (+25).
+
+## [1.0.5] — 2026-04-19
+
+Choosing an encoding in Text Merger became easier.
+
+### Added
+- **Text Merger, encodings** — The list names the language of each encoding, for example Shift-JIS (Japanese), and a hint recommends UTF-8 when you are unsure.
+
+### Fixed
+- **Text Merger, messages** — The status line stayed Korean after a switch to another language.
+
+### For developers
+- 74 duplicate translations were removed. Commits and tags are signed from this version on. 502 tests pass (+30).
+
+## [1.0.4] — 2026-04-18
+
+Text Merger saves in more encodings and warns before characters are lost.
+
+### Added
+- **Text Merger, three more encodings** — Shift-JIS, GBK and Big5.
+- **Warning before saving** — If the chosen encoding cannot store some characters, the app shows how many are affected and asks whether to go on.
+- **Confidence in colour** — Four colours show how sure the detection of an encoding is.
+
+### Fixed
+- **Detection** — Japanese and Chinese files that begin with English text were taken for Korean.
+- **Encoding labels** — Shift-JIS, GBK and Big5 have their own colours in the list.
+
+### For developers
+- Two functions for detecting encodings became one. 472 tests pass (+21).
+
+## [1.0.3] — 2026-04-18
+
+Text Fixer and Bulk Fixer read files in more encodings correctly.
+
+### Fixed
+- **UTF-16** — Files in UTF-16 were garbled in both fixers.
+- **Japanese and Chinese** — Files in Shift-JIS, GBK and Big5 were garbled.
+
+### For developers
+- Of 25 sample files in five languages and five encodings, all are read correctly; before, 13 were. The tests and their sample files are public.
+
+## [1.0.2] — 2026-04-17
+
+Three corrections in Tag Editor, Bulk Fixer and Text Converter.
+
+### Fixed
+- **Tag Editor** — Closing the app while a folder is being read asks for confirmation.
+- **Bulk Fixer** — One description was Korean in the Chinese versions.
+- **Text Converter** — The first line of a chapter appeared twice in an EPUB, as the title and in the text.
+
+### For developers
+- Unused code was removed, and the build copies README.txt by itself.
+
+## [1.0.1] — 2026-04-14
+
+Corrections for languages and encodings.
+
+### Added
+- **Help** — Search with Ctrl+F in Text Fixer is explained.
+
+### Changed
+- **Text Merger and Text Fixer** — The save window opens in the Output folder.
+- **Appearance** — Progress bars look the same in Text Converter and Bulk Fixer, and drop-down lists no longer cut off their text.
+
+### Fixed
+- **Languages** — About 100 texts were Korean in the English, Japanese and Chinese versions.
+- **Text Fixer and Bulk Fixer, detection** — UTF-8 files with a BOM were garbled.
+- **File size** — Files are saved in their original encoding. Before, they were always saved as UTF-8 and could grow from 65 to 125 MB.
+
+[1.1.4]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.4
+[1.1.3]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.3
+[1.1.2]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.2
+[1.1.1]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.1
+[1.1.0]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.1.0
+[1.0.11]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.11
+[1.0.10]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.10
+[1.0.9]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.9
+[1.0.8]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.8
+[1.0.7]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.7
+[1.0.6]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.6
+[1.0.5]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.5
+[1.0.4]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.4
+[1.0.3]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.3
+[1.0.2]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.2
+[1.0.1]: https://github.com/MerciHanrim/FileNexusSuite/releases/tag/v1.0.1
