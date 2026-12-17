@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [2.0.0] — not released yet
+## [2.0.0] — 2026-12-18
 
 File Nexus Suite is written anew as a native Windows app in C# and WPF. The six functions are the same, with a new design. This list names what matters when coming from v1.1.4; every difference is in [README.md](./README.md#deliberate-differences-from-v113).
 
