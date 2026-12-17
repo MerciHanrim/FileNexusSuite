@@ -2659,7 +2659,7 @@ Continue?</source>
         <location filename="../FileNexusSuite.py" line="6083" />
         <location filename="../FileNexusSuite.py" line="6848" />
         <source>Fix</source>
-        <translation>수정 실행</translation>
+        <translation>교정 시작</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6085" />
@@ -2803,7 +2803,7 @@ Continue?</source>
         <location filename="../FileNexusSuite.py" line="6218" />
         <location filename="../FileNexusSuite.py" line="6869" />
         <source>// Original Text</source>
-        <translation>// 원본 텍스트</translation>
+        <translation>// 원본</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6221" />
@@ -2815,13 +2815,13 @@ Continue?</source>
         <location filename="../FileNexusSuite.py" line="6229" />
         <location filename="../FileNexusSuite.py" line="6870" />
         <source>// Fixed Text</source>
-        <translation>// 수정된 텍스트</translation>
+        <translation>// 교정본</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6232" />
         <location filename="../FileNexusSuite.py" line="6872" />
         <source>Fixed result will appear here...</source>
-        <translation>수정 결과가 여기에 표시됩니다...</translation>
+        <translation>교정 결과가 여기에 표시됩니다...</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6244" />
@@ -2938,7 +2938,7 @@ Please check if the original file is intact.</source>
     <message>
         <location filename="../FileNexusSuite.py" line="6440" />
         <source>✨  Fixing...</source>
-        <translation>✨  수정 중...</translation>
+        <translation>✨  교정 중...</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6480" />
@@ -2963,7 +2963,7 @@ Please check if the original file is intact.</source>
     <message>
         <location filename="../FileNexusSuite.py" line="6496" />
         <source>🌿  Done — %1 merges, %2 blanks fixed</source>
-        <translation>🌿  완료 — 줄 병합 %1건, 빈 줄 %2건 수정됨</translation>
+        <translation>🌿  완료 — 줄 병합 %1건, 빈 줄 %2건 교정</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6496" />

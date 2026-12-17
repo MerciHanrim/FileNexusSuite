@@ -15,6 +15,10 @@ public class FileRow(string path)
     public string Stem => System.IO.Path.GetFileNameWithoutExtension(Path);
     public string Extension => System.IO.Path.GetExtension(Path);
     public string Folder => System.IO.Path.GetDirectoryName(Path) ?? "";
+    /// <summary>The last two folders, which tell more than the beginning of a long path.</summary>
+    public string ShortFolder => Folder.Split('\\', StringSplitOptions.RemoveEmptyEntries) is { Length: > 2 } parts ? string.Join(" › ", parts[^2..]) : Folder;
+    /// <summary>Whether this file is being worked on right now.</summary>
+    public virtual bool Working => false;
     /// <summary>What screen readers say.</summary>
     public virtual string Caption => Name;
 }
@@ -28,36 +32,96 @@ public sealed class FileList : ListBox
 /// <summary>File list with sorting by name and reordering by drag and drop. Shared by the tabs.</summary>
 public partial class FileTable : UserControl
 {
-    /// <summary>Order the list was last sorted in; null once files were added or moved.</summary>
-    private bool? _ascending;
+    /// <summary>The title the list was last sorted by, and the order; null once files were added or moved.</summary>
+    private Button? _sortedBy;
+    private bool _ascending;
 
-    public FileTable() => InitializeComponent();
+    public FileTable()
+    {
+        InitializeComponent();
+        SizeChanged += FitDetail;
+    }
 
     public static readonly DependencyProperty PathWidthProperty = DependencyProperty.Register(nameof(PathWidth), typeof(double), typeof(FileTable), new PropertyMetadata(180.0));
     public static readonly DependencyProperty DetailProperty = DependencyProperty.Register(nameof(Detail), typeof(DataTemplate), typeof(FileTable), new PropertyMetadata(new DataTemplate()));
     public double PathWidth { get => (double)GetValue(PathWidthProperty); set => SetValue(PathWidthProperty, value); }
-    /// <summary>Optional extra content between the file name and the folder.</summary>
+    /// <summary>Optional column between the file name and the folder. It shares the room evenly with the name.</summary>
     public DataTemplate Detail { get => (DataTemplate)GetValue(DetailProperty); set => SetValue(DetailProperty, value); }
+    public static readonly DependencyProperty DetailWidthProperty = DependencyProperty.Register(nameof(DetailWidth), typeof(double), typeof(FileTable), new PropertyMetadata(0.0));
+    public double DetailWidth { get => (double)GetValue(DetailWidthProperty); private set => SetValue(DetailWidthProperty, value); }
+
+    private void FitDetail(object? sender, EventArgs e)
+    {
+        if (DetailHeader.Text.Length > 0) DetailWidth = Math.Max(80, (ActualWidth - PathWidth - StatusWidth - 20) / 2);
+    }
+
+    public static readonly DependencyProperty StatusWidthProperty = DependencyProperty.Register(nameof(StatusWidth), typeof(double), typeof(FileTable), new PropertyMetadata(0.0));
+    public static readonly DependencyProperty StatusProperty = DependencyProperty.Register(nameof(Status), typeof(DataTemplate), typeof(FileTable), new PropertyMetadata(new DataTemplate()));
+    public double StatusWidth { get => (double)GetValue(StatusWidthProperty); set => SetValue(StatusWidthProperty, value); }
+    /// <summary>Optional last column with the state of each file.</summary>
+    public DataTemplate Status { get => (DataTemplate)GetValue(StatusProperty); set => SetValue(StatusProperty, value); }
+
+    /// <summary>False where the table lies within a card.</summary>
+    public bool Framed
+    {
+        set
+        {
+            Frame.BorderThickness = new(value ? 1 : 0);
+            if (!value) Header.Background = Brushes.Transparent;
+        }
+    }
 
     public event Action? RowsChanged;
     public event Action? SelectionChanged;
     public event RoutedEventHandler? DeletePressed;
 
+    /// <summary>The text that takes the place of an empty list was clicked.</summary>
+    public event RoutedEventHandler? EmptyClick;
+
     public List<FileRow> Rows { get; private set; } = [];
     public List<FileRow> SelectedRows => [.. SelectedIndexes().Select(i => Rows[i])];
 
     /// <summary>Set while a task works on the files: the order cannot be changed then.</summary>
-    public bool Locked { get => !NameHeader.IsEnabled; set => NameHeader.IsEnabled = !value; }
+    public bool Locked { get => !NameHeader.IsEnabled; set => NameHeader.IsEnabled = PathHeader.IsEnabled = !value; }
 
-    public void SetHeaders(string name, string path) => (NameHeader.Content, PathHeader.Text) = (name, path);
+    public void SetHeaders(string name, string path, string status = "", string detail = "")
+    {
+        (NameHeader.Content, PathHeader.Content, StatusHeader.Text, DetailHeader.Text) = (name, path, status, detail);
+        FitDetail(this, EventArgs.Empty);
+    }
+
+    /// <summary>Shows this text while the list is empty.</summary>
+    public void SetEmptyNote(string text, string formats)
+    {
+        (EmptyNote.Content, EmptyNote.Tag) = (text, formats);
+        ShowEmptyNote();
+    }
+
+    private void ShowEmptyNote()
+    {
+        bool empty = Rows.Count == 0 && EmptyNote.Content != null;
+        EmptyNote.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
+        Header.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void EmptyNoteClick(object sender, RoutedEventArgs e) => EmptyClick?.Invoke(this, e);
+
+    /// <summary>Scrolls to a row, unless the mouse is over the list: the user is looking at something else then.</summary>
+    public void Follow(FileRow row)
+    {
+        if (!IsMouseOver) List.ScrollIntoView(row);
+    }
 
     public void Append(IEnumerable<FileRow> rows)
     {
-        _ascending = null;
+        _sortedBy = null;
         SetRows([.. Rows, .. rows], SelectedRows);
     }
 
     public void Clear() => SetRows([], []);
+
+    /// <summary>Puts other rows in place of the present ones, such as the same files after renaming.</summary>
+    public void Replace(IEnumerable<FileRow> rows) => SetRows([.. rows], []);
 
     /// <returns>How many rows were removed.</returns>
     public int RemoveSelected()
@@ -75,7 +139,7 @@ public partial class FileTable : UserControl
 
     private void Reorder(List<FileRow> moved)
     {
-        _ascending = null;
+        _sortedBy = null;
         SetRows(moved, SelectedRows);
     }
 
@@ -86,7 +150,8 @@ public partial class FileTable : UserControl
         List.ItemsSource = rows;
         List.SelectAllOf(rows.Where(keep.Contains));
         if (List.SelectedItem != null) List.ScrollIntoView(List.SelectedItem);
-        NameHeader.Tag = rows.Count < 2 ? "" : _ascending switch { true => "asc", false => "desc", null => "none" };
+        foreach (var title in new[] { NameHeader, PathHeader }) title.Tag = rows.Count < 2 ? "" : title != _sortedBy ? "none" : _ascending ? "asc" : "desc";
+        ShowEmptyNote();
         RowsChanged?.Invoke();
     }
 
@@ -95,6 +160,10 @@ public partial class FileTable : UserControl
         var sel = List.SelectedItems.Cast<FileRow>().ToHashSet();
         return [.. Enumerable.Range(0, Rows.Count).Where(i => sel.Contains(Rows[i]))];
     }
+
+    /// <summary>Keeps the headers above their columns when the scroll bar takes some of the width.</summary>
+    private void ListScrolled(object sender, ScrollChangedEventArgs e) =>
+        Header.Padding = new(0, 0, ((ScrollViewer)e.OriginalSource).ComputedVerticalScrollBarVisibility == Visibility.Visible ? 12 : 1, 0);
 
     private void ListSelectionChanged(object sender, SelectionChangedEventArgs e) => SelectionChanged?.Invoke();
 
@@ -105,17 +174,27 @@ public partial class FileTable : UserControl
         e.Handled = true;
     }
 
-    private void SortClick(object sender, RoutedEventArgs e)
+    private void SortByName(object sender, RoutedEventArgs e) => Sort(NameHeader, r => r.Name, r => r.Folder);
+    private void SortByFolder(object sender, RoutedEventArgs e) => Sort(PathHeader, r => r.Folder, r => r.Name);
+
+    /// <summary>The second click on the same title turns the order round. Rows that are equal then follow the other column, always ascending.</summary>
+    private void Sort(Button title, Func<FileRow, string> first, Func<FileRow, string> second)
     {
-        _ascending = _ascending != true;
-        var sorted = _ascending == true
-            ? Rows.OrderBy(r => r.Path, NaturalNameComparer.Instance)
-            : Rows.OrderByDescending(r => r.Path, NaturalNameComparer.Instance);
-        SetRows([.. sorted], SelectedRows);
+        _ascending = title != _sortedBy || !_ascending;
+        _sortedBy = title;
+        var names = NaturalNameComparer.Instance;
+        var sorted = _ascending ? Rows.OrderBy(first, names) : Rows.OrderByDescending(first, names);
+        SetRows([.. sorted.ThenBy(second, names)], SelectedRows);
     }
 
     private void ResizePathColumn(object sender, DragDeltaEventArgs e) =>
-        PathWidth = Math.Clamp(PathWidth - e.HorizontalChange, 60, Math.Max(60, List.ActualWidth - 240));
+        SetPathWidth(Math.Clamp(PathWidth - e.HorizontalChange, 60, Math.Max(60, List.ActualWidth - StatusWidth - 240)));
+
+    private void SetPathWidth(double width)
+    {
+        PathWidth = width;
+        FitDetail(this, EventArgs.Empty);
+    }
 
     // ── Dragging rows to reorder ─────────────────────────────────
 

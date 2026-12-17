@@ -58,9 +58,10 @@ public static class BulkFixer
     /// <param name="folder">Empty: save next to each source file.</param>
     /// <param name="overwrite">Otherwise existing files are kept and the new one gets a number.</param>
     /// <param name="translate">Gives the report texts in the language of the user.</param>
+    /// <param name="finished">Called after each file, from the thread that does the work.</param>
     /// <returns>The files dealt with. After a cancellation the rest is missing.</returns>
     public static IReadOnlyList<BulkFile> Run(IReadOnlyList<string> files, string folder, bool keepFolders, LineFixOptions options, bool overwrite,
-        Func<string, string> translate, IProgress<FileProgress>? progress = null, CancellationToken cancel = default)
+        Func<string, string> translate, IProgress<FileProgress>? progress = null, CancellationToken cancel = default, Action<BulkFile>? finished = null)
     {
         using var awake = new KeepAwake();
         var targets = Targets(files, folder, keepFolders);
@@ -75,6 +76,7 @@ public static class BulkFixer
                 cancel.ThrowIfCancellationRequested();
                 reporter.Begin(i);
                 results.Add(One(files[i], targets[i], options, overwrite, translate, taken, reporter, cancel));
+                finished?.Invoke(results[^1]);
             }
             reporter.Finish();
         }

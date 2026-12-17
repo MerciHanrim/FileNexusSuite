@@ -51,7 +51,7 @@ public static class AppConfig
         return created;
     }
 
-    public static string Get(string key, string fallback) => Get(_root, key, fallback);
+    public static T Get<T>(string key, T fallback) => Get(_root, key, fallback);
     public static void Set(string key, JsonNode value) => _root[key] = value;
 
     /// <summary>Reads a value, ignoring entries of the wrong type.</summary>
@@ -61,10 +61,12 @@ public static class AppConfig
     /// <summary>Old and new output folder. Tabs that use the old one follow.</summary>
     public static event Action<string, string>? OutputDirChanged;
 
+    public static string DefaultOutputDir => Path.Combine(AppDir, "Output");
+
     /// <summary>Where results go unless a tab has a folder of its own. Setting it to "" restores the default.</summary>
     public static string OutputDir
     {
-        get { var d = Get("output_dir", ""); return d.Length > 0 ? d : Path.Combine(AppDir, "Output"); }
+        get { var d = Get("output_dir", ""); return d.Length > 0 ? d : DefaultOutputDir; }
         set
         {
             var old = OutputDir;
@@ -73,13 +75,27 @@ public static class AppConfig
         }
     }
 
-    /// <summary>Whether results can go to a folder. The general output folder is created when it is first needed.</summary>
-    public static bool HasFolder(string folder)
+    /// <summary>Whether closing the window leaves the program running in the notification area.</summary>
+    public static bool InTray { get => Get("tray", false); set => Set("tray", value); }
+
+    /// <summary>Whether results can go to a folder. Only the folder next to the program is created when it is first needed:
+    /// one the user has chosen and that is gone now may be on a drive that is not connected.</summary>
+    public static bool HasFolder(string folder) => Directory.Exists(folder) || folder == DefaultOutputDir && TryCreate(folder);
+
+    public static bool TryCreate(string folder)
     {
-        if (Directory.Exists(folder)) return true;
-        if (folder != OutputDir) return false;
         try { Directory.CreateDirectory(folder); return true; }
         catch (Exception e) when (IsIo(e) || e is ArgumentException or NotSupportedException) { return false; }
+    }
+
+    /// <summary>Where a dialog should start: the folder, or what is left of the way to it. "" leaves it to Windows.</summary>
+    public static string Nearest(string folder)
+    {
+        if (!Path.IsPathFullyQualified(folder)) return "";
+        HasFolder(folder);
+        string? path = Path.GetFullPath(folder);   // the dialogs do not take a path with /
+        while (path != null && !Directory.Exists(path)) path = Path.GetDirectoryName(path);
+        return path ?? "";
     }
 
     /// <summary>The key combination of every tab; "" for none.</summary>

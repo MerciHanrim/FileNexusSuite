@@ -42,9 +42,8 @@ public static partial class LineFixer
         Run(text, o, bulk: false, progress, ct);
 
     /// <summary>
-    /// Bulk Fixer. v1.x differs from Text Fixer in three ways, all preserved here: Korean lines are
-    /// joined with a space, every paragraph is followed by a blank line, and the first line never
-    /// gets a blank line inserted after it.
+    /// Bulk Fixer. v1.x differs from Text Fixer in two ways, both preserved here: every paragraph
+    /// is followed by a blank line, and the first line never gets a blank line inserted after it.
     /// </summary>
     public static LineFixResult FixBulk(string text, LineFixOptions o, IProgress<int>? progress = null, CancellationToken ct = default) =>
         Run(text, o, bulk: true, progress, ct);
@@ -60,7 +59,7 @@ public static partial class LineFixer
         void EndParagraph()
         {
             if (para.Count == 0) return;
-            if (o.JoinBrokenLines) joined += JoinParagraph(para, result, english, bulk);
+            if (o.JoinBrokenLines) joined += JoinParagraph(para, result, english);
             else result.AddRange(para);
             if (bulk) result.Add("");
             para.Clear();
@@ -95,7 +94,7 @@ public static partial class LineFixer
         return new(string.Join('\n', result), joined, removed, lines.Length, result.Count);
     }
 
-    private static int JoinParagraph(List<string> para, List<string> output, bool english, bool bulk)
+    private static int JoinParagraph(List<string> para, List<string> output, bool english)
     {
         int joined = 0;
         // Built in pieces: repeated string concatenation is quadratic on long paragraphs.
@@ -113,12 +112,9 @@ public static partial class LineFixer
             }
             joined++;
             next = Py.LStrip(next);
-            if (english || bulk)
-            {
-                while (Py.IsSpace(line[^1])) line.Length--;
-                if (english && line[^1] == '-' && char.IsLower(next[0])) line.Length--;
-                else line.Append(' ');
-            }
+            while (Py.IsSpace(line[^1])) line.Length--;
+            if (english && line[^1] == '-' && char.IsLower(next[0])) line.Length--;
+            else if (!RunsOn(line[^1], next[0])) line.Append(' ');
             int from = line.Length;
             line.Append(next);
             while (from > 0 && !Py.IsSpace(line[from - 1])) from--;
@@ -126,6 +122,14 @@ public static partial class LineFixer
         }
         output.Add(line.ToString());
         return joined;
+    }
+
+    /// <summary>Japanese and Chinese are written without spaces, so their lines are joined without one.</summary>
+    private static bool RunsOn(char a, char b)
+    {
+        static bool Wide(char c) => c is >= '\u3001' and <= '\u30FF' or >= '\u3400' and <= '\u9FFF' or >= '\uF900' and <= '\uFAFF' or >= '\uFF01' and <= '\uFF9F';
+        static bool Mark(char c) => c is '“' or '”' or '‘' or '’' or '…' or '—';
+        return Wide(a) && (Wide(b) || Mark(b)) || Mark(a) && Wide(b);
     }
 
     private static bool IsSeparatorLine(StringBuilder line, string tail)

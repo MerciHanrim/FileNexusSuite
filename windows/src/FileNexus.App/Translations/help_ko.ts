@@ -19,24 +19,24 @@
    <translation>&lt;b&gt;순서 조정&lt;/b&gt; — 목록 항목을 드래그하거나 &lt;code&gt;[위로]&lt;/code&gt; / &lt;code&gt;[아래로]&lt;/code&gt; 버튼으로 병합 순서를 정합니다. 병합 결과물에 파일 순서가 그대로 반영됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set encoding&lt;/b&gt; — Select the &lt;b&gt;read encoding&lt;/b&gt; for each file via the combo box, and choose the &lt;b&gt;save encoding&lt;/b&gt; in the 'Save Settings' panel.</source>
-   <translation>&lt;b&gt;인코딩 설정&lt;/b&gt; — 각 파일 오른쪽 콤보박스에서 &lt;b&gt;읽기 인코딩&lt;/b&gt;을 선택하고, 우측 '저장 설정' 패널에서 &lt;b&gt;저장 인코딩&lt;/b&gt;을 선택합니다.</translation>
+   <source>&lt;b&gt;Set encoding&lt;/b&gt; — The encoding of each file is detected automatically and shown in the list. Choose the encoding of the result under &lt;b&gt;Encoding&lt;/b&gt; on the right.</source>
+   <translation>&lt;b&gt;인코딩 설정&lt;/b&gt; — 각 파일의 인코딩은 자동으로 감지해 목록에 표시합니다. 결과 파일의 인코딩은 오른쪽 &lt;b&gt;인코딩&lt;/b&gt;에서 선택합니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;File separator&lt;/b&gt; (optional) — Enable 'Insert File Separator' to automatically insert a divider line with the filename between each file.</source>
    <translation>&lt;b&gt;파일 구분선&lt;/b&gt; (선택) — '파일 구분선 삽입' 체크박스를 켜면 각 파일 사이에 파일명을 포함한 구분선이 자동으로 삽입됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set save path&lt;/b&gt; (optional) — Click &lt;code&gt;[Select Path]&lt;/code&gt; to pre-select a save location. If not set, a save dialog will appear when you run the merge.</source>
-   <translation>&lt;b&gt;저장 경로 지정&lt;/b&gt; (선택) — &lt;code&gt;[경로 지정]&lt;/code&gt; 버튼으로 저장 위치를 미리 지정하면 &lt;code&gt;[병합 및 저장]&lt;/code&gt; 클릭 시 자동 저장됩니다. 경로를 지정하지 않으면 실행 시 저장 대화상자가 나타납니다.</translation>
+   <source>&lt;b&gt;Save to&lt;/b&gt; (optional) — The folder chosen here is the one the save dialog opens with. Without one, it opens with the default output folder.</source>
+   <translation>&lt;b&gt;저장 위치&lt;/b&gt; (선택) — 여기서 정한 폴더가 저장 창에 먼저 열립니다. 정하지 않으면 기본 출력 폴더가 열립니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge. The completion message shows a per-file encoding summary.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[병합 및 저장]&lt;/code&gt;&lt;/b&gt; 클릭 — 완료 메시지에서 파일별 인코딩 요약을 확인할 수 있습니다.</translation>
+   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge and choose a file name. Afterwards &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the new file, and &lt;code&gt;[Undo]&lt;/code&gt; moves it to the recycle bin.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[병합 및 저장]&lt;/code&gt;&lt;/b&gt; — 클릭하면 병합한 뒤 저장할 이름을 정합니다. 끝나면 &lt;code&gt;[탐색기에서 열기]&lt;/code&gt;로 새 파일을 확인하고, &lt;code&gt;[실행 취소]&lt;/code&gt;로 휴지통에 보낼 수 있습니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The encoding is detected automatically when files are added. If the text looks garbled, select it manually.</source>
-   <translation>&lt;b&gt;인코딩 자동 감지&lt;/b&gt; — 파일을 추가하면 인코딩을 자동으로 감지합니다. 글자가 깨져 보이면 콤보박스에서 직접 선택하세요.</translation>
+   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The percentage beside the encoding says how sure the detection is. If it is low, check that part of the result.</source>
+   <translation>&lt;b&gt;인코딩 자동 감지&lt;/b&gt; — 인코딩 옆의 숫자는 감지 신뢰도입니다. 낮은 파일이 있으면 결과에서 그 부분을 확인하세요.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save encoding guide&lt;/b&gt; — UTF-8: general use / UTF-8-BOM: prevents garbled text in Excel / EUC-KR·CP949: legacy Korean apps / UTF-16: special use / &lt;b&gt;Shift-JIS·GBK·Big5&lt;/b&gt;: Japanese / Chinese (Simplified·Traditional) legacy systems</source>
@@ -47,8 +47,8 @@
    <translation>&lt;b&gt;파일 구분선 형식&lt;/b&gt; — 구분선을 켜면 각 파일 앞에 &lt;code&gt;───── ▶ 파일이름.txt ──────&lt;/code&gt; 형식의 줄이 삽입됩니다.</translation>
   </message>
   <message>
-   <source>If a file fails to read, it is skipped and the rest are merged normally. Errors are shown in the completion message.</source>
-   <translation>파일 읽기 중 오류가 발생하면 해당 파일만 건너뛰고 나머지는 정상적으로 병합됩니다. 오류 내용은 완료 메시지에 표시됩니다.</translation>
+   <source>If a file cannot be read, merging stops and nothing is saved. The message names the file, so that you can take it off the list.</source>
+   <translation>읽을 수 없는 파일이 있으면 병합을 멈추고 아무것도 저장하지 않습니다. 메시지에 나온 파일을 목록에서 빼고 다시 실행하세요.</translation>
   </message>
   <message>
    <source>&lt;code&gt;[Undo]&lt;/code&gt; moves the merged file to the Recycle Bin. &lt;b&gt;Original files are never modified.&lt;/b&gt;</source>
@@ -67,20 +67,20 @@
    <translation>소설·원고 작업에 특화된 형식 변환 도구입니다. TXT → EPUB 변환으로 전자책을 만들거나, EPUB → TXT 추출로 텍스트를 편집 가능한 형태로 꺼낼 수 있습니다. 여러 파일을 한 번에 일괄 변환할 수 있습니다.</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top first.</source>
-   <translation>상단의 &lt;code&gt;[TXT → EPUB]&lt;/code&gt; 또는 &lt;code&gt;[EPUB → TXT]&lt;/code&gt; 탭을 먼저 선택하세요.</translation>
+   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top right first.</source>
+   <translation>오른쪽 위의 &lt;code&gt;[TXT → EPUB]&lt;/code&gt; 또는 &lt;code&gt;[EPUB → TXT]&lt;/code&gt;를 먼저 선택하세요.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files&lt;/b&gt; — Click &lt;code&gt;[Add Files]&lt;/code&gt; or drag and drop.</source>
    <translation>&lt;b&gt;파일 추가&lt;/b&gt; — &lt;code&gt;[파일 추가]&lt;/code&gt; 버튼 또는 드래그 앤 드롭으로 변환할 파일을 불러옵니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; in the 'Book Info' panel and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;.</source>
-   <translation>&lt;b&gt;TXT → EPUB 설정&lt;/b&gt; — 오른쪽 '책 정보' 패널에서 &lt;b&gt;책 제목·저자·언어&lt;/b&gt;를 입력하고 &lt;b&gt;챕터 구분 방식&lt;/b&gt;을 선택합니다.</translation>
+   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; under 'Book Info' and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;. For a &lt;b&gt;cover&lt;/b&gt;, choose an image (JPG, PNG, GIF) or drop it onto the window. All files in the list get the same one.</source>
+   <translation>&lt;b&gt;TXT → EPUB 설정&lt;/b&gt; — '책 정보'에 &lt;b&gt;제목·저자·언어&lt;/b&gt;를 입력하고 &lt;b&gt;챕터 구분 방식&lt;/b&gt;을 고릅니다. &lt;b&gt;표지&lt;/b&gt;를 넣으려면 이미지(JPG, PNG, GIF)를 고르거나 창에 끌어다 놓으세요. 목록의 모든 파일에 같은 표지가 들어갑니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Configure chapter separator, title inclusion, blank line cleanup, and save encoding in the 'Conversion Options' panel.</source>
-   <translation>&lt;b&gt;EPUB → TXT 설정&lt;/b&gt; — 오른쪽 '변환 옵션' 패널에서 챕터 구분선 삽입·챕터 제목 포함·연속 빈 줄 정리·저장 인코딩을 설정합니다.</translation>
+   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</source>
+   <translation>&lt;b&gt;EPUB → TXT 설정&lt;/b&gt; — 오른쪽에서 챕터 구분선, 챕터 제목, 빈 줄 정리, 인코딩을 정합니다. &lt;b&gt;이미지도 저장&lt;/b&gt;을 켜면 책 속 이미지를 텍스트 옆의 &lt;code&gt;책이름_images&lt;/code&gt; 폴더에 저장합니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
@@ -127,28 +127,28 @@
    <translation>파일명의 &lt;code&gt;[임시]&lt;/code&gt;, &lt;code&gt;[최종]&lt;/code&gt; 같은 대괄호 태그를 일괄 추가·제거하고, 불필요한 0 패딩도 한 번에 정리합니다.</translation>
   </message>
   <message>
-   <source>Choose &lt;b&gt;[Remove Tags]&lt;/b&gt;, &lt;b&gt;[Add Tags]&lt;/b&gt;, or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; from the top tab first.</source>
-   <translation>작업 종류에 따라 상단 탭에서 &lt;b&gt;[태그 제거]&lt;/b&gt; / &lt;b&gt;[태그 추가]&lt;/b&gt; / &lt;b&gt;[앞자리 0 제거]&lt;/b&gt; 를 선택하세요.</translation>
+   <source>First choose &lt;b&gt;[Remove Tag]&lt;/b&gt;, &lt;b&gt;[Add Tag]&lt;/b&gt; or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; at the top.</source>
+   <translation>먼저 위쪽에서 &lt;b&gt;[태그 제거]&lt;/b&gt;, &lt;b&gt;[태그 추가]&lt;/b&gt;, &lt;b&gt;[앞자리 0 제거]&lt;/b&gt; 중 하나를 고르세요.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files or folders&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; / &lt;code&gt;[Add Folder]&lt;/code&gt; or drag and drop. Adding a folder reads files recursively based on the 'Include subfolders' option.</source>
    <translation>&lt;b&gt;파일 또는 폴더 추가&lt;/b&gt; — &lt;code&gt;[파일 추가]&lt;/code&gt; / &lt;code&gt;[폴더 추가]&lt;/code&gt; 버튼 또는 드래그 앤 드롭으로 대상을 불러옵니다. 폴더를 추가하면 '하위 폴더 포함' 옵션에 따라 재귀적으로 파일을 읽어옵니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Filter settings&lt;/b&gt; — Specify target extensions in the 'Filter' panel (comma-separated). Enable 'All extensions' to process all files regardless of type.</source>
-   <translation>&lt;b&gt;필터 설정&lt;/b&gt; — 왼쪽 하단 '필터 설정' 패널에서 대상 확장자를 지정합니다 (쉼표로 구분). '모든 확장자 대상'을 켜면 확장자 무관하게 전체 파일을 처리합니다.</translation>
+   <source>&lt;b&gt;Files to add&lt;/b&gt; — Choose all files or only certain extensions (comma-separated), and whether subfolders are included. This applies to files added from then on.</source>
+   <translation>&lt;b&gt;추가할 파일&lt;/b&gt; — 모든 파일을 넣을지 특정 확장자만 넣을지(쉼표로 구분), 하위 폴더를 포함할지 정합니다. 그 뒤에 추가하는 파일부터 적용됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Configure options&lt;/b&gt; — Set mode-specific options in the right panel.</source>
-   <translation>&lt;b&gt;옵션 설정&lt;/b&gt; — 오른쪽 패널에서 각 모드에 맞는 옵션을 설정합니다.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — The options at the right belong to the task chosen at the top.</source>
+   <translation>&lt;b&gt;옵션 설정&lt;/b&gt; — 오른쪽에서 위쪽에서 고른 작업에 맞는 옵션을 정합니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to see the 'Before → After' table. &lt;b&gt;Always verify before applying.&lt;/b&gt;</source>
-   <translation>&lt;b&gt;미리보기 확인&lt;/b&gt; — &lt;code&gt;[미리보기]&lt;/code&gt;를 클릭해 '원본 파일명 → 변경 후 파일명' 표를 확인합니다. &lt;b&gt;결과를 반드시 확인한 후 적용하세요.&lt;/b&gt;</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear next to the present names right away and follow every change of the options. Files that cannot be renamed show the reason in red and are skipped.</source>
+   <translation>&lt;b&gt;바뀔 이름 확인&lt;/b&gt; — 바뀔 이름이 지금 이름 옆에 바로 나타나고, 옵션을 바꾸면 함께 바뀝니다. 바꿀 수 없는 파일은 빨간색으로 이유가 나오며 건너뜁니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Apply&lt;/b&gt; — Click &lt;code&gt;[Apply]&lt;/code&gt; if the results look correct.</source>
-   <translation>&lt;b&gt;적용&lt;/b&gt; — 결과가 올바르면 &lt;code&gt;[적용]&lt;/code&gt;을 클릭합니다.</translation>
+   <source>&lt;b&gt;Apply&lt;/b&gt; — Click the button at the bottom right if the new names look correct.</source>
+   <translation>&lt;b&gt;적용&lt;/b&gt; — 바뀔 이름이 맞으면 오른쪽 아래 버튼을 누릅니다.</translation>
   </message>
   <message>
    <source>Remove Tags</source>
@@ -199,8 +199,8 @@
    <translation>2024-01-01 일기.txt  ← 보호, 변경 없음</translation>
   </message>
   <message>
-   <source>&lt;b&gt;File renaming can be undone once with [Undo] immediately after applying.&lt;/b&gt; However, the undo data is lost if you run another task or close the window. Always verify with &lt;code&gt;[Preview]&lt;/code&gt; before clicking &lt;code&gt;[Apply]&lt;/code&gt;.</source>
-   <translation>&lt;b&gt;파일명 변경 후 [실행 취소]로 한 번 복구할 수 있습니다.&lt;/b&gt; 단, 새 작업을 실행하거나 창을 닫으면 복구 데이터가 사라집니다. &lt;code&gt;[미리보기]&lt;/code&gt;로 결과를 반드시 확인한 후 &lt;code&gt;[적용]&lt;/code&gt;하세요.</translation>
+   <source>&lt;b&gt;The last renaming can be undone with [Undo].&lt;/b&gt; This is no longer possible after another renaming or after closing the window. Check the new names in the list before you apply them.</source>
+   <translation>&lt;b&gt;마지막 이름 변경은 [실행 취소]로 되돌릴 수 있습니다.&lt;/b&gt; 이름을 다시 바꾸거나 창을 닫으면 되돌릴 수 없습니다. 적용하기 전에 목록에서 바뀔 이름을 확인하세요.</translation>
   </message>
   <message>
    <source>Batch Renamer</source>
@@ -215,20 +215,20 @@
    <translation>하위 폴더 또는 파일의 이름을 패턴 기반으로 한 번에 바꿉니다. 번호를 자동으로 인식하는 '스마트 추출'과 번호를 직접 지정하는 '순차 번호' 두 방식을 지원합니다.</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; from the top tab first.</source>
-   <translation>상단 탭에서 &lt;b&gt;[폴더 이름 변경]&lt;/b&gt; 또는 &lt;b&gt;[파일 이름 변경]&lt;/b&gt; 을 먼저 선택하세요.</translation>
+   <source>First choose &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; at the top.</source>
+   <translation>먼저 위쪽에서 &lt;b&gt;[폴더 이름 변경]&lt;/b&gt; 또는 &lt;b&gt;[파일 이름 변경]&lt;/b&gt;을 고르세요.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Select target folder&lt;/b&gt; — Use &lt;code&gt;[Select Folder]&lt;/code&gt; or drag and drop to specify the &lt;b&gt;parent folder&lt;/b&gt;. The folder itself is not changed — only its &lt;b&gt;contents&lt;/b&gt; are renamed.</source>
    <translation>&lt;b&gt;대상 폴더 지정&lt;/b&gt; — &lt;code&gt;[폴더 선택]&lt;/code&gt; 또는 드래그 앤 드롭으로 &lt;b&gt;상위 폴더&lt;/b&gt;를 지정합니다. 지정한 폴더 자체는 변경되지 않고, &lt;b&gt;그 안의 하위 항목만&lt;/b&gt; 이름이 바뀝니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Select method&lt;/b&gt; — Choose 'Smart Extract' or 'Sequential Number' in the right panel.</source>
-   <translation>&lt;b&gt;방식 선택&lt;/b&gt; — 오른쪽 패널에서 '스마트 추출' 또는 '순차 번호'를 선택합니다.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — For folders, choose 'Smart Extract' or 'Sequential' at the right. For files, set the prefix, the numbers and which files are included. Files are numbered in the order of their names, and hidden files (.*) are left out.</source>
+   <translation>&lt;b&gt;옵션 설정&lt;/b&gt; — 폴더는 오른쪽에서 '스마트 추출' 또는 '순차 번호'를 고릅니다. 파일은 접두사, 번호, 대상 파일을 정합니다. 파일은 이름 순서대로 번호가 붙고, 숨김 파일(.*)은 제외됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to review changes. Conflicts are highlighted in the table.</source>
-   <translation>&lt;b&gt;미리보기 확인&lt;/b&gt; — &lt;code&gt;[미리보기]&lt;/code&gt;를 클릭해 변경 결과를 확인합니다. 이름이 충돌하는 경우 표에서 경고가 표시됩니다.</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear in the list right away and follow every change of the options. While a name is not possible, the reason is shown in red and nothing can be renamed.</source>
+   <translation>&lt;b&gt;바뀔 이름 확인&lt;/b&gt; — 바뀔 이름이 목록에 바로 나타나고, 옵션을 바꾸면 함께 바뀝니다. 쓸 수 없는 이름이 있으면 빨간색으로 이유가 나오고, 해결할 때까지 실행할 수 없습니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Rename&lt;/b&gt; — Click &lt;code&gt;[Rename]&lt;/code&gt;. You can undo once with &lt;code&gt;[Undo]&lt;/code&gt; immediately after.</source>
@@ -283,24 +283,24 @@
    <translation>PDF나 EPUB에서 추출한 텍스트는 페이지 너비에서 줄이 강제로 잘리는 문제가 있습니다. Text Fixer는 이를 지능적으로 복원하고 단락 구조를 정리합니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the drop zone, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
-   <translation>&lt;b&gt;텍스트 입력 방법&lt;/b&gt; — 상단 드롭존에 .txt 파일을 드래그하거나, &lt;code&gt;[파일 열기]&lt;/code&gt;로 불러오거나, 왼쪽 '원본 텍스트' 창에 직접 붙여넣기 할 수 있습니다.</translation>
+   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the window, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
+   <translation>&lt;b&gt;텍스트 입력 방법&lt;/b&gt; — .txt 파일을 창에 끌어다 놓거나, &lt;code&gt;[파일 열기]&lt;/code&gt;로 불러오거나, 왼쪽 '원본' 창에 직접 붙여넣을 수 있습니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Load text&lt;/b&gt; — Open a file or paste text into the left pane.</source>
    <translation>&lt;b&gt;텍스트 입력&lt;/b&gt; — 텍스트를 불러오거나 왼쪽 창에 붙여넣습니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Choose options&lt;/b&gt; — Combine the four options as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases.</source>
-   <translation>&lt;b&gt;옵션 선택&lt;/b&gt; — 아래 네 가지 옵션을 필요에 따라 조합합니다. 처음에는 &lt;b&gt;① + ④&lt;/b&gt; 조합으로 시작해 보세요.</translation>
+   <source>&lt;b&gt;Choose options&lt;/b&gt; — Turn the four options above the text on or off as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases. A preset sets all of them at once.</source>
+   <translation>&lt;b&gt;옵션 선택&lt;/b&gt; — 글 위에 있는 네 가지 옵션을 필요에 따라 켜고 끕니다. 처음에는 &lt;b&gt;① + ④&lt;/b&gt; 조합으로 시작해 보세요. 프리셋을 고르면 한꺼번에 바뀝니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Fix]&lt;/code&gt;&lt;/b&gt; — Compare the left (original) and right (result) panes side by side.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[수정 실행]&lt;/code&gt;&lt;/b&gt; 클릭 — 왼쪽(원본)과 오른쪽(결과) 창을 나란히 비교해 결과를 확인하세요.</translation>
+   <translation>&lt;b&gt;&lt;code&gt;[교정 시작]&lt;/code&gt;&lt;/b&gt; 클릭 — 왼쪽(원본)과 오른쪽(교정본) 창을 나란히 비교해 결과를 확인하세요.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save ▼]&lt;/code&gt; if satisfied. If not, use &lt;code&gt;[Undo]&lt;/code&gt; to restore the original and retry with different options.</source>
-   <translation>&lt;b&gt;저장&lt;/b&gt; — 결과가 마음에 들면 &lt;code&gt;[저장 ▼]&lt;/code&gt;을 클릭합니다. 마음에 들지 않으면 &lt;code&gt;[실행 취소]&lt;/code&gt;로 원본을 복원한 뒤 옵션을 바꿔 다시 시도하세요.</translation>
+   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save]&lt;/code&gt; if satisfied. If not, change the options and run &lt;code&gt;[Fix]&lt;/code&gt; again.</source>
+   <translation>&lt;b&gt;저장&lt;/b&gt; — 결과가 마음에 들면 &lt;code&gt;[저장]&lt;/code&gt;을 누릅니다. 마음에 들지 않으면 옵션을 바꿔 &lt;code&gt;[교정 시작]&lt;/code&gt;을 다시 누르세요.</translation>
   </message>
   <message>
    <source>① Merge Line Breaks (blank-line basis)</source>
@@ -339,28 +339,28 @@
    <translation>&lt;b&gt;추천 조합&lt;/b&gt; — PDF·EPUB 추출 텍스트 교정: &lt;b&gt;① + ④&lt;/b&gt; / 대화 중심 소설 원고: &lt;b&gt;① + ③&lt;/b&gt; / OCR 결과물·긴 단락 정리: &lt;b&gt;① + ② + ④&lt;/b&gt;</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;b&gt;Save as [Fixed] beside original&lt;/b&gt;: keeps original, saves corrected version as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; / &lt;b&gt;Save As&lt;/b&gt;: choose location and name / &lt;b&gt;Undo&lt;/b&gt;: restores the pre-fix text in the left pane (available once after running Fix)</source>
-   <translation>&lt;b&gt;저장 방식&lt;/b&gt; — &lt;b&gt;원본 위치에 [Fixed] 태그로 저장&lt;/b&gt;: 원본은 그대로 두고 교정본을 &lt;code&gt;[Fixed]파일명.txt&lt;/code&gt;로 저장 / &lt;b&gt;다른 이름으로 저장&lt;/b&gt;: 위치와 파일명 직접 지정 / &lt;b&gt;실행 취소&lt;/b&gt;: 수정 전 원본 텍스트를 왼쪽 창에 복원 (수정 실행 후 1회 가능)</translation>
+   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;code&gt;[Save]&lt;/code&gt; keeps the original and saves the result beside it as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt;. The arrow next to it offers &lt;b&gt;Save As&lt;/b&gt;, for a location and name of your own. &lt;code&gt;[Undo]&lt;/code&gt; brings back the text as it was before fixing.</source>
+   <translation>&lt;b&gt;저장 방식&lt;/b&gt; — &lt;code&gt;[저장]&lt;/code&gt;은 원본을 그대로 두고 교정본을 원본 옆에 &lt;code&gt;[Fixed]파일명.txt&lt;/code&gt;로 저장합니다. 옆의 화살표에서 &lt;b&gt;다른 이름으로 저장&lt;/b&gt;을 고르면 위치와 이름을 직접 정합니다. &lt;code&gt;[실행 취소]&lt;/code&gt;는 교정하기 전의 원본을 되돌립니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Yellow lines&lt;/b&gt; = lines merged / &lt;b&gt;Orange lines&lt;/b&gt; = blank lines removed / &lt;b&gt;Green lines&lt;/b&gt; = lines split, blank lines added. The Prev and Next buttons jump between the changes.</source>
-   <translation>&lt;b&gt;노란 줄&lt;/b&gt; = 병합된 줄 / &lt;b&gt;주황 줄&lt;/b&gt; = 제거된 빈 줄 / &lt;b&gt;초록 줄&lt;/b&gt; = 나눈 줄과 넣은 빈 줄. 이전·다음 버튼으로 바뀐 곳을 차례로 볼 수 있습니다.</translation>
+   <source>&lt;b&gt;Yellow&lt;/b&gt; = lines merged / &lt;b&gt;Orange&lt;/b&gt; = blank lines removed / &lt;b&gt;Green&lt;/b&gt; = lines split, blank lines added. The arrows above the result go from change to change.</source>
+   <translation>&lt;b&gt;노랑&lt;/b&gt; = 병합된 줄 / &lt;b&gt;주황&lt;/b&gt; = 제거된 빈 줄 / &lt;b&gt;초록&lt;/b&gt; = 나눈 줄과 넣은 빈 줄. 교정본 위의 화살표로 바뀐 곳을 차례로 볼 수 있습니다.</translation>
   </message>
   <message>
-   <source>The status bar at the bottom shows &lt;b&gt;merge count, blank lines removed, original line count, and final line count&lt;/b&gt;.</source>
-   <translation>하단 통계 바에서 &lt;b&gt;병합 횟수·빈 줄 제거 수·원본 줄 수·최종 줄 수&lt;/b&gt;를 확인할 수 있습니다.</translation>
+   <source>The bar at the bottom shows &lt;b&gt;how many lines were merged and blank lines removed&lt;/b&gt;. The number of lines is above each text.</source>
+   <translation>아래쪽 막대에서 &lt;b&gt;병합한 줄과 제거한 빈 줄의 수&lt;/b&gt;를 볼 수 있습니다. 줄 수는 각 글의 위에 나옵니다.</translation>
   </message>
   <message>
    <source>Press &lt;b&gt;Ctrl+F&lt;/b&gt; to search within the source and result text. Enter jumps to the next match, Shift+Enter to the previous.</source>
-   <translation>&lt;b&gt;Ctrl+F&lt;/b&gt;로 원본·수정본 텍스트에서 키워드를 검색할 수 있습니다. Enter로 다음, Shift+Enter로 이전 결과로 이동합니다.</translation>
+   <translation>&lt;b&gt;Ctrl+F&lt;/b&gt;로 원본과 교정본에서 키워드를 검색할 수 있습니다. Enter로 다음, Shift+Enter로 이전 결과로 이동합니다.</translation>
   </message>
   <message>
    <source>Files are always saved as &lt;b&gt;UTF-8&lt;/b&gt;. Convert the encoding separately if you need to preserve the original (e.g. EUC-KR).</source>
    <translation>저장은 항상 &lt;b&gt;UTF-8&lt;/b&gt; 인코딩으로 이루어집니다. 원본 인코딩(EUC-KR 등)을 유지해야 하는 경우 별도로 인코딩을 변환하세요.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD), and the status bar shows a &lt;b&gt;⚠&lt;/b&gt; icon with a 'Partial encoding failure' warning.</source>
-   <translation>&lt;b&gt;부분 손상 파일 처리&lt;/b&gt; — 일부 바이트가 손상된 파일도 열 수 있습니다. 깨진 문자는 &lt;code&gt;�&lt;/code&gt; (U+FFFD) 로 표시되며, 상태 표시줄에 &lt;b&gt;⚠&lt;/b&gt; 아이콘과 '부분 인코딩 실패' 경고가 표시됩니다.</translation>
+   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD). A message tells you how many there are, and the number stays next to the file name.</source>
+   <translation>&lt;b&gt;부분 손상 파일 처리&lt;/b&gt; — 일부 바이트가 손상된 파일도 열 수 있습니다. 깨진 문자는 &lt;code&gt;�&lt;/code&gt; (U+FFFD)로 표시됩니다. 몇 개인지 메시지로 알려주며, 그 수는 파일 이름 옆에 계속 나옵니다.</translation>
   </message>
   <message>
    <source>Text Fixer is optimized for &lt;b&gt;detailed inspection of a single file&lt;/b&gt;. Open corrupted files to see exactly where the damage is, edit those spots manually, or decide whether to re-acquire the original.</source>
@@ -387,16 +387,16 @@
    <translation>&lt;b&gt;파일 추가&lt;/b&gt; — &lt;code&gt;[파일 추가]&lt;/code&gt; 또는 &lt;code&gt;[폴더 추가]&lt;/code&gt;로 TXT 파일을 불러옵니다. 파일 목록에 폴더를 직접 드래그 앤 드롭해도 하위 &lt;code&gt;.txt&lt;/code&gt; 파일이 재귀적으로 수집됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. Use the &lt;b&gt;Preset&lt;/b&gt; dropdown to quickly apply "General document" or "Book / Novel" settings.</source>
-   <translation>&lt;b&gt;교정 옵션 선택&lt;/b&gt; — 오른쪽 패널에서 병합 모드(자동/한국어/영어)와 네 가지 교정 옵션을 설정합니다. &lt;b&gt;프리셋&lt;/b&gt; 콤보박스에서 '일반 문서' 또는 '책·소설'을 선택하면 옵션이 한 번에 설정됩니다.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. &lt;b&gt;Preset&lt;/b&gt; quickly applies the settings for documents or for books.</source>
+   <translation>&lt;b&gt;교정 옵션 선택&lt;/b&gt; — 오른쪽 패널에서 병합 모드(자동/한국어/영어)와 네 가지 교정 옵션을 설정합니다. &lt;b&gt;프리셋&lt;/b&gt;에서 '일반 문서'나 '책·소설'을 고르면 옵션이 한 번에 설정됩니다.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save settings&lt;/b&gt; — Specify an output folder, or leave it empty to save as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; beside each original file. Enable &lt;b&gt;Preserve folder structure&lt;/b&gt; to recreate the original subfolder hierarchy inside the output folder.</source>
    <translation>&lt;b&gt;저장 설정&lt;/b&gt; — 출력 폴더를 지정하거나 비워두면 원본 파일과 같은 위치에 &lt;code&gt;[Fixed]파일명.txt&lt;/code&gt;로 저장됩니다. &lt;b&gt;폴더 구조 유지&lt;/b&gt; 체크박스를 켜면 출력 폴더 안에 원본의 하위 폴더 구조가 그대로 재현됩니다.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — Progress is shown during processing; a summary of successes and failures is displayed on completion.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[일괄 교정 시작]&lt;/code&gt;&lt;/b&gt; 클릭 — 진행률이 표시되며, 완료 후 성공·실패 파일 수를 알려줍니다.</translation>
+   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — The bar at the bottom shows the overall progress, and the Status column shows how each file turned out. The same button stops the work.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[일괄 교정 시작]&lt;/code&gt; 클릭&lt;/b&gt; — 아래쪽 막대에 전체 진행률이, 목록의 상태 열에 파일마다 결과가 표시됩니다. 같은 버튼으로 작업을 중단할 수 있습니다.</translation>
   </message>
   <message>
    <source>Click any file in the list to preview the corrected result in the preview panel on the right.</source>
@@ -459,8 +459,8 @@
    <translation>Text Fixer에서 텍스트 검색</translation>
   </message>
   <message>
-   <source>⚙ button (top right)</source>
-   <translation>⚙ 버튼 (우측 상단)</translation>
+   <source>⚙ Settings (bottom left)</source>
+   <translation>⚙ 설정 (왼쪽 아래)</translation>
   </message>
   <message>
    <source>Open Settings — change theme, language, and shortcuts</source>

@@ -1,25 +1,102 @@
+<div align="center">
+
+<img src="./docs/images/icon.png" width="88" alt="">
+
 # File Nexus Suite
 
-**English** | [한국어](./README_KO.md)
+**Merge, convert, tidy up and rename files, all in one window.**
 
-An integrated file utility for Windows: text merging, EPUB conversion, filename tag editing, batch renaming and line-break correction in one window.
+![Windows](https://img.shields.io/badge/Windows-native-2F5FD0)
+![C#](https://img.shields.io/badge/C%23-.NET%2010-2F5FD0)
+[![License](https://img.shields.io/badge/license-MIT-2F5FD0)](./LICENSE)
+
+**English** · [한국어](./README_KO.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/en/bulk-fixer-dark.png">
+  <img src="./docs/images/en/bulk-fixer.png" width="860" alt="Bulk Fixer with seven corrected files, the options and a preview">
+</picture>
+
+</div>
+
+File Nexus Suite is a Windows app for people who work with many text files: manuscripts, notes, subtitles, scans, e-books. It does six jobs that usually take six programs, and it does them on your own computer. Nothing is uploaded.
+
+> [!NOTE]
+> Version 2 is a new native Windows app and is still in development. Until it is released, the [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) page offers v1.1.4, the last version written in Python.
+
+## What it does
+
+| | |
+|---|---|
+| **Text Merger** | Joins many files into one text |
+| **Text Converter** | Turns TXT into EPUB, and EPUB back into TXT |
+| **Text Fixer** | Repairs broken lines in one text and shows every change |
+| **Bulk Fixer** | Repairs broken lines in many files at once |
+| **Tag Editor** | Adds or removes `[tags]` in file names |
+| **Batch Renamer** | Renames and numbers folders and files by a rule |
+
+## Text Merger
+
+Drop in files in any order, arrange them and save one text. It reads TXT, Markdown, CSV, HTML and other text files as well as DOCX, PDF, XLSX and HWPX. The encoding of every file is detected and shown before you merge.
+
+<p align="center"><img src="./docs/images/en/text-merger.png" width="800" alt="Text Merger with eight files and their encodings"></p>
+
+## Text Converter
+
+Make an e-book from a text file, with a title, an author and chapters split by separator lines or blank lines. Choose an image and it becomes the cover. The other direction works too, and can save the images of the book next to the text. Every file shows its own progress and result.
+
+<p align="center"><img src="./docs/images/en/text-converter.png" width="800" alt="Text Converter after converting seven files to EPUB"></p>
+
+## Text Fixer and Bulk Fixer
+
+Text copied from a PDF or an old document often breaks in the middle of a sentence. The fixers join those lines, reduce extra blank lines and split paragraphs that are too long. There are presets for documents and for novels, and rules for Korean and for English.
+
+Use Text Fixer to compare one text before and after, and Bulk Fixer for a whole folder. The corrected texts are saved as new files, and **Continue with…** opens them in the next function, for example to merge them.
+
+<p align="center"><img src="./docs/images/en/text-fixer.png" width="800" alt="Text Fixer showing the original and the fixed text side by side with the changes marked"></p>
+
+## Tag Editor
+
+Add tags, remove them or replace old ones with new ones. The new names appear next to the old ones while you type, so you see the result before anything is renamed.
+
+<p align="center"><img src="./docs/images/en/tag-editor.png" width="800" alt="Tag Editor showing the old and new file names side by side"></p>
+
+## Batch Renamer
+
+Give photos the name of their folder and a number, or rename the folders themselves. Names that would collide are marked in red, and nothing is renamed until they are solved.
+
+<p align="center"><img src="./docs/images/en/batch-renamer.png" width="800" alt="Batch Renamer numbering photos by the name of their folder"></p>
+
+## Made to be safe
+
+- **Your files stay on your computer.** The app does not use the network.
+- **Merging, converting and correcting create new files.** If a file with the same name exists, you are asked first.
+- **Renaming can be undone**, also when you stopped it halfway.
+- **Damaged files are reported**, not silently changed.
+
+## Languages and themes
+
+The app speaks English, Korean, Japanese, Simplified Chinese and Traditional Chinese. It comes in light and dark and can follow the setting of Windows. The shortcuts can be changed.
+
+## Building from source
+
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```powershell
+cd windows
+dotnet run -c Release --project src/FileNexus.App
+```
+
+Tests, the structure of the code and everything that differs from v1 are described in [windows/README.md](./windows/README.md).
+
+## In this repository
 
 | Folder | Version | Status |
 |---|---|---|
-| [`windows/`](./windows) | v2, native Windows app (C#, WPF) | In development |
-| [`python/`](./python) | v1.1.4, Python and PySide6 | Finished. No further development |
+| [`windows/`](./windows) | v2, native Windows app in C# and WPF | In development |
+| [`python/`](./python) | v1.1.4, Python and PySide6 | Finished, no further development |
 
-## Download
-
-Get the latest version from the [Releases](https://github.com/MerciHanrim/FileNexusSuite/releases) page.
-
-## Documents
-
-- Features, themes and languages of v1: [python/README.md](./python/README.md)
-- Changes in v1: [python/CHANGELOG.md](./python/CHANGELOG.md)
-- How the project began: [python/docs/STORY.md](./python/docs/STORY.md)
-- Building v2 and how it differs from v1 (Korean): [windows/README.md](./windows/README.md)
-- [Security policy](./SECURITY.md)
+More to read: [how the project began](./python/docs/STORY.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
 
 ## License
 

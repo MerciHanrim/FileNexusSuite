@@ -1,5 +1,6 @@
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
@@ -16,6 +17,7 @@ public partial class App : Application
     public static readonly string Copyright = typeof(App).Assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()!.Copyright;
 
     private Mutex? _single;
+    private RegisteredWaitHandle? _shown;
     private bool _crashed;
 
     static App() => ToolTipService.InitialShowDelayProperty.OverrideMetadata(typeof(FrameworkElement), new FrameworkPropertyMetadata(250));
@@ -33,17 +35,26 @@ public partial class App : Application
         Loc.Use(AppConfig.Get("language", Loc.Detect()));
 
         _single = new Mutex(true, @"Local\FileNexusSuite.v2", out var first);
+        var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\FileNexusSuite.v2.show");
         if (!first)
         {
-            MessageDialog.Show(null, "warn", T("Already Running"), T("File Nexus Suite is already running.") + "\n" + T("Please check the existing window."));
+            // the window that is there already, perhaps only in the notification area, comes to the front
+            AllowSetForegroundWindow(-1);
+            show.Set();
             Shutdown();
             return;
         }
-        MainWindow = new MainWindow();
-        MainWindow.Show();
+        var window = new MainWindow();
+        MainWindow = window;
+        window.Show();
+        _shown = ThreadPool.RegisterWaitForSingleObject(show, (_, _) => Dispatcher.BeginInvoke(window.ShowAgain), null, Timeout.Infinite, executeOnlyOnce: false);
     }
 
     private static string T(string source) => Loc.Tr("FileNexusSuite", source);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool AllowSetForegroundWindow(int process);
 
     private void Crash(Exception error)
     {

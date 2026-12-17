@@ -57,16 +57,16 @@ public static class TextMerger
 
     // ── Merging ──────────────────────────────────────────────────
 
-    /// <param name="progress">0–100.</param>
-    public static string Merge(IReadOnlyList<MergeFile> files, bool separator, IProgress<int>? progress = null, CancellationToken cancel = default)
+    public static string Merge(IReadOnlyList<MergeFile> files, bool separator, IProgress<FileProgress>? progress = null, CancellationToken cancel = default)
     {
         using var awake = new KeepAwake();
         var rule = new string('─', 60);
         var parts = new List<string>(files.Count);
+        var reporter = new FileReporter([.. files.Select(f => f.Path)], progress);
         for (int i = 0; i < files.Count; i++)
         {
             cancel.ThrowIfCancellationRequested();
-            progress?.Report(i * 95 / files.Count);
+            reporter.Begin(i);
             var f = files[i];
             string text;
             try { text = DocumentReader.Read(f.Path, f.IsDocument ? "utf-8" : f.Encoding); }
@@ -74,7 +74,7 @@ public static class TextMerger
             parts.Add(separator ? $"{rule}\n▶ {f.Name}\n{rule}\n{text}" : text);
         }
         var merged = string.Join('\n', parts);
-        progress?.Report(100);
+        reporter.Finish();
         return merged;
     }
 

@@ -19,24 +19,24 @@
    <translation>&lt;b&gt;Set order&lt;/b&gt; — Drag items in the list or use &lt;code&gt;[Up]&lt;/code&gt; / &lt;code&gt;[Down]&lt;/code&gt; to set the merge order.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set encoding&lt;/b&gt; — Select the &lt;b&gt;read encoding&lt;/b&gt; for each file via the combo box, and choose the &lt;b&gt;save encoding&lt;/b&gt; in the 'Save Settings' panel.</source>
-   <translation>&lt;b&gt;Set encoding&lt;/b&gt; — Select the &lt;b&gt;read encoding&lt;/b&gt; for each file via the combo box, and choose the &lt;b&gt;save encoding&lt;/b&gt; in the 'Save Settings' panel.</translation>
+   <source>&lt;b&gt;Set encoding&lt;/b&gt; — The encoding of each file is detected automatically and shown in the list. Choose the encoding of the result under &lt;b&gt;Encoding&lt;/b&gt; on the right.</source>
+   <translation>&lt;b&gt;Set encoding&lt;/b&gt; — The encoding of each file is detected automatically and shown in the list. Choose the encoding of the result under &lt;b&gt;Encoding&lt;/b&gt; on the right.</translation>
   </message>
   <message>
    <source>&lt;b&gt;File separator&lt;/b&gt; (optional) — Enable 'Insert File Separator' to automatically insert a divider line with the filename between each file.</source>
    <translation>&lt;b&gt;File separator&lt;/b&gt; (optional) — Enable 'Insert File Separator' to automatically insert a divider line with the filename between each file.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set save path&lt;/b&gt; (optional) — Click &lt;code&gt;[Select Path]&lt;/code&gt; to pre-select a save location. If not set, a save dialog will appear when you run the merge.</source>
-   <translation>&lt;b&gt;Set save path&lt;/b&gt; (optional) — Click &lt;code&gt;[Select Path]&lt;/code&gt; to pre-select a save location. If not set, a save dialog will appear when you run the merge.</translation>
+   <source>&lt;b&gt;Save to&lt;/b&gt; (optional) — The folder chosen here is the one the save dialog opens with. Without one, it opens with the default output folder.</source>
+   <translation>&lt;b&gt;Save to&lt;/b&gt; (optional) — The folder chosen here is the one the save dialog opens with. Without one, it opens with the default output folder.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge. The completion message shows a per-file encoding summary.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge. The completion message shows a per-file encoding summary.</translation>
+   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge and choose a file name. Afterwards &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the new file, and &lt;code&gt;[Undo]&lt;/code&gt; moves it to the recycle bin.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge and choose a file name. Afterwards &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the new file, and &lt;code&gt;[Undo]&lt;/code&gt; moves it to the recycle bin.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The encoding is detected automatically when files are added. If the text looks garbled, select it manually.</source>
-   <translation>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The encoding is detected automatically when files are added. If the text looks garbled, select it manually.</translation>
+   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The percentage beside the encoding says how sure the detection is. If it is low, check that part of the result.</source>
+   <translation>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The percentage beside the encoding says how sure the detection is. If it is low, check that part of the result.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save encoding guide&lt;/b&gt; — UTF-8: general use / UTF-8-BOM: prevents garbled text in Excel / EUC-KR·CP949: legacy Korean apps / UTF-16: special use / &lt;b&gt;Shift-JIS·GBK·Big5&lt;/b&gt;: Japanese / Chinese (Simplified·Traditional) legacy systems</source>
@@ -47,8 +47,8 @@
    <translation>&lt;b&gt;Separator format&lt;/b&gt; — When enabled, the following line is inserted before each file: &lt;code&gt;───── ▶ filename.txt ──────&lt;/code&gt;</translation>
   </message>
   <message>
-   <source>If a file fails to read, it is skipped and the rest are merged normally. Errors are shown in the completion message.</source>
-   <translation>If a file fails to read, it is skipped and the rest are merged normally. Errors are shown in the completion message.</translation>
+   <source>If a file cannot be read, merging stops and nothing is saved. The message names the file, so that you can take it off the list.</source>
+   <translation>If a file cannot be read, merging stops and nothing is saved. The message names the file, so that you can take it off the list.</translation>
   </message>
   <message>
    <source>&lt;code&gt;[Undo]&lt;/code&gt; moves the merged file to the Recycle Bin. &lt;b&gt;Original files are never modified.&lt;/b&gt;</source>
@@ -67,20 +67,20 @@
    <translation>Convert TXT files into EPUB e-books, or extract text from EPUB files. Multiple files are converted automatically in sequence.</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top first.</source>
-   <translation>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top first.</translation>
+   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top right first.</source>
+   <translation>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top right first.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files&lt;/b&gt; — Click &lt;code&gt;[Add Files]&lt;/code&gt; or drag and drop.</source>
    <translation>&lt;b&gt;Add files&lt;/b&gt; — Click &lt;code&gt;[Add Files]&lt;/code&gt; or drag and drop.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; in the 'Book Info' panel and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;.</source>
-   <translation>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; in the 'Book Info' panel and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;.</translation>
+   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; under 'Book Info' and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;. For a &lt;b&gt;cover&lt;/b&gt;, choose an image (JPG, PNG, GIF) or drop it onto the window. All files in the list get the same one.</source>
+   <translation>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; under 'Book Info' and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;. For a &lt;b&gt;cover&lt;/b&gt;, choose an image (JPG, PNG, GIF) or drop it onto the window. All files in the list get the same one.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Configure chapter separator, title inclusion, blank line cleanup, and save encoding in the 'Conversion Options' panel.</source>
-   <translation>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Configure chapter separator, title inclusion, blank line cleanup, and save encoding in the 'Conversion Options' panel.</translation>
+   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</source>
+   <translation>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
@@ -127,28 +127,28 @@
    <translation>Batch-add or batch-remove bracket tags like &lt;code&gt;[Draft]&lt;/code&gt; or &lt;code&gt;[Final]&lt;/code&gt; from file names, and clean up leading zeros all at once.</translation>
   </message>
   <message>
-   <source>Choose &lt;b&gt;[Remove Tags]&lt;/b&gt;, &lt;b&gt;[Add Tags]&lt;/b&gt;, or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; from the top tab first.</source>
-   <translation>Choose &lt;b&gt;[Remove Tags]&lt;/b&gt;, &lt;b&gt;[Add Tags]&lt;/b&gt;, or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; from the top tab first.</translation>
+   <source>First choose &lt;b&gt;[Remove Tag]&lt;/b&gt;, &lt;b&gt;[Add Tag]&lt;/b&gt; or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; at the top.</source>
+   <translation>First choose &lt;b&gt;[Remove Tag]&lt;/b&gt;, &lt;b&gt;[Add Tag]&lt;/b&gt; or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; at the top.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files or folders&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; / &lt;code&gt;[Add Folder]&lt;/code&gt; or drag and drop. Adding a folder reads files recursively based on the 'Include subfolders' option.</source>
    <translation>&lt;b&gt;Add files or folders&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; / &lt;code&gt;[Add Folder]&lt;/code&gt; or drag and drop. Adding a folder reads files recursively based on the 'Include subfolders' option.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Filter settings&lt;/b&gt; — Specify target extensions in the 'Filter' panel (comma-separated). Enable 'All extensions' to process all files regardless of type.</source>
-   <translation>&lt;b&gt;Filter settings&lt;/b&gt; — Specify target extensions in the 'Filter' panel (comma-separated). Enable 'All extensions' to process all files regardless of type.</translation>
+   <source>&lt;b&gt;Files to add&lt;/b&gt; — Choose all files or only certain extensions (comma-separated), and whether subfolders are included. This applies to files added from then on.</source>
+   <translation>&lt;b&gt;Files to add&lt;/b&gt; — Choose all files or only certain extensions (comma-separated), and whether subfolders are included. This applies to files added from then on.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Configure options&lt;/b&gt; — Set mode-specific options in the right panel.</source>
-   <translation>&lt;b&gt;Configure options&lt;/b&gt; — Set mode-specific options in the right panel.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — The options at the right belong to the task chosen at the top.</source>
+   <translation>&lt;b&gt;Set options&lt;/b&gt; — The options at the right belong to the task chosen at the top.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to see the 'Before → After' table. &lt;b&gt;Always verify before applying.&lt;/b&gt;</source>
-   <translation>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to see the 'Before → After' table. &lt;b&gt;Always verify before applying.&lt;/b&gt;</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear next to the present names right away and follow every change of the options. Files that cannot be renamed show the reason in red and are skipped.</source>
+   <translation>&lt;b&gt;Check the new names&lt;/b&gt; — They appear next to the present names right away and follow every change of the options. Files that cannot be renamed show the reason in red and are skipped.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Apply&lt;/b&gt; — Click &lt;code&gt;[Apply]&lt;/code&gt; if the results look correct.</source>
-   <translation>&lt;b&gt;Apply&lt;/b&gt; — Click &lt;code&gt;[Apply]&lt;/code&gt; if the results look correct.</translation>
+   <source>&lt;b&gt;Apply&lt;/b&gt; — Click the button at the bottom right if the new names look correct.</source>
+   <translation>&lt;b&gt;Apply&lt;/b&gt; — Click the button at the bottom right if the new names look correct.</translation>
   </message>
   <message>
    <source>Remove Tags</source>
@@ -199,8 +199,8 @@
    <translation>2024-01-01 diary.txt  ← protected, no change</translation>
   </message>
   <message>
-   <source>&lt;b&gt;File renaming can be undone once with [Undo] immediately after applying.&lt;/b&gt; However, the undo data is lost if you run another task or close the window. Always verify with &lt;code&gt;[Preview]&lt;/code&gt; before clicking &lt;code&gt;[Apply]&lt;/code&gt;.</source>
-   <translation>&lt;b&gt;File renaming can be undone once with [Undo] immediately after applying.&lt;/b&gt; However, the undo data is lost if you run another task or close the window. Always verify with &lt;code&gt;[Preview]&lt;/code&gt; before clicking &lt;code&gt;[Apply]&lt;/code&gt;.</translation>
+   <source>&lt;b&gt;The last renaming can be undone with [Undo].&lt;/b&gt; This is no longer possible after another renaming or after closing the window. Check the new names in the list before you apply them.</source>
+   <translation>&lt;b&gt;The last renaming can be undone with [Undo].&lt;/b&gt; This is no longer possible after another renaming or after closing the window. Check the new names in the list before you apply them.</translation>
   </message>
   <message>
    <source>Batch Renamer</source>
@@ -215,20 +215,20 @@
    <translation>Rename subfolders or files using pattern-based rules. Supports 'Smart Extract' (auto-detect) and 'Sequential Number' (manual) modes.</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; from the top tab first.</source>
-   <translation>Select &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; from the top tab first.</translation>
+   <source>First choose &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; at the top.</source>
+   <translation>First choose &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; at the top.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Select target folder&lt;/b&gt; — Use &lt;code&gt;[Select Folder]&lt;/code&gt; or drag and drop to specify the &lt;b&gt;parent folder&lt;/b&gt;. The folder itself is not changed — only its &lt;b&gt;contents&lt;/b&gt; are renamed.</source>
    <translation>&lt;b&gt;Select target folder&lt;/b&gt; — Use &lt;code&gt;[Select Folder]&lt;/code&gt; or drag and drop to specify the &lt;b&gt;parent folder&lt;/b&gt;. The folder itself is not changed — only its &lt;b&gt;contents&lt;/b&gt; are renamed.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Select method&lt;/b&gt; — Choose 'Smart Extract' or 'Sequential Number' in the right panel.</source>
-   <translation>&lt;b&gt;Select method&lt;/b&gt; — Choose 'Smart Extract' or 'Sequential Number' in the right panel.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — For folders, choose 'Smart Extract' or 'Sequential' at the right. For files, set the prefix, the numbers and which files are included. Files are numbered in the order of their names, and hidden files (.*) are left out.</source>
+   <translation>&lt;b&gt;Set options&lt;/b&gt; — For folders, choose 'Smart Extract' or 'Sequential' at the right. For files, set the prefix, the numbers and which files are included. Files are numbered in the order of their names, and hidden files (.*) are left out.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to review changes. Conflicts are highlighted in the table.</source>
-   <translation>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to review changes. Conflicts are highlighted in the table.</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear in the list right away and follow every change of the options. While a name is not possible, the reason is shown in red and nothing can be renamed.</source>
+   <translation>&lt;b&gt;Check the new names&lt;/b&gt; — They appear in the list right away and follow every change of the options. While a name is not possible, the reason is shown in red and nothing can be renamed.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Rename&lt;/b&gt; — Click &lt;code&gt;[Rename]&lt;/code&gt;. You can undo once with &lt;code&gt;[Undo]&lt;/code&gt; immediately after.</source>
@@ -283,24 +283,24 @@
    <translation>Text extracted from PDFs or EPUBs often has forced line breaks at page width. Text Fixer intelligently restores paragraph structure.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the drop zone, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
-   <translation>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the drop zone, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</translation>
+   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the window, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
+   <translation>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the window, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Load text&lt;/b&gt; — Open a file or paste text into the left pane.</source>
    <translation>&lt;b&gt;Load text&lt;/b&gt; — Open a file or paste text into the left pane.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Choose options&lt;/b&gt; — Combine the four options as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases.</source>
-   <translation>&lt;b&gt;Choose options&lt;/b&gt; — Combine the four options as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases.</translation>
+   <source>&lt;b&gt;Choose options&lt;/b&gt; — Turn the four options above the text on or off as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases. A preset sets all of them at once.</source>
+   <translation>&lt;b&gt;Choose options&lt;/b&gt; — Turn the four options above the text on or off as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases. A preset sets all of them at once.</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Fix]&lt;/code&gt;&lt;/b&gt; — Compare the left (original) and right (result) panes side by side.</source>
    <translation>&lt;b&gt;&lt;code&gt;[Fix]&lt;/code&gt;&lt;/b&gt; — Compare the left (original) and right (result) panes side by side.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save ▼]&lt;/code&gt; if satisfied. If not, use &lt;code&gt;[Undo]&lt;/code&gt; to restore the original and retry with different options.</source>
-   <translation>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save ▼]&lt;/code&gt; if satisfied. If not, use &lt;code&gt;[Undo]&lt;/code&gt; to restore the original and retry with different options.</translation>
+   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save]&lt;/code&gt; if satisfied. If not, change the options and run &lt;code&gt;[Fix]&lt;/code&gt; again.</source>
+   <translation>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save]&lt;/code&gt; if satisfied. If not, change the options and run &lt;code&gt;[Fix]&lt;/code&gt; again.</translation>
   </message>
   <message>
    <source>① Merge Line Breaks (blank-line basis)</source>
@@ -339,16 +339,16 @@
    <translation>&lt;b&gt;Recommended combinations&lt;/b&gt; — PDF/EPUB text: &lt;b&gt;① + ④&lt;/b&gt; / Dialogue-heavy text: &lt;b&gt;① + ③&lt;/b&gt; / OCR output with long paragraphs: &lt;b&gt;① + ② + ④&lt;/b&gt;</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;b&gt;Save as [Fixed] beside original&lt;/b&gt;: keeps original, saves corrected version as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; / &lt;b&gt;Save As&lt;/b&gt;: choose location and name / &lt;b&gt;Undo&lt;/b&gt;: restores the pre-fix text in the left pane (available once after running Fix)</source>
-   <translation>&lt;b&gt;Save options&lt;/b&gt; — &lt;b&gt;Save as [Fixed] beside original&lt;/b&gt;: keeps original, saves corrected version as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; / &lt;b&gt;Save As&lt;/b&gt;: choose location and name / &lt;b&gt;Undo&lt;/b&gt;: restores the pre-fix text in the left pane (available once after running Fix)</translation>
+   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;code&gt;[Save]&lt;/code&gt; keeps the original and saves the result beside it as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt;. The arrow next to it offers &lt;b&gt;Save As&lt;/b&gt;, for a location and name of your own. &lt;code&gt;[Undo]&lt;/code&gt; brings back the text as it was before fixing.</source>
+   <translation>&lt;b&gt;Save options&lt;/b&gt; — &lt;code&gt;[Save]&lt;/code&gt; keeps the original and saves the result beside it as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt;. The arrow next to it offers &lt;b&gt;Save As&lt;/b&gt;, for a location and name of your own. &lt;code&gt;[Undo]&lt;/code&gt; brings back the text as it was before fixing.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Yellow lines&lt;/b&gt; = lines merged / &lt;b&gt;Orange lines&lt;/b&gt; = blank lines removed / &lt;b&gt;Green lines&lt;/b&gt; = lines split, blank lines added. The Prev and Next buttons jump between the changes.</source>
-   <translation>&lt;b&gt;Yellow lines&lt;/b&gt; = lines merged / &lt;b&gt;Orange lines&lt;/b&gt; = blank lines removed / &lt;b&gt;Green lines&lt;/b&gt; = lines split, blank lines added. The Prev and Next buttons jump between the changes.</translation>
+   <source>&lt;b&gt;Yellow&lt;/b&gt; = lines merged / &lt;b&gt;Orange&lt;/b&gt; = blank lines removed / &lt;b&gt;Green&lt;/b&gt; = lines split, blank lines added. The arrows above the result go from change to change.</source>
+   <translation>&lt;b&gt;Yellow&lt;/b&gt; = lines merged / &lt;b&gt;Orange&lt;/b&gt; = blank lines removed / &lt;b&gt;Green&lt;/b&gt; = lines split, blank lines added. The arrows above the result go from change to change.</translation>
   </message>
   <message>
-   <source>The status bar at the bottom shows &lt;b&gt;merge count, blank lines removed, original line count, and final line count&lt;/b&gt;.</source>
-   <translation>The status bar at the bottom shows &lt;b&gt;merge count, blank lines removed, original line count, and final line count&lt;/b&gt;.</translation>
+   <source>The bar at the bottom shows &lt;b&gt;how many lines were merged and blank lines removed&lt;/b&gt;. The number of lines is above each text.</source>
+   <translation>The bar at the bottom shows &lt;b&gt;how many lines were merged and blank lines removed&lt;/b&gt;. The number of lines is above each text.</translation>
   </message>
   <message>
    <source>Press &lt;b&gt;Ctrl+F&lt;/b&gt; to search within the source and result text. Enter jumps to the next match, Shift+Enter to the previous.</source>
@@ -359,8 +359,8 @@
    <translation>Files are always saved as &lt;b&gt;UTF-8&lt;/b&gt;. Convert the encoding separately if you need to preserve the original (e.g. EUC-KR).</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD), and the status bar shows a &lt;b&gt;⚠&lt;/b&gt; icon with a 'Partial encoding failure' warning.</source>
-   <translation>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD), and the status bar shows a &lt;b&gt;⚠&lt;/b&gt; icon with a 'Partial encoding failure' warning.</translation>
+   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD). A message tells you how many there are, and the number stays next to the file name.</source>
+   <translation>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD). A message tells you how many there are, and the number stays next to the file name.</translation>
   </message>
   <message>
    <source>Text Fixer is optimized for &lt;b&gt;detailed inspection of a single file&lt;/b&gt;. Open corrupted files to see exactly where the damage is, edit those spots manually, or decide whether to re-acquire the original.</source>
@@ -387,16 +387,16 @@
    <translation>&lt;b&gt;Add files&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; or &lt;code&gt;[Add Folder]&lt;/code&gt; to load TXT files. You can also drag and drop folders directly onto the file list to recursively collect &lt;code&gt;.txt&lt;/code&gt; files.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. Use the &lt;b&gt;Preset&lt;/b&gt; dropdown to quickly apply "General document" or "Book / Novel" settings.</source>
-   <translation>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. Use the &lt;b&gt;Preset&lt;/b&gt; dropdown to quickly apply "General document" or "Book / Novel" settings.</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. &lt;b&gt;Preset&lt;/b&gt; quickly applies the settings for documents or for books.</source>
+   <translation>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. &lt;b&gt;Preset&lt;/b&gt; quickly applies the settings for documents or for books.</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save settings&lt;/b&gt; — Specify an output folder, or leave it empty to save as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; beside each original file. Enable &lt;b&gt;Preserve folder structure&lt;/b&gt; to recreate the original subfolder hierarchy inside the output folder.</source>
    <translation>&lt;b&gt;Save settings&lt;/b&gt; — Specify an output folder, or leave it empty to save as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; beside each original file. Enable &lt;b&gt;Preserve folder structure&lt;/b&gt; to recreate the original subfolder hierarchy inside the output folder.</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — Progress is shown during processing; a summary of successes and failures is displayed on completion.</source>
-   <translation>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — Progress is shown during processing; a summary of successes and failures is displayed on completion.</translation>
+   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — The bar at the bottom shows the overall progress, and the Status column shows how each file turned out. The same button stops the work.</source>
+   <translation>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — The bar at the bottom shows the overall progress, and the Status column shows how each file turned out. The same button stops the work.</translation>
   </message>
   <message>
    <source>Click any file in the list to preview the corrected result in the preview panel on the right.</source>
@@ -459,8 +459,8 @@
    <translation>Search text in Text Fixer</translation>
   </message>
   <message>
-   <source>⚙ button (top right)</source>
-   <translation>⚙ button (top right)</translation>
+   <source>⚙ Settings (bottom left)</source>
+   <translation>⚙ Settings (bottom left)</translation>
   </message>
   <message>
    <source>Open Settings — change theme, language, and shortcuts</source>

@@ -18,6 +18,7 @@ public static partial class HtmlText
     [GeneratedRegex(@"<(p|div|br|section|li|tr)\b[^>]*>", I)] private static partial Regex Block();
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tag();
     [GeneratedRegex(@"[ \t]+")] private static partial Regex Spaces();
+    [GeneratedRegex(@"(?<=\n) +(?=\r?\n)")] private static partial Regex BlankLine();
     [GeneratedRegex(@"&#([0-9]+);")] private static partial Regex DecimalRef();
     [GeneratedRegex(@"&#x([0-9a-fA-F]+);")] private static partial Regex HexRef();
     [GeneratedRegex(@"&[a-z]+;")] private static partial Regex NamedRef();
@@ -36,7 +37,8 @@ public static partial class HtmlText
             ? Heading().Replace(html, m => "\n\n■ " + Py.Strip(Tag().Replace(m.Groups[2].Value, "")) + "\n\n")
             : AnyHeading().Replace(html, "\n");
         html = Tag().Replace(Block().Replace(html, "\n"), "");
-        return Py.Strip(Spaces().Replace(Unescape(html), " "));
+        // the indentation of the HTML source would leave a space in empty lines, which then do not count as empty
+        return Py.Strip(BlankLine().Replace(Spaces().Replace(Unescape(html), " "), ""));
     }
 
     public static string Unescape(string s)

@@ -17,6 +17,7 @@ public static partial class MessageDialog
     public static bool? Show(Window? owner, string kind, string title, string message, string? main = null, string? other = null, bool rich = false, bool danger = false)
     {
         bool? result = null;
+        if (owner is MainWindow { IsVisible: false, IsLoaded: true } hidden) hidden.ShowAgain();   // closed to the notification area
         var dialog = new Window
         {
             Title = Loc.Plain(title), Owner = owner, SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = owner == null,

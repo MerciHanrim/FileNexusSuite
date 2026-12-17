@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Text.Json.Nodes;
 using System.Windows;
@@ -25,8 +26,15 @@ public partial class FixerPanel : UserControl, ITabPanel
     private List<FixChange> _changes = [];
     /// <summary>Indexes of the changes to stop at.</summary>
     private List<int> _stops = [];
+    /// <summary>Whether the left text is still the one that was corrected.</summary>
+    private bool _current;
     private int _stop = -1;
-    private Func<string> _status = () => T("Welcome to Text Fixer");
+    /// <summary>The options the result was made with.</summary>
+    private LineFixOptions? _used;
+    private string _encoding = "";
+    private int _damaged;
+    /// <summary>What has just been done, until something changes.</summary>
+    private Func<(string Title, string Detail)>? _note;
 
     public FixerPanel()
     {
@@ -35,7 +43,13 @@ public partial class FixerPanel : UserControl, ITabPanel
         RemovedColor.Background = TextPane.BrushOf(FixChangeKind.BlanksRemoved);
         AddedColor.Background = TextPane.BrushOf(FixChangeKind.BlanksAdded);
         _searchDelay = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(200) };
-        _searchDelay.Tick += (_, _) => Search(jump: false);
+        _searchDelay.Tick += (_, _) => { if (SearchBar.IsVisible) Search(jump: false); else _searchDelay.Stop(); };
+        _lookDelay = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(200) };
+        _lookDelay.Tick += (_, _) => ShowFigures();
+        Run.AddTools(CopyButton, Save, SaveMore);
+        Options.MoveChoicesTo(Tools);
+        SetEnabled(true);
+        Options.Settings.Changed += () => { _note = null; ShowState(); };
         FileDrop.Attach(this, Zone, paths => !IsBusy && paths.Any(IsText), paths => Load(paths.First(IsText)));
         Loaded += (_, _) =>
         {
@@ -46,6 +60,9 @@ public partial class FixerPanel : UserControl, ITabPanel
 
     public bool IsBusy => _work != null;
     public void Stop() => _work?.Cancel();
+    public RunBar Bar => Run;
+    public bool Wants(string[] paths) => paths is [var one] && IsText(one);
+    public void Take(string[] paths) => Load(paths[0]);
 
     private static string T(string source, params object[] args) => Loc.Tr("TextFixerPanel", source, args);
     private Window Owner => Window.GetWindow(this);
@@ -55,58 +72,83 @@ public partial class FixerPanel : UserControl, ITabPanel
 
     public void Retranslate()
     {
-        Zone.Content = Loc.Tr("TextFixerDropZone", "Drag a TXT file here or use the Open File button").Replace("  ", " ");
-        Zone.Tag = Loc.Tr("TextFixerDropZone", "TXT (*.txt) supported");
         Open.Content = T("Open File");
-        Fix.Content = T("Fix");
-        Undo.Content = T("Undo");
+        Run.SetLabels(T("Fix"), T(Loc.Stop), "fix_line", T("Undo"), undoMeans: Loc.UndoFix);
         CopyButton.Content = T("Copy");
         Save.Content = T("Save");
         SaveBeside.Header = T("Save as [Fixed] beside original");
         SaveAs.Header = T("Save As…");
-        Clear.Content = T("Clear");
+        Clear.ToolTip = T("Clear");
         Options.Retranslate(s => T(s));
-        OriginalTitle.Text = Original.Caption = T("// Original Text");
-        Original.Hint = T("Paste your text here directly...");
-        ResultTitle.Text = Result.Caption = T("// Fixed Text");
+        OriginalTitle.Text = Original.Caption = Loc.Title(T("// Original Text"));
+        Original.Hint = T(Loc.PasteOrDrop);
+        ResultTitle.Text = Result.Caption = Loc.Title(T("// Fixed Text"));
         Result.Hint = T("Fixed result will appear here...");
         SearchField.Tag = T("Enter keyword  (Enter: next,  Shift+Enter: prev)");
-        PreviousMatch.Content = PreviousChange.Content = T("◀ Prev");
-        NextMatch.Content = NextChange.Content = T("Next ▶");
+        PreviousMatch.ToolTip = PreviousChange.ToolTip = T("◀ Prev").Trim('◀', ' ');
+        NextMatch.ToolTip = NextChange.ToolTip = T("Next ▶").Trim('▶', ' ');
         JoinedLegend.Text = T(Loc.MarkJoined);
         RemovedLegend.Text = T(Loc.MarkRemoved);
         AddedLegend.Text = T(Loc.MarkAdded);
         foreach (var (control, name) in new (UIElement, string)[]
         {
-            (SaveMore, $"{Save.Content}…"), (FindButton, "Ctrl+F"),
-            (SearchField, (string)SearchField.Tag), (CloseSearch, "Esc"),
+            (SaveMore, $"{Save.Content}…"), (FindButton, "Ctrl+F"), (Clear, (string)Clear.ToolTip), (SearchField, (string)SearchField.Tag), (CloseSearch, "Esc"),
+            (PreviousMatch, (string)PreviousMatch.ToolTip), (NextMatch, (string)NextMatch.ToolTip), (PreviousChange, (string)PreviousChange.ToolTip), (NextChange, (string)NextChange.ToolTip),
         }) AutomationProperties.SetName(control, name);
         ShowFigures();
+        ShowChangePosition();
         ShowMatchCount();
-        Status.Text = _status();
+        ShowState();
     }
 
-    private void SetStatus(Func<string> text)
+    private void Say(Func<string> title, Func<string>? detail = null)
     {
-        _status = () => Loc.Plain(text());
-        Status.Text = _status();
+        _note = () => (title(), detail?.Invoke() ?? "");
+        ShowState();
     }
+
+    /// <summary>What can be done next, or how the correction ended.</summary>
+    private void ShowState()
+    {
+        if (!IsInitialized) return;
+        var (title, detail) = State();
+        bool done = _note != null || (_result != null && _current && _used == Options.Settings.Value);
+        Run.Mark = done ? "good" : "";
+        if (!done) Run.Results = [];
+        Run.SetText(Loc.Plain(title), detail);
+    }
+
+    private (string, string) State()
+    {
+        if (_note != null) return _note();
+        if (Original.IsBlank) return (T(Loc.NothingToFix), "");
+        if (_result is not { } r) return (T(Loc.TextReady), "");
+        if (!_current || _used != Options.Settings.Value) return (T(Loc.Outdated), T(Loc.FixAgain));
+        if (_changes.Count == 0) return (T(Loc.NothingWrong), "");
+        return (T("🌿  Done — %1 merges, %2 blanks fixed", Number(r.JoinedLines), Number(r.RemovedBlanks)), T(Loc.LinesBecame, Number(Original.LineCount), Number(Result.LineCount)));
+    }
+
+    private static string Number(int n) => n.ToString("N0", CultureInfo.CurrentCulture);
+
+    private readonly DispatcherTimer _lookDelay;
 
     private void ShowFigures()
     {
-        var r = _result;
-        JoinedCount.Text = r == null ? T("Merged lines: -") : T("Merged: %1 lines", r.JoinedLines);
-        BlanksCount.Text = r == null ? T("Blanks reduced: -") : T("Blanks reduced: %1", r.RemovedBlanks);
-        OriginalCount.Text = r == null ? T("Original lines: -") : T("Original: %1 lines", r.OriginalLines);
-        ResultCount.Text = r == null ? T("Fixed lines: -") : T("Fixed: %1 lines", r.ResultLines);
+        _lookDelay.Stop();
+        static string Lines(TextPane pane) => pane.TextLength == 0 ? "" : T(Loc.LineCount, Number(pane.LineCount));
+        OriginalCount.Text = Lines(Original);
+        ResultCount.Text = Lines(Result);
+        FileName.Text = _path == null ? "" : $"{Path.GetFileName(_path)} · {_encoding}{(_damaged > 0 ? $" · � × {Number(_damaged)}" : "")}";
+        FileName.ToolTip = _path;
+        Clear.Visibility = Original.TextLength + Result.TextLength > 0 ? Visibility.Visible : Visibility.Hidden;
     }
 
     // ── Settings (same keys as v1.x) ─────────────────────────────
 
     private static readonly (string, string) SplitKeys = ("do_auto_split", "max_split_chars");
 
-    public void LoadSettings(JsonObject s) => Options.Load(s, novel: true, SplitKeys);
-    public void SaveSettings(JsonObject s) => Options.Save(s, SplitKeys);
+    public void LoadSettings(JsonObject s) => Options.Settings.Load(s, novel: true, SplitKeys);
+    public void SaveSettings(JsonObject s) => Options.Settings.Save(s, SplitKeys);
 
     // ── Open and clear ───────────────────────────────────────────
 
@@ -120,17 +162,17 @@ public partial class FixerPanel : UserControl, ITabPanel
     private void End()
     {
         _work = null;
-        Bar.Visibility = Visibility.Hidden;
         SetEnabled(true);
     }
 
     private void SetEnabled(bool on)
     {
-        foreach (var c in new UIElement[] { Zone, Open, Clear, Options }) c.IsEnabled = on;
+        foreach (var c in new UIElement[] { Open, Clear, Options, Options.Choices }) c.IsEnabled = on;
         Original.IsReadOnly = !on;
-        Fix.IsEnabled = on && !Original.IsBlank;
-        Undo.IsEnabled = on && _corrected != null;
-        CopyButton.IsEnabled = Save.IsEnabled = SaveMore.IsEnabled = on && Result.TextLength > 0;
+        Run.CanStart = on && !Original.IsBlank;
+        Run.CanUndo = on && _corrected != null;
+        CopyButton.Visibility = Save.Visibility = SaveMore.Visibility = Result.TextLength > 0 ? Visibility.Visible : Visibility.Collapsed;
+        CopyButton.IsEnabled = Save.IsEnabled = SaveMore.IsEnabled = on;
     }
 
     private void OpenClick(object sender, RoutedEventArgs e)
@@ -166,13 +208,12 @@ public partial class FixerPanel : UserControl, ITabPanel
             return;
         }
 
-        ForgetResult();
-        Original.Text = read.Text;
-        _path = path;
-        SetEnabled(true);
         var name = Path.GetFileName(path);
         var encoding = read.Encoding.ToUpperInvariant();
-        SetStatus(() => $"{name}  ({encoding}{(read.Lossy ? $", � × {read.TotalFailures}" : "")})");
+        ForgetResult();
+        Original.Text = read.Text;
+        (_path, _encoding, _damaged) = (path, encoding, read.Lossy ? read.TotalFailures : 0);
+        Refresh();
         Log.Write($"[Text Fixer] File loaded: {path} ({encoding})");
         if (!read.Lossy) return;
         Log.Write($"⚠ [Text Fixer] {name}: {read.TotalFailures} damaged characters replaced");
@@ -185,18 +226,30 @@ public partial class FixerPanel : UserControl, ITabPanel
     {
         _corrected = null;
         _result = null;
+        _used = null;
+        _note = null;
         _changes = [];
         Result.Text = "";
         ShowChanges();
+    }
+
+    private void Refresh()
+    {
+        SetEnabled(true);
         ShowFigures();
+        ShowState();
     }
 
     private void OriginalEdited()
     {
         if (!IsInitialized || IsBusy) return;
         if (Original.TextLength == 0) _path = null;   // what comes next is a new text
+        _note = null;
         SetEnabled(true);
         ShowChanges();
+        ShowState();
+        _lookDelay.Stop();
+        _lookDelay.Start();
         if (SearchBar.Visibility != Visibility.Visible) return;
         _searchDelay.Stop();
         _searchDelay.Start();
@@ -207,58 +260,64 @@ public partial class FixerPanel : UserControl, ITabPanel
         ForgetResult();
         Original.Text = "";
         _path = null;
-        SetEnabled(true);
-        SetStatus(() => T("Cleared"));
+        Refresh();
     }
 
     // ── Fix and undo ─────────────────────────────────────────────
 
-    private async void FixClick(object sender, RoutedEventArgs e)
+    private async void Fix()
     {
         if (IsBusy || Original.IsBlank) return;
-        bool done = false;
         var original = Original.Text;
-        var options = Options.Value;
+        var options = Options.Settings.Value;
+        _note = null;
         using var work = Begin();
-        Bar.Value = 0;
-        Bar.Visibility = Visibility.Visible;
-        SetStatus(() => T("✨  Fixing..."));
+        Run.Busy = true;
         try
         {
-            var progress = new Progress<int>(p => Bar.Value = p);
-            var (result, changes) = await Task.Run(() =>
+            IProgress<int>? shown = null;
+            int percent = 0;
+            var job = Task.Run(() =>
             {
-                var r = LineFixer.Fix(original, options, progress, work.Token);
-                return (r, FixChanges.Find(original, r.Text));
+                var r = LineFixer.Fix(original, options, new Steps(p => { percent = p; shown?.Report(p); }), work.Token);
+                // an end without blank lines is not worth a mark
+                return (r, r.Text.TrimEnd() == original.TrimEnd() ? [] : FixChanges.Find(original, r.Text));
             }, work.Token);
-            (_corrected, _correctedLength, _result, _changes) = (original, Original.TextLength, result, changes);
+            // most texts are done before a bar could be read
+            if (await Task.WhenAny(job, Task.Delay(250)) != job)
+            {
+                var bar = Run.StartPercent(Loc.Plain(T("✨  Fixing...")));
+                bar.Report(percent);
+                shown = bar;
+            }
+            var (result, changes) = await job;
+            (_corrected, _correctedLength, _result, _changes, _used) = (original, Original.TextLength, result, changes, options);
             Result.Text = result.Text;
-            SetStatus(() => T("🌿  Done — %1 merges, %2 blanks fixed", result.JoinedLines, result.RemovedBlanks));
-            done = true;
             Log.Write($"✅ [Text Fixer] Done — {result.JoinedLines} merges, {result.RemovedBlanks} blank lines");
         }
         catch (OperationCanceledException) { }
-        finally { End(); }
-        ShowFigures();
+        finally
+        {
+            Run.EndProgress();
+            Run.Busy = false;
+            End();
+        }
         ShowChanges();
+        Refresh();
         if (SearchBar.Visibility == Visibility.Visible) Search(jump: false);
-        if (!done) return;
-        // leave the full bar for a moment, so that short work can be seen to finish
-        Bar.Value = 100;
-        Bar.Visibility = Visibility.Visible;
-        await Task.Delay(600);
-        if (!IsBusy) Bar.Visibility = Visibility.Hidden;
     }
 
-    private void UndoClick(object sender, RoutedEventArgs e)
+    private sealed class Steps(Action<int> report) : IProgress<int> { public void Report(int value) => report(value); }
+
+    private void UndoFix()
     {
         if (IsBusy || _corrected is not { } before) return;
         var path = _path;
         ForgetResult();
         Original.Text = before;
         _path = path;
-        SetEnabled(true);
-        SetStatus(() => T("Undone — original text restored"));
+        Refresh();
+        Say(() => T("Undone — original text restored"));
     }
 
     // ── Changes ──────────────────────────────────────────────────
@@ -266,10 +325,15 @@ public partial class FixerPanel : UserControl, ITabPanel
     /// <summary>The marks belong to the corrected text. They are hidden while it differs, and return when an edit is undone.</summary>
     private void ShowChanges()
     {
-        bool valid = _changes.Count > 0 && _correctedLength == Original.TextLength && _corrected == Original.Text;
+        _current = _corrected != null && _correctedLength == Original.TextLength && _corrected == Original.Text;
+        bool valid = _current && _changes.Count > 0;
         _stops = valid ? [.. Enumerable.Range(0, _changes.Count).Where(i => !BelongsToPrevious(i))] : [];
         _stop = -1;
-        ChangeBar.Visibility = valid ? Visibility.Visible : Visibility.Collapsed;
+        ChangeBar.Visibility = Legend.Visibility = valid ? Visibility.Visible : Visibility.Collapsed;
+        foreach (var (key, has) in new (UIElement, Func<FixChangeKind, bool>)[]
+        {
+            (JoinedKey, k => k == FixChangeKind.Joined), (RemovedKey, k => k == FixChangeKind.BlanksRemoved), (AddedKey, k => k is not (FixChangeKind.Joined or FixChangeKind.BlanksRemoved)),
+        }) key.Visibility = _changes.Any(c => has(c.Kind)) ? Visibility.Visible : Visibility.Collapsed;
         Original.Mark(valid ? _changes : [], null);
         Result.Mark(valid ? _changes : [], null);
         ShowChangePosition();
@@ -285,7 +349,7 @@ public partial class FixerPanel : UserControl, ITabPanel
 
     private void ShowChangePosition()
     {
-        ChangePosition.Text = $"{_stop + 1} / {_stops.Count}";
+        ChangePosition.Text = _stop < 0 ? T(Loc.MarkedChanges, Number(_stops.Count)) : T(Loc.ChangeAt, Number(_stop + 1), Number(_stops.Count));
         PreviousChange.IsEnabled = _stop > 0;
         NextChange.IsEnabled = _stop < _stops.Count - 1;
     }
@@ -380,8 +444,7 @@ public partial class FixerPanel : UserControl, ITabPanel
         int total = _inOriginal.Count + _inResult.Count;
         bool none = total == 0 && SearchField.Text.Length > 0;
         MatchCount.Text = total > 0 ? $"{_match + 1} / {total}" : none ? T("None") : "";
-        if (none) MatchCount.Foreground = Brushes.IndianRed;
-        else MatchCount.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
+        MatchCount.SetResourceReference(TextBlock.ForegroundProperty, none ? "Warn" : "Muted");
         PreviousMatch.IsEnabled = NextMatch.IsEnabled = total > 0;
     }
 
@@ -397,7 +460,7 @@ public partial class FixerPanel : UserControl, ITabPanel
         int offset = inResult ? _inResult[_match - _inOriginal.Count] : _inOriginal[_match];
         other.ClearSelection();
         here.Select(offset, SearchField.Text.Length);
-        if (ChangeBar.Visibility == Visibility.Visible) other.ShowLine(FixChanges.Counterpart(_changes, here.LineAt(offset), inResult));
+        if (_current && _changes.Count > 0) other.ShowLine(FixChanges.Counterpart(_changes, here.LineAt(offset), inResult));
         ShowMatchCount();
     }
 
@@ -411,7 +474,7 @@ public partial class FixerPanel : UserControl, ITabPanel
             MessageDialog.Show(Owner, "error", T("An error occurred"), x.Message);
             return;
         }
-        SetStatus(() => T("📋  Copied to clipboard"));
+        Say(() => T("📋  Copied to clipboard"));
     }
 
     private void SaveMoreClick(object sender, RoutedEventArgs e)
@@ -449,12 +512,9 @@ public partial class FixerPanel : UserControl, ITabPanel
 
     private void SaveWithDialog()
     {
-        var folder = AppConfig.OutputDir;
-        try { Directory.CreateDirectory(folder); }
-        catch (Exception x) when (x is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { folder = ""; }
         var dialog = new SaveFileDialog
         {
-            Title = T("Save As…"), Filter = FileTypes, DefaultExt = ".txt", InitialDirectory = folder,
+            Title = T("Save As…"), Filter = FileTypes, DefaultExt = ".txt", InitialDirectory = AppConfig.Nearest(AppConfig.OutputDir),
             FileName = "[Fixed]" + (_path != null ? Path.GetFileName(_path) : "text.txt"),
         };
         if (dialog.ShowDialog(Owner) == true) Write(dialog.FileName);
@@ -473,8 +533,9 @@ public partial class FixerPanel : UserControl, ITabPanel
             return;
         }
         finally { End(); }
-        SetStatus(() => T("💾  Saved: %1", Path.GetFileName(target)));
+        Run.Results = [target];
+        Run.Shown = target;
+        Say(() => T("💾  Saved: %1", Path.GetFileName(target)), () => Path.GetDirectoryName(target)!);
         Log.Write($"✅ [Text Fixer] Saved: {target}");
-        ShownFolder.Open(Path.GetDirectoryName(target)!);
     }
 }

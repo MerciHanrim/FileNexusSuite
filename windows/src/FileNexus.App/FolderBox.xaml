@@ -1,0 +1,16 @@
+<UserControl x:Class="FileNexus.App.FolderBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Focusable="False">
+  <StackPanel>
+  <Grid>
+    <TextBox x:Name="Field" Style="{StaticResource Field}" TextChanged="FieldChanged" SizeChanged="FieldSized" IsKeyboardFocusedChanged="FieldFocused"/>
+    <TextBlock x:Name="Short" Margin="13.5,0" VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+    <StackPanel x:Name="Buttons" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,4,0" SizeChanged="ButtonsSized">
+      <Button x:Name="Clear" Style="{StaticResource Quiet}" Height="28" Padding="5,0" local:Icon.Kind="close_line" Visibility="Collapsed" Click="ClearClick"/>
+      <Button x:Name="Browse" Style="{StaticResource Quiet}" Foreground="{DynamicResource Accent}" Height="28" Click="BrowseClick"/>
+    </StackPanel>
+  </Grid>
+  <TextBlock x:Name="Missing" Margin="2,6,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Warn}" Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+  </StackPanel>
+</UserControl>

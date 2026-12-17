@@ -17,25 +17,21 @@
       </Style>
     </TabControl.Resources>
 
-    <TabItem x:Name="ThemePage" Style="{StaticResource SideTab}" local:Icon.Kind="theme_line">
+    <TabItem x:Name="GeneralPage" Style="{StaticResource SideTab}" local:Icon.Kind="options_line">
       <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="28,24">
         <TextBlock x:Name="ThemeTitle" Style="{StaticResource PageTitle}"/>
-        <WrapPanel x:Name="Cards" Margin="-7,8,-7,0"/>
-      </StackPanel></ScrollViewer>
-    </TabItem>
-
-    <TabItem x:Name="GeneralPage" Style="{StaticResource SideTab}" local:Icon.Kind="globe_line">
-      <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="28,24">
+        <WrapPanel x:Name="Cards" Margin="-7,2,-7,24"/>
         <TextBlock x:Name="LanguageTitle" Style="{StaticResource PageTitle}"/>
-        <local:Card Style="{StaticResource Card}" Margin="0,4,0,28"><StackPanel x:Name="LanguageList" Margin="0,-5"/></local:Card>
+        <ComboBox x:Name="LanguageBox" Height="36" Width="260" HorizontalAlignment="Left" Margin="0,3,0,32"/>
         <TextBlock x:Name="FolderTitle" Style="{StaticResource PageTitle}"/>
-        <TextBlock x:Name="FolderNote" Style="{StaticResource Note}" Margin="0,0,0,8"/>
-        <DockPanel>
-          <Button x:Name="FolderReset" DockPanel.Dock="Right" Margin="6,0,0,0" Click="ResetFolder"/>
-          <Button x:Name="FolderBrowse" DockPanel.Dock="Right" local:Icon.Kind="folder" Margin="8,0,0,0" Click="BrowseFolder"/>
-          <TextBox x:Name="FolderField" Style="{StaticResource Field}" LostKeyboardFocus="FolderTyped" KeyDown="FolderKey"/>
-        </DockPanel>
-        <TextBlock x:Name="FolderError" Foreground="{DynamicResource Warn}" TextWrapping="Wrap" Margin="2,8,0,0" AutomationProperties.LiveSetting="Assertive"/>
+        <TextBlock x:Name="FolderNote" Style="{StaticResource Note}" Margin="0,0,0,10"/>
+        <local:FolderBox x:Name="Folder" Changed="FolderChosen" LostKeyboardFocus="FolderTyped" KeyDown="FolderKey"/>
+        <TextBlock x:Name="FolderError" Foreground="{DynamicResource Warn}" TextWrapping="Wrap" Margin="2,8,0,0" AutomationProperties.LiveSetting="Assertive">
+          <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers></Style></TextBlock.Style>
+        </TextBlock>
+        <TextBlock x:Name="TrayTitle" Style="{StaticResource PageTitle}" Margin="0,32,0,0"/>
+        <CheckBox x:Name="TrayBox" Style="{StaticResource Switch}" Click="TrayClick"/>
+        <TextBlock x:Name="TrayNote" Style="{StaticResource Note}"/>
       </StackPanel></ScrollViewer>
     </TabItem>
 
@@ -43,9 +39,9 @@
       <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel Margin="28,24">
         <TextBlock x:Name="KeysTitle" Style="{StaticResource PageTitle}"/>
         <TextBlock x:Name="KeysNote" Style="{StaticResource Note}" Margin="0,0,0,12"/>
-        <StackPanel x:Name="KeyRows"/>
-        <DockPanel Margin="0,14,0,0">
-          <Button x:Name="KeysReset" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="16,0,0,0" Click="ResetKeys"/>
+        <local:Card Style="{StaticResource Card}" Padding="18,4,10,4"><StackPanel x:Name="KeyRows"/></local:Card>
+        <DockPanel Margin="0,18,0,0">
+          <Button x:Name="KeysReset" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="16,0,0,0" BorderThickness="1" Click="ResetKeys"/>
           <TextBlock x:Name="KeysRule" Style="{StaticResource Note}" VerticalAlignment="Center"/>
         </DockPanel>
       </StackPanel></ScrollViewer>

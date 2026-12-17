@@ -1,77 +1,90 @@
 # File Nexus Suite v2 (Windows, C#)
 
-Windows 네이티브 버전의 작업 폴더입니다. 핵심 로직, 여섯 탭, 설정, 도움말을 모두 만들었습니다.
+**English** | [한국어](./README_KO.md)
 
-| 폴더 | 내용 |
+This folder holds the native Windows version. The core logic, all six functions, the settings and the help are in place.
+
+| Folder | Contents |
 |---|---|
-| `src/FileNexus.App` | 화면 (WPF). 번역 파일은 v1의 `fns_*.ts`를 그대로 쓰고, 도움말 `help_*.ts`는 v2에 맞게 고쳤습니다 |
-| `src/FileNexus.Core` | 인코딩, 병합, 줄바꿈 교정, EPUB, 문서 읽기, 이름 규칙 |
-| `tests/FileNexus.Core.Tests` | 자동 테스트 |
-| `tools` | v1.x 파이썬 코드(`../python`)와 같은 입력으로 결과를 비교하는 도구 |
+| `src/FileNexus.App` | The window (WPF). The translations `fns_*.ts` come from v1; the help texts `help_*.ts` were adapted to v2 |
+| `src/FileNexus.Core` | Encodings, merging, line-break correction, EPUB, reading documents, naming rules |
+| `tests/FileNexus.Core.Tests` | Automated tests |
+| `tools` | Compares the results with the Python code of v1.x (`../python`) for the same input |
 
 ```powershell
 dotnet run -c Release --project src/FileNexus.App
 dotnet build -c Release
 dotnet test -c Release
-python tools/make_pdfs.py ..\python <작업 폴더>
-python tools/compare.py ..\python <작업 폴더>
+python tools/make_pdfs.py ..\python <work folder>
+python tools/compare.py ..\python <work folder>
 ```
 
-`compare.py`는 v1 코드를 작업 폴더에 복사해서 실행하므로 원본 폴더를 바꾸지 않습니다. 손상 파일과 EPUB 견본은 저장소에 넣지 않았으므로, 견본이 없으면 그 비교는 건너뜁니다.
+`compare.py` copies the v1 code into the work folder and runs it there, so the original folder is not changed. The damaged files and EPUB samples are not in the repository; without them, those comparisons are skipped.
 
-## v1.1.3과 일부러 다르게 한 점
+## Deliberate differences from v1.1.3
 
-- **인코딩 감지:** 32KB 경계에서 글자가 잘려도 신뢰도를 낮추지 않습니다.
-- **Shift-JIS, Big5:** Windows 코드 페이지를 씁니다. `①`, `€` 등을 저장할 수 있고, `〜`와 `～`처럼 바이트가 같은 글자는 Windows 쪽 글자로 읽습니다.
-- **깨진 파일:** Windows 코드 페이지가 오류로 치지 않는 바이트(CP949의 `0x80`, `0xFF` 등)도 v1처럼 손상으로 알립니다. GBK의 `0x80`은 GBK로 감지된 파일에서만 `€`로 읽습니다.
-- **조금 깨진 UTF-8 파일:** 대부분이 올바른 UTF-8이면 UTF-8로 읽고 깨진 곳만 표시합니다. v1은 몇 바이트만 깨져도 CP949로 잘못 짚어 글 전체가 깨질 수 있었습니다.
-- **깨진 파일의 줄바꿈:** Windows 줄바꿈을 쓰는 깨진 파일도 줄바꿈이 겹치지 않습니다. v1은 교정본에 `\r\r\n`을 저장했습니다.
-- **PDF:** 글자 상자의 위쪽이 아니라 기준선으로 줄을 묶어, 이모지·첨자·크기가 다른 글자가 줄에서 떨어져 나가지 않습니다.
-- **XLSX:** 파일에 적힌 시트 크기가 틀려도 그 밖의 셀을 버리지 않습니다.
-- **DOCX:** 표(한 행을 한 줄로, 칸은 탭으로 구분), 콘텐츠 컨트롤, 변경 추적으로 넣은 글자를 읽습니다.
-- **HWPX:** 탭이나 줄바꿈 뒤의 글자를 읽고, 변경 추적으로 지운 글자는 뺍니다. 표의 한 칸에 문단이 여럿이면 공백으로 잇습니다.
-- **텍스트 병합의 실행 취소:** 병합 파일을 완전히 지우지 않고 휴지통으로 보냅니다.
-- **텍스트 병합의 저장:** 임시 파일에 다 쓴 뒤 바꿔치기하므로, 저장 중 오류가 나도 기존 파일이 남습니다.
-- **파일 추가:** 폴더를 추가할 때도 구형 HWP 안내가 나옵니다. 인코딩 감지는 화면을 멈추지 않고 뒤에서 합니다.
-- **텍스트 변환의 저장:** 이름이 같은 파일이 있으면 묻습니다(둘 다 유지 / 덮어쓰기 / 닫으면 취소). 서로 다른 폴더의 같은 이름 파일을 한 폴더로 변환해도 번호를 붙여 모두 남깁니다.
-- **EPUB → TXT의 장 제목:** 리더에 보이지 않는 `<title>`을 본문에 넣지 않아 제목이 한 번만 나옵니다. 본문에 제목이 없는 장은 `<title>`을 제목으로 쓰고, 책 제목이나 앞 장과 같으면 뺍니다.
-- **EPUB 읽기:** `container.xml`의 속성 순서가 달라도 열고, 파일 이름이 `%20`처럼 적힌 장도 빠뜨리지 않습니다.
-- **텍스트 변환의 책 제목:** 비워두면 빈 제목 대신 파일 이름을 씁니다.
-- **텍스트 변환의 결과 안내:** 실패한 파일과 이유, `?`로 바뀐 글자가 있는 파일을 알려줍니다.
-- **텍스트 변환의 목록과 실행 취소:** 방향을 바꿔도 각 방향의 파일 목록이 남습니다. 실행 취소는 휴지통으로 보냅니다.
-- **태그 추가:** 쉼표로 적은 태그를 모두 붙입니다. v1은 첫 태그만 붙였습니다.
-- **기존 태그를 새 태그로 교체:** 새 태그를 붙일 쪽(앞 또는 뒤)에 있던 태그를 모두 지우고 새 태그를 붙입니다. v1은 같은 태그만 다시 붙였습니다.
-- **태그 편집의 이름 변경:** 서로 이름이 이어지거나 맞바뀌는 파일(a→b, b→c)도 바꿉니다. 파일 이름에 쓸 수 없는 글자가 생기면 미리보기에서 건너뜁니다.
-- **태그 편집의 실행 취소:** 실제로 이름이 바뀐 파일만 되돌립니다. v1은 일부가 실패하면 짝이 어긋났습니다.
-- **태그 편집의 미리보기:** 옵션이나 목록을 바꾸면 미리보기를 지워, 화면에 보이는 그대로만 적용됩니다. 모드를 바꿔도 파일 목록은 남습니다.
-- **일괄 이름 변경과 탐색기:** 바꿀 폴더 안쪽을 보고 있는 탐색기 창을 닫지 않고, 잠시 상위 폴더로 옮겼다가 새 위치로 돌려놓습니다. 폴더가 잠겨 있으면 모두 합쳐 6초까지 다시 시도합니다.
-- **일괄 이름 변경의 이름 충돌:** 실행할 때가 아니라 미리보기에서 표에 빨간색으로 이유를 보여줍니다. 충돌이 있으면 v1처럼 아무것도 바꾸지 않습니다. 대소문자만 다른 이름도 충돌로 봅니다.
-- **일괄 이름 변경의 목록:** 실행한 뒤와 취소한 뒤에도 목록이 새 위치를 따라갑니다. v1은 상위 폴더 이름이 바뀌면 안쪽 그룹의 경로가 틀어졌고, 취소하면 목록을 비웠습니다.
-- **일괄 이름 변경의 파일 모드:** 이름이 점으로 시작하는 폴더(`.git` 등) 안의 파일은 건드리지 않습니다. v1은 폴더에 파일이 없으면 이런 폴더까지 들어갔습니다.
-- **Text Fixer의 변경 표시:** 노란색은 병합된 줄, 주황색은 제거된 빈 줄, 초록색은 나눈 줄과 넣은 빈 줄입니다. v1은 안내 문구와 달리 원본은 빨간색, 결과는 초록색으로만 칠했고 3,000줄이 넘으면 표시하지 않았습니다.
-- **Text Fixer의 이전/다음:** 원본과 결과를 같은 줄 번호가 아니라 서로 대응하는 줄로 옮깁니다. 검색도 같습니다. 원본을 고치면 표시를 숨기고, 고친 것을 되돌리면 다시 보여줍니다.
-- **Text Fixer의 검색:** Shift+Enter로 이전 결과를 찾습니다. v1은 안내와 달리 항상 다음으로 갔습니다. Ctrl+F 말고 돋보기 버튼으로도 엽니다.
-- **Text Fixer에서 새 파일 열기:** 이전 결과를 지웁니다. v1은 이전 파일의 결과가 새 파일 이름으로 저장될 수 있었습니다.
-- **Text Fixer의 저장:** `[Fixed]` 파일이 이미 있으면 묻습니다(둘 다 유지 / 덮어쓰기 / 닫으면 취소).
-- **Text Fixer의 아주 긴 줄:** 4,000자가 넘는 줄은 화면에서만 2,000자쯤마다 나눠 보여줍니다. 저장하거나 복사할 때는 나누지 않습니다.
-- **Bulk Fixer의 저장:** 이름이 같은 파일이 있으면 묻습니다. 서로 다른 폴더의 같은 이름 파일을 한 폴더에 저장해도 번호를 붙여 모두 남깁니다. v1은 나중 파일이 앞 파일을 덮어썼습니다. 목록에 있는 원본은 덮어쓰지 않습니다.
-- **Bulk Fixer의 폴더 추가:** 여러 폴더를 한 번에 끌어다 놓으면 모두 추가합니다. v1은 첫 폴더만 추가했습니다. 인코딩 리포트 파일은 폴더에서 자동으로 담지 않습니다.
-- **Bulk Fixer의 폴더 구조 유지:** 파일이 서로 다른 드라이브에 있으면 출력 폴더에 바로 저장합니다. v1은 모두 실패했습니다.
-- **Bulk Fixer의 중단:** 파일 하나가 끝나기를 기다리지 않고 멈추며, 몇 개를 처리했는지 보여줍니다.
-- **Bulk Fixer의 결과 안내:** 주의·스킵·실패한 파일의 이름과 이유를 함께 보여줍니다.
-- **파일별 진행 막대:** 일괄 교정과 텍스트 변환에서 시간이 걸리는 파일에만 나타납니다. 변환은 장마다 실제 진행률을 보여줍니다. v1은 작은 파일이 많으면 막대가 계속 깜빡였습니다.
-- **첫 실행 안내 창:** 도움말과 내용이 겹쳐서 뺐습니다.
-- **설정:** [적용] 버튼 없이 바로 적용하고, 설정 창을 닫을 때 저장합니다.
-- **출력 폴더:** 설정에서 바꾸면, 이전 기본 폴더를 쓰던 텍스트 변환·Bulk Fixer 탭도 따라 바뀝니다. 탭에서 따로 정한 폴더는 그대로 둡니다. 만들 수 없는 폴더는 받지 않습니다.
-- **단축키:** 다른 탭의 단축키를 고르면 서로 맞바꿉니다. v1은 둘 다 동작하지 않았습니다. 글자만 누르는 키나 `Ctrl+C`처럼 이미 쓰는 키는 받지 않습니다.
-- **도움말:** 바뀐 동작과 실제 버튼 이름에 맞게 고쳤고, 단축키 쪽에는 지금 설정된 키가 나옵니다.
+- **Encoding detection:** A character cut in two at the 32 KB boundary no longer lowers the confidence.
+- **Shift-JIS, Big5:** The Windows code pages are used. Characters such as `①` and `€` can be saved, and characters that share the same bytes, such as `〜` and `～`, are read as the Windows ones.
+- **Damaged files:** Bytes that the Windows code pages do not treat as errors (`0x80` and `0xFF` in CP949, for example) are still reported as damage, as in v1. `0x80` in GBK is read as `€` only in files detected as GBK.
+- **Slightly damaged UTF-8 files:** A file that is mostly valid UTF-8 is read as UTF-8, and only the damaged spots are marked. In v1, a few broken bytes could make the whole file be taken for CP949 and garble all of its text.
+- **Line breaks of damaged files:** Damaged files with Windows line breaks no longer get doubled ones. v1 saved `\r\r\n` in the corrected copy.
+- **PDF:** Characters are grouped into lines by their baseline instead of the top of their boxes, so emoji, superscripts and characters of another size stay in their line.
+- **XLSX:** Cells outside the sheet size stated in the file are no longer dropped when that size is wrong.
+- **DOCX:** Tables (one line per row, cells separated by tabs), content controls and text inserted with tracked changes are read.
+- **HWPX:** Text after a tab or line break is read, and text deleted with tracked changes is left out. Several paragraphs in one table cell are joined with a space.
+- **Text Merger, undo:** The merged file goes to the recycle bin instead of being deleted for good.
+- **Text Merger, saving:** The result is written to a temporary file first and then swapped in, so an existing file survives an error while saving.
+- **Adding files:** The notice about legacy HWP files also appears when a folder is added. Encodings are detected in the background, without freezing the window.
+- **Text Converter, saving:** If a file with the same name exists, you are asked (keep both, overwrite, or close to cancel). Files with the same name from different folders are numbered, so all of them are kept in one output folder.
+- **EPUB → TXT, chapter titles:** The `<title>` that readers do not show is not put into the text, so a title appears only once. A chapter without a title in its text uses `<title>`, unless that equals the book title or the previous chapter.
+- **EPUB → TXT, empty lines:** Empty lines no longer contain a space left over from the source of the book, so the option that reduces blank lines catches them too.
+- **Reading EPUB:** Files open whatever the order of the attributes in `container.xml`, and chapters whose file names are written with escapes such as `%20` are not skipped.
+- **Text Converter, book title:** A blank title stands for the file name instead of an empty title.
+- **Text Converter, result:** It names the files that failed and why, and the files in which characters were replaced with `?`.
+- **Text Converter, list and undo:** Each direction keeps its own list of files. Undo moves the files to the recycle bin.
+- **Text Converter, stopping:** The files converted until then stay, and undo takes them back too.
+- **Adding tags:** All comma-separated tags are added. v1 added only the first one.
+- **Replace existing tags:** All tags on the chosen side of the name (front or back) are removed and the new ones added. v1 only re-added the same tag.
+- **Tag Editor, renaming:** Files whose names follow on from each other or swap (a→b, b→c) can be renamed too. If a new name would contain characters not allowed in file names, that file is skipped.
+- **Tag Editor, undo:** Only the files that were really renamed are restored. In v1 the pairs went out of step when some files had failed.
+- **Tag Editor and Batch Renamer, new names:** There is no [Preview] button. The new names appear in the list at once and follow every change of the files and options. Before renaming, they are worked out once more and you are asked.
+- **Tag Editor and Batch Renamer, after renaming:** The list stays, with the new names. Nothing more can be renamed until an option or the list changes, so the same tag or number is not added twice by accident. A long renaming can be stopped, and undo takes back what was done until then.
+- **Batch Renamer and Explorer:** Explorer windows showing the inside of a folder to be renamed are not closed. They go to the parent folder for a moment and then to the new location. A locked folder is tried again for up to 6 seconds in total.
+- **Batch Renamer, name conflicts:** The reason appears in red in the list, not only when you run it. As in v1, nothing is renamed while there is a conflict. Names that differ only in upper and lower case count as a conflict too.
+- **Batch Renamer, list:** The list follows the new locations after renaming and after undo. In v1 the paths of inner groups went wrong when the name of a parent folder changed, and undo emptied the list.
+- **Batch Renamer, file mode:** Files in folders whose names begin with a dot (such as `.git`) are left alone. v1 went into such folders when the folder itself had no files.
+- **Joining lines:** Text Fixer joins Korean lines with a space, as Bulk Fixer does. In v1 it ran the words together. Both join Japanese and Chinese lines without a space.
+- **Text Fixer, marks:** Yellow marks merged lines, orange removed blank lines, and green split lines and added blank lines. v1, unlike its own legend, coloured the original only red and the result only green, and showed no marks above 3,000 lines.
+- **Text Fixer, previous and next:** The original and the result move to lines that correspond to each other, not to the same line number. Searching does the same. Editing the original hides the marks, and taking the edit back shows them again.
+- **Text Fixer, layout:** Options are a row of buttons above the texts. The numbers of the lines are shown, and the bar at the bottom says when the text or the options have changed since the last correction.
+- **Text Fixer, search:** Shift+Enter finds the previous match. v1 always went to the next one, despite its hint. Besides Ctrl+F, the magnifier button opens the search.
+- **Text Fixer, opening a new file:** The previous result is cleared. In v1 it could be saved under the name of the new file.
+- **Text Fixer, saving:** If the `[Fixed]` file exists already, you are asked (keep both, overwrite, or close to cancel).
+- **Text Fixer, very long lines:** Lines of more than 4,000 characters are split about every 2,000 characters on the screen only. Saving and copying do not split them.
+- **Bulk Fixer, saving:** If a file with the same name exists, you are asked. Files with the same name from different folders are numbered, so all of them are kept in one output folder; in v1 the later file replaced the earlier one. A file that is itself in the list is never overwritten.
+- **Bulk Fixer, adding folders:** Several folders dropped at once are all added; v1 added only the first. Encoding reports are not picked up from folders.
+- **Bulk Fixer, preserving the folder structure:** When the files are on different drives, the results go directly into the output folder. In v1 all of them failed.
+- **Bulk Fixer, stopping:** It stops without waiting for the current file to finish and says how many files were processed.
+- **Bulk Fixer, result:** It names the files with warnings and the skipped and failed ones, with the reasons.
+- **Progress of each file:** In Bulk Fixer and Text Converter, the list shows the progress and the result of every file in its own row. Conversion reports the real progress, chapter by chapter. v1 had a second bar that kept flickering with many small files.
+- **Showing the result:** Text Converter, Text Fixer and Bulk Fixer no longer open Explorer by themselves after saving. **Open in Explorer** in the bar at the bottom shows the result.
+- **Text Converter, cover and images:** New. An image can be chosen as the cover of the EPUB, and the images of an EPUB can be saved in a folder next to the text.
+- **Welcome window:** Left out, because it repeated the help.
+- **Continue with…:** New. After a job, the result files can be opened in another function, for example converted texts in Bulk Fixer.
+- **Tray:** New, off at first. With the setting, closing the window leaves the program running in the notification area; work goes on, and a notice tells when it is done. Without the icon there, the window is never hidden.
+- **Starting it twice:** The window that is open already comes to the front. v1 only showed a message.
+- **Settings:** Changes take effect at once, without an [Apply] button, and are saved when the settings window is closed.
+- **Window:** It opens in the size and place it had last, and maximized if it was. If that monitor is no longer connected, it opens on the one that is left.
+- **Output folder that is gone:** The field says so, and starting offers to choose another folder or to create it again. v1 only said that it does not exist. Text Merger keeps the setting instead of forgetting it. Only the `Output` folder next to the program is created without asking.
+- **Output folder:** Changing it in the settings also changes Text Converter and Bulk Fixer where they still used the old default folder. A folder chosen in a function itself stays. Folders that cannot be created are not accepted.
+- **Shortcuts:** Choosing the shortcut of another function swaps the two. In v1 neither of them worked then. Single letters and keys already in use, such as `Ctrl+C`, are not accepted.
+- **Help:** The texts follow the changed behaviour and the real button names, and the shortcuts page shows the keys that are set now.
 
-## 저작권 연도와 라이선스
+## Copyright year and licences
 
-- 연도는 `src/FileNexus.App/FileNexus.App.csproj`의 `Copyright` 한 곳에만 적습니다. 해가 바뀐 뒤 공개할 때 `2026-2027`처럼 고칩니다. 저장소 루트의 `LICENSE` 파일은 따로 고쳐야 합니다.
-- 라이브러리를 더하거나 빼면 `LicenseList.cs`도 고칩니다.
+- The year is written in one place only, `Copyright` in `src/FileNexus.App/FileNexus.App.csproj`. Change it to the form `2026-2027` when something is published in a later year. The `LICENSE` file at the top of the repository has to be changed separately.
+- When a library is added or removed, `LicenseList.cs` has to follow.
 
-## v1.1.3의 동작을 그대로 옮긴 점 (개선 여부 결정 필요)
+## Kept as in v1.1.3 (to be decided)
 
-- 한국어 줄을 이을 때 Text Fixer는 공백 없이, Bulk Fixer는 공백을 넣어 잇습니다.
-- 일괄 이름 변경의 순차 번호에서 '그룹마다 리셋'과 '자동' 자릿수를 함께 쓰면, 자릿수는 그룹별이 아니라 전체 폴더 수로 정합니다.
+- In Batch Renamer, when numbering restarts for each group and the number of digits is automatic, the digits follow the total number of folders, not the number in each group.

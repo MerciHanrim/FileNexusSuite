@@ -5,19 +5,18 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using FileNexus.Core;
-using Microsoft.Win32;
 
 namespace FileNexus.App;
 
 /// <summary>Theme, language, output folder, shortcuts and licenses. Every change takes effect at once.</summary>
 public partial class SettingsWindow : Window
 {
-    private static readonly string[] TabNames = ["Text Merger", "Text Converter", "Tag Editor", "Batch Renamer", "Text Fixer", "Bulk Fixer"];
+    private static readonly (string Name, string Icon)[] Functions =
+        [("Text Merger", "merge_line"), ("Text Converter", "convert_line"), ("Tag Editor", "tag_line"), ("Batch Renamer", "rename_line"), ("Text Fixer", "fix_line"), ("Bulk Fixer", "bulk_line")];
 
     private readonly string[] _keys = AppConfig.Shortcuts;
-    private readonly KeyButton[] _keyButtons = new KeyButton[TabNames.Length];
-    private readonly TextBlock[] _keyLabels = new TextBlock[TabNames.Length];
-    private readonly Button[] _keyDefaults = new Button[TabNames.Length];
+    private readonly KeyButton[] _keyButtons = new KeyButton[Functions.Length];
+    private readonly Button[] _keyDefaults = new Button[Functions.Length];
 
     public SettingsWindow()
     {
@@ -25,25 +24,25 @@ public partial class SettingsWindow : Window
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         SourceInitialized += (_, _) => Themes.PaintTitleBar(this);
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape && !_keyButtons.Any(b => b.Waiting)) Close(); };
-        Closing += (_, _) => UseFolder(FolderField.Text);
+        Closing += (_, _) => UseFolder(Folder.Text);
         foreach (var (key, name) in Themes.All)
         {
             var card = new RadioButton { GroupName = "theme", Style = (Style)FindResource("ThemeCard"), Content = Picture(key), Tag = name, IsChecked = key == Themes.Current };
             card.Checked += (_, _) => { if (Themes.Current != key) Themes.Apply(key); };
             Cards.Children.Add(card);
         }
-        foreach (var (code, name) in Loc.Languages)
+        LanguageBox.ItemsSource = Loc.Languages.Select(l => l.Name).ToList();
+        LanguageBox.SelectedIndex = Array.FindIndex(Loc.Languages, l => l.Code == Loc.Language);
+        LanguageBox.SelectionChanged += (_, _) =>
         {
-            var choice = new RadioButton { GroupName = "language", Content = name, Margin = new Thickness(0, 5, 0, 5), IsChecked = code == Loc.Language };
-            choice.Checked += (_, _) =>
-            {
-                Loc.Use(code);
-                Log.Write($"Language changed: {code}");
-                Retranslate();
-            };
-            LanguageList.Children.Add(choice);
-        }
-        for (int i = 0; i < TabNames.Length; i++) AddKeyRow(i);
+            var code = Loc.Languages[LanguageBox.SelectedIndex].Code;
+            if (code == Loc.Language) return;
+            Loc.Use(code);
+            Log.Write($"Language changed: {code}");
+            Retranslate();
+        };
+        for (int i = 0; i < Functions.Length; i++) AddKeyRow(i);
+        TrayBox.IsChecked = AppConfig.InTray;
         ShowFolder();
         LicenseList.Fill(Licenses);
         Retranslate();
@@ -55,11 +54,10 @@ public partial class SettingsWindow : Window
     {
         App.ApplyLanguageTo(this);
         Title = T("Settings");
-        ThemePage.Header = T("Theme");
         GeneralPage.Header = T("General");
         KeysPage.Header = T("Shortcuts");
         LicensePage.Header = LicenseTitle.Text = T("License");
-        ThemeTitle.Text = T("Color Mode");
+        ThemeTitle.Text = T("Theme");
         foreach (RadioButton card in Cards.Children)
         {
             var label = (TextBlock)((Panel)card.Content).Children[1];
@@ -68,19 +66,20 @@ public partial class SettingsWindow : Window
         }
         LanguageTitle.Text = T("Language");
         FolderTitle.Text = T("Output Folder");
-        AutomationProperties.SetName(FolderField, T("Output Folder"));
+        AutomationProperties.SetName(LanguageBox, T("Language"));
+        Folder.SetLabels(T("Output Folder"), AppConfig.DefaultOutputDir);
         FolderNote.Text = T(Loc.FolderUse);
-        FolderBrowse.Content = T("Select Folder");
-        FolderReset.Content = T("Reset");
+        TrayTitle.Text = T(Loc.TrayTitle);
+        TrayBox.Content = T(Loc.TrayKeep);
+        TrayNote.Text = T(Loc.TrayNote);
         KeysTitle.Text = T("Keyboard Shortcuts");
         KeysNote.Text = T("Click a button then press the desired key. Press ESC to cancel.");
         KeysRule.Text = T(Loc.KeyRule);
         KeysReset.Content = T("Reset All Shortcuts");
-        for (int i = 0; i < TabNames.Length; i++)
+        for (int i = 0; i < Functions.Length; i++)
         {
-            _keyLabels[i].Text = T("Switch to " + TabNames[i]);
             _keyDefaults[i].Content = T("Default");
-            AutomationProperties.SetName(_keyDefaults[i], $"{T("Default")}: {_keyLabels[i].Text}");
+            AutomationProperties.SetName(_keyDefaults[i], $"{T("Default")}: {Functions[i].Name}");
         }
         ShowKeys();
         LicenseList.Retranslate(Licenses);
@@ -125,7 +124,7 @@ public partial class SettingsWindow : Window
 
     private void ShowFolder()
     {
-        FolderField.Text = AppConfig.OutputDir;
+        Folder.Text = AppConfig.OutputDir;
         FolderError.Text = "";
     }
 
@@ -152,37 +151,43 @@ public partial class SettingsWindow : Window
         ShowFolder();
     }
 
-    private void FolderTyped(object sender, KeyboardFocusChangedEventArgs e) => UseFolder(FolderField.Text);
-    private void FolderKey(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) UseFolder(FolderField.Text); }
-    private void ResetFolder(object sender, RoutedEventArgs e) => UseFolder("");
+    /// <summary>A folder picked in the dialog counts at once, a typed one when the field is left.</summary>
+    private void FolderChosen() { if (IsLoaded && !Folder.IsKeyboardFocusWithin && Folder.Text.Length > 0) UseFolder(Folder.Text); }
+    private void FolderTyped(object sender, KeyboardFocusChangedEventArgs e) { if (!Folder.IsKeyboardFocusWithin) UseFolder(Folder.Text); }
+    private void FolderKey(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) UseFolder(Folder.Text); }
 
-    private void BrowseFolder(object sender, RoutedEventArgs e)
-    {
-        var dialog = new OpenFolderDialog { Title = T("Output Folder"), InitialDirectory = Directory.Exists(AppConfig.OutputDir) ? AppConfig.OutputDir : "" };
-        if (dialog.ShowDialog(this) == true) UseFolder(dialog.FolderName);
-    }
+    private void TrayClick(object sender, RoutedEventArgs e) => AppConfig.InTray = TrayBox.IsChecked == true;
 
     // ── Shortcuts ────────────────────────────────────────────────
 
     private void AddKeyRow(int tab)
     {
-        _keyLabels[tab] = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
-        _keyButtons[tab] = new KeyButton { Width = 170, Style = (Style)FindResource(typeof(Button)) };
+        _keyButtons[tab] = new KeyButton { Width = 170, Height = 34, BorderThickness = new Thickness(1), Style = (Style)FindResource(typeof(Button)) };
         _keyButtons[tab].Chosen += s => { Shortcut.Assign(_keys, tab, s); SaveKeys(); };
-        _keyDefaults[tab] = new Button { Margin = new Thickness(8, 0, 0, 0) };
-        _keyDefaults[tab].Click += (_, _) => { Shortcut.Assign(_keys, tab, Shortcut.Default(tab)); SaveKeys(); };
-        var row = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
-        DockPanel.SetDock(_keyDefaults[tab], Dock.Right);
-        DockPanel.SetDock(_keyButtons[tab], Dock.Right);
-        row.Children.Add(_keyDefaults[tab]);
-        row.Children.Add(_keyButtons[tab]);
-        row.Children.Add(_keyLabels[tab]);
-        KeyRows.Children.Add(row);
+        _keyDefaults[tab] = new Button { Style = (Style)FindResource("Quiet"), Margin = new Thickness(0, 0, 6, 0) };
+        _keyDefaults[tab].Click += (_, _) => { Shortcut.Assign(_keys, tab, Shortcut.Default(tab)); SaveKeys(); _keyButtons[tab].Focus(); };
+        var icon = new FileNexus.App.Icon { Kind = Functions[tab].Icon, Width = 18, Height = 18, Margin = new Thickness(0, 0, 12, 0) };
+        icon.SetResourceReference(FileNexus.App.Icon.ForegroundProperty, "Muted");
+        var row = new DockPanel { Height = 50 };
+        foreach (var right in new Button[] { _keyButtons[tab], _keyDefaults[tab] })
+        {
+            DockPanel.SetDock(right, Dock.Right);
+            row.Children.Add(right);
+        }
+        row.Children.Add(icon);
+        row.Children.Add(new TextBlock { Text = Functions[tab].Name, VerticalAlignment = VerticalAlignment.Center });
+        var line = new Border { Child = row, BorderThickness = new Thickness(0, tab == 0 ? 0 : 1, 0, 0) };
+        line.SetResourceReference(BorderBrushProperty, "Border");
+        KeyRows.Children.Add(line);
     }
 
     private void ShowKeys()
     {
-        for (int i = 0; i < _keys.Length; i++) _keyButtons[i].Show(_keys[i], _keyLabels[i].Text);
+        for (int i = 0; i < _keys.Length; i++)
+        {
+            _keyButtons[i].Show(_keys[i], Functions[i].Name);
+            _keyDefaults[i].Visibility = _keys[i] == Shortcut.Default(i) ? Visibility.Hidden : Visibility.Visible;
+        }
     }
 
     private void SaveKeys()

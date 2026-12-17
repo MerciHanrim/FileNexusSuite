@@ -86,8 +86,14 @@ public sealed class CoreTests : IDisposable
     public void Joins_broken_lines()
     {
         var o = new LineFixOptions(Language: LanguageMode.Korean);
-        Assert.Equal("그는 천천히걸었다.\n끝.", LineFixer.Fix("그는 천천히\n걸었다.\n끝.", o).Text);
-        Assert.Equal("그는 천천히 걸었다.\n끝.", LineFixer.FixBulk("그는 천천히\n걸었다.\n끝.", o).Text);
+        foreach (var fix in new Func<string, string>[] { s => LineFixer.Fix(s, o).Text, s => LineFixer.FixBulk(s, o).Text })
+        {
+            Assert.Equal("그는 천천히 걸었다.\n끝.", fix("그는 천천히\n걸었다.\n끝."));
+            Assert.Equal("그는 천천히 걸었다.", fix("그는 천천히 \n  걸었다."));
+            Assert.Equal("彼はゆっくりと歩いた。", fix("彼はゆっくりと\n歩いた。"));
+            Assert.Equal("他慢慢地走，然后停下。", fix("他慢慢地走，\n然后停下。"));
+            Assert.Equal("그는 東京에서 왔다.", fix("그는\n東京에서\n왔다."));
+        }
         Assert.Equal("a well-known fact by Dr. Kim.\n---\nnext",
             LineFixer.Fix("a well-known fact by Dr.\nKim.\n---\nnext", o with { Language = LanguageMode.English }).Text);
         Assert.Equal("information here", LineFixer.Fix("infor-\nmation\nhere", o with { Language = LanguageMode.English }).Text);

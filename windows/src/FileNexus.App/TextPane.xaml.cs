@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
@@ -16,8 +17,8 @@ namespace FileNexus.App;
 /// <summary>A large text with marked lines. Only the visible part is laid out, so whole books open at once.</summary>
 public partial class TextPane : UserControl, IBackgroundRenderer
 {
-    private static readonly Brush Joined = Paint(0x58, 0xF1, 0xC4, 0x0F);
-    private static readonly Brush Removed = Paint(0x78, 0xE6, 0x7E, 0x22);
+    private static readonly Brush Joined = Paint(0x48, 0xF1, 0xC4, 0x0F);
+    private static readonly Brush Removed = Paint(0x4C, 0xE6, 0x7E, 0x22);
     private static readonly Brush Added = Paint(0x50, 0x4C, 0xAF, 0x50);
     private static readonly Brush Found = Paint(0x66, 0x3F, 0xA7, 0xFF);
 
@@ -80,11 +81,46 @@ public partial class TextPane : UserControl, IBackgroundRenderer
 
     public event Action? Edited;
 
+    /// <summary>For a pane inside a card, which has a frame of its own.</summary>
+    public bool Framed { set { if (!value) (Frame.BorderThickness, Frame.Padding) = (new(0), new(2, 0, 2, 8)); } }
+
+    public bool Numbered
+    {
+        set
+        {
+            if (!value) return;
+            var numbers = new Numbers(this) { Margin = new Thickness(8, 0, 14, 0) };
+            numbers.SetResourceReference(Control.ForegroundProperty, "Faint");
+            Editor.TextArea.LeftMargins.Add(numbers);
+            numbers.SizeChanged += (_, _) => HintText.Margin = new Thickness(10 + numbers.ActualWidth + 22, 7, 14, 0);
+        }
+    }
+
+    /// <summary>Numbers of the real lines: the rest of a line that is broken for display only gets none.</summary>
+    private sealed class Numbers(TextPane pane) : LineNumberMargin
+    {
+        protected override void OnRender(DrawingContext drawing)
+        {
+            if (TextView is not { VisualLinesValid: true } view || pane.TextLength == 0) return;
+            foreach (var line in view.VisualLines)
+            {
+                int shown = line.FirstDocumentLine.LineNumber - 1, number = pane.Breaks.RealLine(shown);
+                if (pane.Breaks.ShownLine(number) != shown) continue;
+                var text = new FormattedText((number + 1).ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, emSize * 0.9,
+                    (Brush)GetValue(Control.ForegroundProperty), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+                double middle = line.VisualTop + line.TextLines[0].Height / 2 - view.VerticalOffset;
+                drawing.DrawText(text, new Point(RenderSize.Width - text.Width, middle - text.Height / 2));
+            }
+        }
+    }
+
     /// <summary>Whether this pane shows the result of a correction rather than the original.</summary>
     public bool IsResult { get; set; }
     public bool IsReadOnly { get => Editor.IsReadOnly; set => Editor.IsReadOnly = value; }
     /// <summary>Length as displayed, which can be more than that of <see cref="Text"/>.</summary>
     public int TextLength => Editor.Document.TextLength;
+    /// <summary>A break at the very end starts no line of its own.</summary>
+    public int LineCount => TextLength == 0 ? 0 : Breaks.RealLine(Editor.Document.LineCount - 1) + (Editor.Document.GetCharAt(TextLength - 1) == '\n' ? 0 : 1);
     public string Hint { set => HintText.Text = value; }
     public string Caption { set => AutomationProperties.SetName(Editor, value); }
 
@@ -156,12 +192,18 @@ public partial class TextPane : UserControl, IBackgroundRenderer
             int i = First(_changes.Count, k => Lines(_changes[k]) is var (from, count) && from + count >= number);
             for (; i < _changes.Count && Lines(_changes[i]) is var (from, count) && from <= number; i++)
             {
-                Rect rect;
-                if (count == 0 && from == number && begins) rect = new(0, top - 1, width, 2);   // between two lines
-                else if (number < from + count) rect = new(0, top, width, line.Height);
-                else continue;
-                drawing.DrawRectangle(BrushOf(_changes[i].Kind), null, rect);
-                if (ReferenceEquals(_changes[i], _current)) drawing.DrawRectangle(accent, null, new Rect(0, rect.Top, count == 0 ? width : 3, rect.Height));
+                bool between = count == 0 && from == number && begins;
+                if (!between && number >= from + count) continue;
+                var brush = BrushOf(_changes[i].Kind);
+                if (between) drawing.DrawRectangle(brush, null, new Rect(0, top - 1, width, 2));
+                else for (int row = 0; row < line.TextLines.Count; row++)
+                {
+                    // as wide as the text; a blank line gets a short mark
+                    var text = line.TextLines[row];
+                    double y = line.GetTextLineVisualYPosition(text, VisualYPosition.LineTop) - view.ScrollOffset.Y;
+                    drawing.DrawRectangle(brush, null, new Rect(0, y, Math.Max(text.Width + 4, 40), text.Height));
+                }
+                if (ReferenceEquals(_changes[i], _current)) drawing.DrawRectangle(accent, null, between ? new Rect(0, top - 1, width, 2) : new Rect(0, top, 3, line.Height));
             }
         }
 

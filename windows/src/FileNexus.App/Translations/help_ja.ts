@@ -19,24 +19,24 @@
    <translation>&lt;b&gt;順序調整&lt;/b&gt; — リスト内でドラッグするか&lt;code&gt;[上へ]&lt;/code&gt;/&lt;code&gt;[下へ]&lt;/code&gt;で結合順序を設定します。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set encoding&lt;/b&gt; — Select the &lt;b&gt;read encoding&lt;/b&gt; for each file via the combo box, and choose the &lt;b&gt;save encoding&lt;/b&gt; in the 'Save Settings' panel.</source>
-   <translation>&lt;b&gt;エンコード設定&lt;/b&gt; — 各ファイルの&lt;b&gt;読み込みエンコード&lt;/b&gt;をコンボボックスで選択し、右の「保存設定」パネルで&lt;b&gt;保存エンコード&lt;/b&gt;を選択します。</translation>
+   <source>&lt;b&gt;Set encoding&lt;/b&gt; — The encoding of each file is detected automatically and shown in the list. Choose the encoding of the result under &lt;b&gt;Encoding&lt;/b&gt; on the right.</source>
+   <translation>&lt;b&gt;エンコード設定&lt;/b&gt; — 各ファイルのエンコードは自動的に検出され、リストに表示されます。結果のエンコードは右側の&lt;b&gt;エンコード&lt;/b&gt;で選択します。</translation>
   </message>
   <message>
    <source>&lt;b&gt;File separator&lt;/b&gt; (optional) — Enable 'Insert File Separator' to automatically insert a divider line with the filename between each file.</source>
    <translation>&lt;b&gt;ファイル区切り線&lt;/b&gt;（任意）— 「ファイル区切り線を挿入」をオンにすると、各ファイル間にファイル名入りの区切り線が自動挿入されます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set save path&lt;/b&gt; (optional) — Click &lt;code&gt;[Select Path]&lt;/code&gt; to pre-select a save location. If not set, a save dialog will appear when you run the merge.</source>
-   <translation>&lt;b&gt;保存先指定&lt;/b&gt;（任意）— &lt;code&gt;[パスを指定]&lt;/code&gt;で保存先を設定すると実行時に自動保存されます。未設定の場合は保存ダイアログが表示されます。</translation>
+   <source>&lt;b&gt;Save to&lt;/b&gt; (optional) — The folder chosen here is the one the save dialog opens with. Without one, it opens with the default output folder.</source>
+   <translation>&lt;b&gt;保存先&lt;/b&gt;（任意）— ここで指定したフォルダが保存ダイアログで最初に開きます。指定しない場合は既定の出力フォルダが開きます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge. The completion message shows a per-file encoding summary.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[結合して保存]&lt;/code&gt;&lt;/b&gt; — クリックして結合を実行します。完了メッセージでファイルごとのエンコード概要を確認できます。</translation>
+   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge and choose a file name. Afterwards &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the new file, and &lt;code&gt;[Undo]&lt;/code&gt; moves it to the recycle bin.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[結合して保存]&lt;/code&gt;&lt;/b&gt; — クリックすると結合し、保存する名前を指定します。完了後は&lt;code&gt;[エクスプローラーで開く]&lt;/code&gt;で新しいファイルを確認し、&lt;code&gt;[元に戻す]&lt;/code&gt;でごみ箱に移動できます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The encoding is detected automatically when files are added. If the text looks garbled, select it manually.</source>
-   <translation>&lt;b&gt;エンコード自動検出&lt;/b&gt; — ファイルを追加するとエンコードを自動検出します。文字化けする場合はコンボボックスで手動選択してください。</translation>
+   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The percentage beside the encoding says how sure the detection is. If it is low, check that part of the result.</source>
+   <translation>&lt;b&gt;エンコード自動検出&lt;/b&gt; — エンコードの横の数字は検出の信頼度です。低いファイルがある場合は、結果のその部分を確認してください。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save encoding guide&lt;/b&gt; — UTF-8: general use / UTF-8-BOM: prevents garbled text in Excel / EUC-KR·CP949: legacy Korean apps / UTF-16: special use / &lt;b&gt;Shift-JIS·GBK·Big5&lt;/b&gt;: Japanese / Chinese (Simplified·Traditional) legacy systems</source>
@@ -47,8 +47,8 @@
    <translation>&lt;b&gt;区切り線の形式&lt;/b&gt; — オンにすると各ファイルの前に &lt;code&gt;───── ▶ ファイル名.txt ──────&lt;/code&gt; 形式の行が挿入されます。</translation>
   </message>
   <message>
-   <source>If a file fails to read, it is skipped and the rest are merged normally. Errors are shown in the completion message.</source>
-   <translation>ファイルの読み込みに失敗した場合、そのファイルのみスキップして残りは正常に結合されます。エラー内容は完了メッセージに表示されます。</translation>
+   <source>If a file cannot be read, merging stops and nothing is saved. The message names the file, so that you can take it off the list.</source>
+   <translation>読み込めないファイルがあると結合を中止し、何も保存しません。メッセージに表示されたファイルをリストから外して、もう一度実行してください。</translation>
   </message>
   <message>
    <source>&lt;code&gt;[Undo]&lt;/code&gt; moves the merged file to the Recycle Bin. &lt;b&gt;Original files are never modified.&lt;/b&gt;</source>
@@ -67,20 +67,20 @@
    <translation>TXTファイルをEPUB電子書籍に変換したり、EPUBからテキストを抽出したりできます。複数ファイルを順番に自動一括変換します。</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top first.</source>
-   <translation>上部の&lt;b&gt;[TXT → EPUB]&lt;/b&gt;または&lt;b&gt;[EPUB → TXT]&lt;/b&gt;タブを先に選択してください。</translation>
+   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top right first.</source>
+   <translation>右上の&lt;b&gt;[TXT → EPUB]&lt;/b&gt;または&lt;b&gt;[EPUB → TXT]&lt;/b&gt;を先に選択してください。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files&lt;/b&gt; — Click &lt;code&gt;[Add Files]&lt;/code&gt; or drag and drop.</source>
    <translation>&lt;b&gt;ファイル追加&lt;/b&gt; — &lt;code&gt;[ファイル追加]&lt;/code&gt;またはドラッグ＆ドロップで読み込みます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; in the 'Book Info' panel and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;.</source>
-   <translation>&lt;b&gt;TXT → EPUB 設定&lt;/b&gt; — 「書籍情報」パネルで&lt;b&gt;タイトル・著者・言語&lt;/b&gt;を入力し、&lt;b&gt;章の分割方式&lt;/b&gt;を選択します。</translation>
+   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; under 'Book Info' and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;. For a &lt;b&gt;cover&lt;/b&gt;, choose an image (JPG, PNG, GIF) or drop it onto the window. All files in the list get the same one.</source>
+   <translation>&lt;b&gt;TXT → EPUB設定&lt;/b&gt; — 「書籍情報」に&lt;b&gt;タイトル・著者・言語&lt;/b&gt;を入力し、&lt;b&gt;チャプター分割方法&lt;/b&gt;を選びます。&lt;b&gt;表紙&lt;/b&gt;を付けるには、画像（JPG、PNG、GIF）を選ぶか、ウィンドウにドロップします。リストのすべてのファイルに同じ表紙が付きます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Configure chapter separator, title inclusion, blank line cleanup, and save encoding in the 'Conversion Options' panel.</source>
-   <translation>&lt;b&gt;EPUB → TXT 設定&lt;/b&gt; — 「変換オプション」パネルで章区切り挿入・章タイトル含有・連続空行の整理・保存エンコードを設定します。</translation>
+   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</source>
+   <translation>&lt;b&gt;EPUB → TXT設定&lt;/b&gt; — 右側でチャプター区切り線、チャプタータイトル、空行の整理、エンコードを設定します。&lt;b&gt;画像も保存&lt;/b&gt;をオンにすると、本の画像をテキストの隣の&lt;code&gt;書名_images&lt;/code&gt;フォルダーに保存します。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
@@ -127,28 +127,28 @@
    <translation>ファイル名の&lt;code&gt;[一時]&lt;/code&gt;・&lt;code&gt;[最終]&lt;/code&gt;などの角括弧タグを一括処理し、先頭の不要な0も一度にまとめて整理できます。</translation>
   </message>
   <message>
-   <source>Choose &lt;b&gt;[Remove Tags]&lt;/b&gt;, &lt;b&gt;[Add Tags]&lt;/b&gt;, or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; from the top tab first.</source>
-   <translation>作業の種類に応じて上部タブから&lt;b&gt;[タグ削除]&lt;/b&gt;/&lt;b&gt;[タグ追加]&lt;/b&gt;/&lt;b&gt;[先頭0を削除]&lt;/b&gt;を選択してください。</translation>
+   <source>First choose &lt;b&gt;[Remove Tag]&lt;/b&gt;, &lt;b&gt;[Add Tag]&lt;/b&gt; or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; at the top.</source>
+   <translation>最初に上部で&lt;b&gt;[タグ削除]&lt;/b&gt;、&lt;b&gt;[タグ追加]&lt;/b&gt;、&lt;b&gt;[先頭0を削除]&lt;/b&gt;のいずれかを選んでください。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files or folders&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; / &lt;code&gt;[Add Folder]&lt;/code&gt; or drag and drop. Adding a folder reads files recursively based on the 'Include subfolders' option.</source>
    <translation>&lt;b&gt;ファイル・フォルダ追加&lt;/b&gt; — &lt;code&gt;[ファイル追加]&lt;/code&gt;/&lt;code&gt;[フォルダ追加]&lt;/code&gt;またはドラッグ＆ドロップで対象を読み込みます。フォルダを追加すると「サブフォルダを含む」オプションに従って再帰的にファイルを読み込みます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Filter settings&lt;/b&gt; — Specify target extensions in the 'Filter' panel (comma-separated). Enable 'All extensions' to process all files regardless of type.</source>
-   <translation>&lt;b&gt;フィルター設定&lt;/b&gt; — 左下の「フィルター設定」パネルで対象拡張子を指定します（カンマ区切り）。「すべての拡張子を対象」をオンにすると拡張子に関わらず全ファイルを処理します。</translation>
+   <source>&lt;b&gt;Files to add&lt;/b&gt; — Choose all files or only certain extensions (comma-separated), and whether subfolders are included. This applies to files added from then on.</source>
+   <translation>&lt;b&gt;追加するファイル&lt;/b&gt; — すべてのファイルか特定の拡張子のみ（カンマ区切り）か、サブフォルダを含めるかを選びます。その後に追加するファイルから適用されます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Configure options&lt;/b&gt; — Set mode-specific options in the right panel.</source>
-   <translation>&lt;b&gt;オプション設定&lt;/b&gt; — 右パネルで各モードのオプションを設定します。</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — The options at the right belong to the task chosen at the top.</source>
+   <translation>&lt;b&gt;オプション設定&lt;/b&gt; — 右側で、上部で選んだ作業のオプションを設定します。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to see the 'Before → After' table. &lt;b&gt;Always verify before applying.&lt;/b&gt;</source>
-   <translation>&lt;b&gt;プレビュー確認&lt;/b&gt; — &lt;code&gt;[プレビュー]&lt;/code&gt;をクリックして「元のファイル名 → 変更後のファイル名」の表を確認します。&lt;b&gt;必ず確認してから適用してください。&lt;/b&gt;</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear next to the present names right away and follow every change of the options. Files that cannot be renamed show the reason in red and are skipped.</source>
+   <translation>&lt;b&gt;変更後の名前を確認&lt;/b&gt; — 変更後の名前が現在の名前の横にすぐ表示され、オプションを変えると一緒に変わります。変更できないファイルは理由が赤で表示され、スキップされます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Apply&lt;/b&gt; — Click &lt;code&gt;[Apply]&lt;/code&gt; if the results look correct.</source>
-   <translation>&lt;b&gt;適用&lt;/b&gt; — 結果が正しければ&lt;code&gt;[適用]&lt;/code&gt;をクリックします。</translation>
+   <source>&lt;b&gt;Apply&lt;/b&gt; — Click the button at the bottom right if the new names look correct.</source>
+   <translation>&lt;b&gt;適用&lt;/b&gt; — 変更後の名前が正しければ、右下のボタンを押します。</translation>
   </message>
   <message>
    <source>Remove Tags</source>
@@ -199,8 +199,8 @@
    <translation>2024-01-01 日記.txt  ← 保護、変更なし</translation>
   </message>
   <message>
-   <source>&lt;b&gt;File renaming can be undone once with [Undo] immediately after applying.&lt;/b&gt; However, the undo data is lost if you run another task or close the window. Always verify with &lt;code&gt;[Preview]&lt;/code&gt; before clicking &lt;code&gt;[Apply]&lt;/code&gt;.</source>
-   <translation>&lt;b&gt;ファイル名変更後、[元に戻す]で一度だけ復元できます。&lt;/b&gt;ただし、新しい作業を実行したりウィンドウを閉じると復元データが消えます。&lt;code&gt;[プレビュー]&lt;/code&gt;で必ず確認してから&lt;code&gt;[適用]&lt;/code&gt;してください。</translation>
+   <source>&lt;b&gt;The last renaming can be undone with [Undo].&lt;/b&gt; This is no longer possible after another renaming or after closing the window. Check the new names in the list before you apply them.</source>
+   <translation>&lt;b&gt;最後の名前変更は[元に戻す]で復元できます。&lt;/b&gt;別の名前変更を行うかウィンドウを閉じると復元できません。適用する前にリストで変更後の名前を確認してください。</translation>
   </message>
   <message>
    <source>Batch Renamer</source>
@@ -215,20 +215,20 @@
    <translation>サブフォルダまたはファイルをパターンに基づいて一括でリネームします。番号を自動認識する「スマート抽出」と番号を直接指定する「連番」の2方式に対応しています。</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; from the top tab first.</source>
-   <translation>上部タブから&lt;b&gt;[フォルダ名変更]&lt;/b&gt;または&lt;b&gt;[ファイル名変更]&lt;/b&gt;を先に選択してください。</translation>
+   <source>First choose &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; at the top.</source>
+   <translation>最初に上部で&lt;b&gt;[フォルダ名変更]&lt;/b&gt;または&lt;b&gt;[ファイル名変更]&lt;/b&gt;を選んでください。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Select target folder&lt;/b&gt; — Use &lt;code&gt;[Select Folder]&lt;/code&gt; or drag and drop to specify the &lt;b&gt;parent folder&lt;/b&gt;. The folder itself is not changed — only its &lt;b&gt;contents&lt;/b&gt; are renamed.</source>
    <translation>&lt;b&gt;対象フォルダ指定&lt;/b&gt; — &lt;code&gt;[フォルダ選択]&lt;/code&gt;またはドラッグ＆ドロップで&lt;b&gt;上位フォルダ&lt;/b&gt;を指定します。指定したフォルダ自体は変更されず、&lt;b&gt;その中の下位項目のみ&lt;/b&gt;名前が変わります。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Select method&lt;/b&gt; — Choose 'Smart Extract' or 'Sequential Number' in the right panel.</source>
-   <translation>&lt;b&gt;方式選択&lt;/b&gt; — 右パネルで「スマート抽出」または「連番」を選択します。</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — For folders, choose 'Smart Extract' or 'Sequential' at the right. For files, set the prefix, the numbers and which files are included. Files are numbered in the order of their names, and hidden files (.*) are left out.</source>
+   <translation>&lt;b&gt;オプション設定&lt;/b&gt; — フォルダの場合は右側で「スマート抽出」または「連番」を選びます。ファイルの場合は接頭辞、番号、対象ファイルを設定します。ファイルは名前順に番号が付き、隠しファイル（.*）は除外されます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to review changes. Conflicts are highlighted in the table.</source>
-   <translation>&lt;b&gt;プレビュー確認&lt;/b&gt; — &lt;code&gt;[プレビュー]&lt;/code&gt;をクリックして変更結果を確認します。名前が競合する場合は表で警告が表示されます。</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear in the list right away and follow every change of the options. While a name is not possible, the reason is shown in red and nothing can be renamed.</source>
+   <translation>&lt;b&gt;変更後の名前を確認&lt;/b&gt; — 変更後の名前がリストにすぐ表示され、オプションを変えると一緒に変わります。使えない名前がある間は理由が赤で表示され、実行できません。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Rename&lt;/b&gt; — Click &lt;code&gt;[Rename]&lt;/code&gt;. You can undo once with &lt;code&gt;[Undo]&lt;/code&gt; immediately after.</source>
@@ -283,24 +283,24 @@
    <translation>PDFやEPUBから抽出したテキストはページ幅で強制改行される問題があります。Text Fixerはこれを自動復元して段落構造を整理します。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the drop zone, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
-   <translation>&lt;b&gt;テキスト入力方法&lt;/b&gt; — .txtファイルをドロップゾーンにドラッグ、&lt;code&gt;[ファイルを開く]&lt;/code&gt;、または左の「元のテキスト」欄に直接貼り付け。</translation>
+   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the window, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
+   <translation>&lt;b&gt;テキスト入力方法&lt;/b&gt; — .txtファイルをウィンドウにドラッグ、&lt;code&gt;[ファイルを開く]&lt;/code&gt;、または左の「元のテキスト」欄に直接貼り付け。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Load text&lt;/b&gt; — Open a file or paste text into the left pane.</source>
    <translation>&lt;b&gt;テキスト入力&lt;/b&gt; — ファイルを読み込むか、左のテキスト欄に貼り付けます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Choose options&lt;/b&gt; — Combine the four options as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases.</source>
-   <translation>&lt;b&gt;オプション選択&lt;/b&gt; — 4つのオプションを必要に応じて組み合わせます。最初は&lt;b&gt;① + ④&lt;/b&gt;の組み合わせから始めてみてください。</translation>
+   <source>&lt;b&gt;Choose options&lt;/b&gt; — Turn the four options above the text on or off as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases. A preset sets all of them at once.</source>
+   <translation>&lt;b&gt;オプション選択&lt;/b&gt; — テキストの上にある4つのオプションを必要に応じて切り替えます。最初は&lt;b&gt;① + ④&lt;/b&gt;の組み合わせから始めてみてください。プリセットを選ぶと一括で設定されます。</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Fix]&lt;/code&gt;&lt;/b&gt; — Compare the left (original) and right (result) panes side by side.</source>
    <translation>&lt;b&gt;&lt;code&gt;[修正実行]&lt;/code&gt;&lt;/b&gt; — 左（元のテキスト）と右（結果）を並べて比較しながら確認してください。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save ▼]&lt;/code&gt; if satisfied. If not, use &lt;code&gt;[Undo]&lt;/code&gt; to restore the original and retry with different options.</source>
-   <translation>&lt;b&gt;保存&lt;/b&gt; — 結果が良ければ&lt;code&gt;[保存 ▼]&lt;/code&gt;をクリックします。気に入らない場合は&lt;code&gt;[元に戻す]&lt;/code&gt;で復元してオプションを変えて再試行してください。</translation>
+   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save]&lt;/code&gt; if satisfied. If not, change the options and run &lt;code&gt;[Fix]&lt;/code&gt; again.</source>
+   <translation>&lt;b&gt;保存&lt;/b&gt; — 結果が良ければ&lt;code&gt;[保存]&lt;/code&gt;をクリックします。気に入らない場合はオプションを変えて&lt;code&gt;[修正実行]&lt;/code&gt;をもう一度押してください。</translation>
   </message>
   <message>
    <source>① Merge Line Breaks (blank-line basis)</source>
@@ -339,16 +339,16 @@
    <translation>&lt;b&gt;推奨の組み合わせ&lt;/b&gt; — PDF・EPUBテキスト校正：&lt;b&gt;① + ④&lt;/b&gt; / 会話中心のテキスト：&lt;b&gt;① + ③&lt;/b&gt; / OCR結果・長い段落の整理：&lt;b&gt;① + ② + ④&lt;/b&gt;</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;b&gt;Save as [Fixed] beside original&lt;/b&gt;: keeps original, saves corrected version as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; / &lt;b&gt;Save As&lt;/b&gt;: choose location and name / &lt;b&gt;Undo&lt;/b&gt;: restores the pre-fix text in the left pane (available once after running Fix)</source>
-   <translation>&lt;b&gt;保存方式&lt;/b&gt; — &lt;b&gt;元の場所に[Fixed]タグ付きで保存&lt;/b&gt;：元のファイルはそのまま、校正版を&lt;code&gt;[Fixed]ファイル名.txt&lt;/code&gt;として保存 / &lt;b&gt;名前を付けて保存&lt;/b&gt;：場所とファイル名を直接指定 / &lt;b&gt;元に戻す&lt;/b&gt;：修正前の元のテキストを左ペインに復元（修正実行後1回のみ可能）</translation>
+   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;code&gt;[Save]&lt;/code&gt; keeps the original and saves the result beside it as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt;. The arrow next to it offers &lt;b&gt;Save As&lt;/b&gt;, for a location and name of your own. &lt;code&gt;[Undo]&lt;/code&gt; brings back the text as it was before fixing.</source>
+   <translation>&lt;b&gt;保存方式&lt;/b&gt; — &lt;code&gt;[保存]&lt;/code&gt;は元のファイルをそのまま残し、結果をその隣に&lt;code&gt;[Fixed]ファイル名.txt&lt;/code&gt;として保存します。横の矢印から&lt;b&gt;名前を付けて保存&lt;/b&gt;を選ぶと、場所と名前を指定できます。&lt;code&gt;[元に戻す]&lt;/code&gt;は修正前のテキストに戻します。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Yellow lines&lt;/b&gt; = lines merged / &lt;b&gt;Orange lines&lt;/b&gt; = blank lines removed / &lt;b&gt;Green lines&lt;/b&gt; = lines split, blank lines added. The Prev and Next buttons jump between the changes.</source>
-   <translation>&lt;b&gt;黄色の行&lt;/b&gt; = 結合した行 / &lt;b&gt;オレンジの行&lt;/b&gt; = 削除した空行 / &lt;b&gt;緑の行&lt;/b&gt; = 分割した行と挿入した空行。前へ・次へボタンで変更箇所を順に確認できます。</translation>
+   <source>&lt;b&gt;Yellow&lt;/b&gt; = lines merged / &lt;b&gt;Orange&lt;/b&gt; = blank lines removed / &lt;b&gt;Green&lt;/b&gt; = lines split, blank lines added. The arrows above the result go from change to change.</source>
+   <translation>&lt;b&gt;黄色&lt;/b&gt; = 結合した行 / &lt;b&gt;オレンジ&lt;/b&gt; = 削除した空行 / &lt;b&gt;緑&lt;/b&gt; = 分割した行と挿入した空行。結果の上の矢印で変更箇所を順に確認できます。</translation>
   </message>
   <message>
-   <source>The status bar at the bottom shows &lt;b&gt;merge count, blank lines removed, original line count, and final line count&lt;/b&gt;.</source>
-   <translation>下部の統計バーで&lt;b&gt;結合回数・空行削除数・元の行数・最終行数&lt;/b&gt;を確認できます。</translation>
+   <source>The bar at the bottom shows &lt;b&gt;how many lines were merged and blank lines removed&lt;/b&gt;. The number of lines is above each text.</source>
+   <translation>下部のバーで&lt;b&gt;結合した行と削除した空行の数&lt;/b&gt;を確認できます。行数はそれぞれのテキストの上に表示されます。</translation>
   </message>
   <message>
    <source>Press &lt;b&gt;Ctrl+F&lt;/b&gt; to search within the source and result text. Enter jumps to the next match, Shift+Enter to the previous.</source>
@@ -359,8 +359,8 @@
    <translation>保存は常に&lt;b&gt;UTF-8&lt;/b&gt;エンコードで行われます。元のエンコード（EUC-KRなど）を維持する必要がある場合は別途変換してください。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD), and the status bar shows a &lt;b&gt;⚠&lt;/b&gt; icon with a 'Partial encoding failure' warning.</source>
-   <translation>&lt;b&gt;部分的に破損したファイルの処理&lt;/b&gt; — 一部のバイトが破損したファイルも開けます。破損した文字は&lt;code&gt;�&lt;/code&gt;（U+FFFD）で表示され、ステータスバーに&lt;b&gt;⚠&lt;/b&gt;アイコンと「部分エンコーディング失敗」の警告が表示されます。</translation>
+   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD). A message tells you how many there are, and the number stays next to the file name.</source>
+   <translation>&lt;b&gt;部分的に破損したファイルの処理&lt;/b&gt; — 一部のバイトが破損したファイルも開けます。破損した文字は&lt;code&gt;�&lt;/code&gt;（U+FFFD）で表示されます。その数はメッセージで知らされ、ファイル名の横にも表示されます。</translation>
   </message>
   <message>
    <source>Text Fixer is optimized for &lt;b&gt;detailed inspection of a single file&lt;/b&gt;. Open corrupted files to see exactly where the damage is, edit those spots manually, or decide whether to re-acquire the original.</source>
@@ -387,7 +387,7 @@
    <translation>&lt;b&gt;ファイル追加&lt;/b&gt; — &lt;code&gt;[ファイル追加]&lt;/code&gt;または&lt;code&gt;[フォルダ追加]&lt;/code&gt;でTXTファイルを読み込みます。ファイル一覧にフォルダを直接ドラッグ＆ドロップしても、サブフォルダの&lt;code&gt;.txt&lt;/code&gt;ファイルが再帰的に収集されます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. Use the &lt;b&gt;Preset&lt;/b&gt; dropdown to quickly apply "General document" or "Book / Novel" settings.</source>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. &lt;b&gt;Preset&lt;/b&gt; quickly applies the settings for documents or for books.</source>
    <translation>&lt;b&gt;オプション選択&lt;/b&gt; — 右パネルで結合モード（自動/韓国語/英語）と4つの補正オプションを設定します。&lt;b&gt;プリセット&lt;/b&gt;から「一般文書」または「書籍・小説」を選ぶとオプションが一括設定されます。</translation>
   </message>
   <message>
@@ -395,8 +395,8 @@
    <translation>&lt;b&gt;保存設定&lt;/b&gt; — 出力フォルダを指定するか、空欄のままにすると元ファイルと同じ場所に&lt;code&gt;[Fixed]ファイル名.txt&lt;/code&gt;として保存されます。&lt;b&gt;フォルダ構造を維持&lt;/b&gt;にチェックを入れると、出力フォルダ内に元のサブフォルダ構造が再現されます。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — Progress is shown during processing; a summary of successes and failures is displayed on completion.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[一括修正開始]&lt;/code&gt;をクリック&lt;/b&gt; — 処理中は進捗が表示され、完了後に成功・失敗ファイル数が通知されます。</translation>
+   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — The bar at the bottom shows the overall progress, and the Status column shows how each file turned out. The same button stops the work.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[一括修正開始]&lt;/code&gt; をクリック&lt;/b&gt; — 下のバーに全体の進行状況、一覧の状態列にファイルごとの結果が表示されます。同じボタンで作業を中断できます。</translation>
   </message>
   <message>
    <source>Click any file in the list to preview the corrected result in the preview panel on the right.</source>
@@ -459,8 +459,8 @@
    <translation>Text Fixerでテキスト検索</translation>
   </message>
   <message>
-   <source>⚙ button (top right)</source>
-   <translation>⚙ ボタン(右上)</translation>
+   <source>⚙ Settings (bottom left)</source>
+   <translation>⚙ 設定(左下)</translation>
   </message>
   <message>
    <source>Open Settings — change theme, language, and shortcuts</source>

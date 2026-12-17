@@ -6,12 +6,13 @@ namespace FileNexus.Core;
 
 public enum ChapterMode { Separator, EmptyLines, Single }
 
+/// <param name="Images">Also save the images of the book, in a folder next to the text.</param>
 public sealed record EpubToTextOptions(
-    bool KeepTitles = true, bool Separator = false, bool TrimBlankLines = false, string AuthorLabel = "Author: ");
+    bool KeepTitles = true, bool Separator = false, bool TrimBlankLines = false, string AuthorLabel = "Author: ", bool Images = false);
 
 public sealed record EpubMetadata(
     string Title = "Untitled", string Author = "Unknown", string Language = "ko",
-    string Encoding = "utf-8", ChapterMode Mode = ChapterMode.Separator);
+    string Encoding = "utf-8", ChapterMode Mode = ChapterMode.Separator, EpubCover? Cover = null);
 
 public static partial class EpubConverter
 {
@@ -25,32 +26,80 @@ public static partial class EpubConverter
     [GeneratedRegex(@"<spine[^>]*>(.*?)</spine>", RegexOptions.Singleline)] private static partial Regex Spine();
     [GeneratedRegex(@"idref\s*=\s*[""'](.*?)[""']")] private static partial Regex IdRef();
     [GeneratedRegex(@"\.(x?html?)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex HtmlName();
+    [GeneratedRegex(@"\.(jpe?g|png|gif|svg|webp|bmp)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex ImageName();
     [GeneratedRegex(@"\n{3,}")] private static partial Regex BlankRuns();
     [GeneratedRegex(@"\n[ \t]*(?:={3,}|-{3,}|\*{3,}|~{3,}|_{3,}|─{3,})[ \t]*\n")] private static partial Regex ChapterRule();
 
+    /// <summary>An open book: its package file and the files listed there, by their id.</summary>
+    private sealed class Book : IDisposable
+    {
+        private readonly ZipArchive _zip;
+        private readonly Dictionary<string, ZipArchiveEntry> _entries = new(StringComparer.OrdinalIgnoreCase);
+        public string Opf { get; }
+        public Dictionary<string, (string Href, string Type)> Manifest { get; } = [];
+
+        public Book(string path)
+        {
+            _zip = ZipFile.OpenRead(path);
+            try
+            {
+                foreach (var e in _zip.Entries) _entries.TryAdd(e.FullName, e);
+                (Opf, var root) = Open();
+                foreach (Match m in Item().Matches(Opf))
+                {
+                    var attrs = m.Groups[1].Value;
+                    var (id, href, type) = (Id().Match(attrs), Href().Match(attrs), MediaType().Match(attrs));
+                    if (id.Success && href.Success)
+                        Manifest[id.Groups[1].Value] = (root + href.Groups[1].Value.Split('#')[0], type.Groups[1].Value.ToLowerInvariant());
+                }
+            }
+            catch { _zip.Dispose(); throw; }
+        }
+
+        private (string Opf, string Root) Open()
+        {
+            var full = FullPath().Match(Load("META-INF/container.xml"));
+            if (!full.Success) throw new InvalidDataException("OPF not found");
+            var path = full.Groups[1].Value + full.Groups[2].Value;
+            int slash = path.LastIndexOf('/');
+            return (Load(path), slash >= 0 ? path[..(slash + 1)] : "");
+        }
+
+        private string Load(string name) => _entries.TryGetValue(name, out var e) ? ReadUtf8(e) : throw new InvalidDataException($"{name} not found");
+
+        /// <summary>The file behind a link, which may be written with %20 and the like.</summary>
+        public ZipArchiveEntry? Find(string href) =>
+            _entries.TryGetValue(href, out var e) || _entries.TryGetValue(Uri.UnescapeDataString(href), out e) ? e : null;
+
+        public void Dispose() => _zip.Dispose();
+    }
+
+    /// <summary>Saves the images of a book under their own names. The folder is only created when there are some.</summary>
+    /// <returns>How many there were.</returns>
+    public static int ExtractImages(string path, string folder)
+    {
+        using var book = new Book(path);
+        var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        int count = 0;
+        foreach (var (href, type) in book.Manifest.Values)
+        {
+            if (!(type.Length > 0 ? type.StartsWith("image/") : ImageName().IsMatch(href)) || book.Find(href) is not { } entry) continue;
+            // only the last part: a path in the book must not lead out of the folder
+            var name = string.Concat(entry.FullName.Split('/', '\\')[^1].Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c)).TrimEnd('.', ' ');
+            if (name.Length == 0) name = $"image{count + 1}";
+            var free = name;
+            for (int n = 2; !taken.Add(free); n++) free = $"{Path.GetFileNameWithoutExtension(name)} ({n}){Path.GetExtension(name)}";
+            Directory.CreateDirectory(folder);
+            entry.ExtractToFile(Path.Combine(folder, free));
+            count++;
+        }
+        return count;
+    }
+
     public static (string Text, int Chapters) ToText(string path, EpubToTextOptions o, IProgress<int>? progress = null)
     {
-        using var zip = ZipFile.OpenRead(path);
-        var entries = new Dictionary<string, ZipArchiveEntry>(StringComparer.OrdinalIgnoreCase);
-        foreach (var e in zip.Entries) entries.TryAdd(e.FullName, e);
-        string Load(string name) => entries.TryGetValue(name, out var e)
-            ? ReadUtf8(e) : throw new InvalidDataException($"{name} not found");
-
-        var full = FullPath().Match(Load("META-INF/container.xml"));
-        if (!full.Success) throw new InvalidDataException("OPF not found");
-        var opfPath = full.Groups[1].Value + full.Groups[2].Value;
-        int slash = opfPath.LastIndexOf('/');
-        var root = slash >= 0 ? opfPath[..(slash + 1)] : "";
-        var opf = Load(opfPath);
-
-        var manifest = new Dictionary<string, (string Href, string Type)>();
-        foreach (Match m in Item().Matches(opf))
-        {
-            var attrs = m.Groups[1].Value;
-            var (id, href, type) = (Id().Match(attrs), Href().Match(attrs), MediaType().Match(attrs));
-            if (id.Success && href.Success)
-                manifest[id.Groups[1].Value] = (root + href.Groups[1].Value.Split('#')[0], type.Groups[1].Value.ToLowerInvariant());
-        }
+        using var book = new Book(path);
+        var (opf, manifest) = (book.Opf, book.Manifest);
 
         var output = new List<string>();
         var title = Meta(Title(), opf);
@@ -73,8 +122,7 @@ public static partial class EpubConverter
             bool skip = item.Type.Length > 0
                 ? item.Type is not ("application/xhtml+xml" or "text/html" or "text/x-oeb1-document")
                 : !HtmlName().IsMatch(item.Href);
-            // links may be written with %20 and the like
-            if (skip || !(entries.TryGetValue(item.Href, out var entry) || entries.TryGetValue(Uri.UnescapeDataString(item.Href), out entry))) continue;
+            if (skip || book.Find(item.Href) is not { } entry) continue;
             var html = ReadUtf8(entry);
             var text = HtmlText.ToText(html, o.KeepTitles);
             if (o.KeepTitles && !Py.IsBlank(text) && !HtmlText.HasHeading(html))
@@ -129,6 +177,20 @@ public static partial class EpubConverter
             "body{font-family:serif;line-height:1.9;margin:1.5em;}h1{font-size:1.4em;margin:1.2em 0 .6em;}p{margin:.4em 0;text-indent:1em;}");
 
         StringBuilder items = new(), spine = new(), nav = new();
+        string coverMeta = "", guide = "";
+        if (meta.Cover is { } cover)
+        {
+            var image = "cover" + cover.Extension;
+            // images are compressed already
+            using (var s = zip.CreateEntry("OEBPS/" + image, CompressionLevel.NoCompression).Open()) s.Write(cover.Data);
+            Add("OEBPS/cover.xhtml",
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.1//EN\" \"http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd\">" +
+                $"<html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"{lang}\"><head><title>{title}</title><style type=\"text/css\">@page{{margin:0;}}body{{margin:0;text-align:center;}}img{{max-width:100%;max-height:100%;}}</style></head>" +
+                $"<body><div><img src=\"{image}\" alt=\"{title}\"/></div></body></html>");
+            items.Append($"<item id=\"cover-image\" href=\"{image}\" media-type=\"{cover.Type}\"/><item id=\"cover\" href=\"cover.xhtml\" media-type=\"application/xhtml+xml\"/>");
+            spine.Append("<itemref idref=\"cover\"/>");
+            (coverMeta, guide) = ("<meta name=\"cover\" content=\"cover-image\"/>", $"<guide><reference type=\"cover\" title=\"{title}\" href=\"cover.xhtml\"/></guide>");
+        }
         for (int i = 0; i < chapters.Count; i++)
         {
             progress?.Report(10 + (int)(i * 85L / chapters.Count));
@@ -152,9 +214,9 @@ public static partial class EpubConverter
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"http://www.idpf.org/2007/opf\" version=\"2.0\" unique-identifier=\"BookId\">" +
             "<metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:opf=\"http://www.idpf.org/2007/opf\">" +
             $"<dc:title>{title}</dc:title><dc:creator opf:role=\"aut\">{author}</dc:creator>" +
-            $"<dc:language>{lang}</dc:language><dc:identifier id=\"BookId\">urn:uuid:{uid}</dc:identifier></metadata>" +
+            $"<dc:language>{lang}</dc:language><dc:identifier id=\"BookId\">urn:uuid:{uid}</dc:identifier>{coverMeta}</metadata>" +
             "<manifest><item id=\"ncx\" href=\"toc.ncx\" media-type=\"application/x-dtbncx+xml\"/>" +
-            $"<item id=\"css\" href=\"style.css\" media-type=\"text/css\"/>{items}</manifest><spine toc=\"ncx\">{spine}</spine></package>");
+            $"<item id=\"css\" href=\"style.css\" media-type=\"text/css\"/>{items}</manifest><spine toc=\"ncx\">{spine}</spine>{guide}</package>");
         return chapters.Count;
     }
 

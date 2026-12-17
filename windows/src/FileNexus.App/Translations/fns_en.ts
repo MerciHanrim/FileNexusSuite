@@ -929,7 +929,7 @@ Please close Explorer or navigate away before renaming.</translation>
         <location filename="../FileNexusSuite.py" line="7572" />
         <location filename="../FileNexusSuite.py" line="8058" />
         <source>General Documents</source>
-        <translation>General Documents</translation>
+        <translation>General</translation>
     </message>
     <message>
         <location filename="../FileNexusSuite.py" line="6156" />

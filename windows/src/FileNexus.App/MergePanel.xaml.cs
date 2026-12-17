@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO;
 using System.Text.Json.Nodes;
 using System.Windows;
@@ -20,21 +19,28 @@ public partial class MergePanel : UserControl, ITabPanel
     ];
 
     private CancellationTokenSource? _work;
-    private Func<string> _status = () => T("Ready");
-    private string _saveDir = "";
+    /// <summary>Title and detail of the last result; null until there is one, and after the list has changed.</summary>
+    private Func<(string, string)>? _result;
     private string? _savedFile;
     private string _recommended = "UTF-8";
+    private bool _naming;
 
     public MergePanel()
     {
         InitializeComponent();
-        FileDrop.Attach(this, Zone, _ => !IsBusy, Add);
+        Files.Table.StatusWidth = 140;
+        Files.Table.Status = (DataTemplate)Resources["FileKind"];
+        Files.ConfirmClear = () => MessageDialog.Ask(Owner, T("Confirm"), T("Remove all files from the list?"));
+        FileDrop.Attach(this, Files.Zone, _ => !IsBusy, Add);
     }
 
-    private IEnumerable<MergeRow> Rows => Files.Rows.Cast<MergeRow>();
+    private IEnumerable<MergeRow> Rows => Files.Table.Rows.Cast<MergeRow>();
 
     public bool IsBusy => _work != null;
     public void Stop() => _work?.Cancel();
+    public RunBar Bar => Run;
+    public bool Wants(string[] paths) => paths.Length > 0 && paths.All(p => TextMerger.SupportedExtensions.Contains(Path.GetExtension(p).ToLowerInvariant()));
+    public void Take(string[] paths) => Add(paths);
 
     private static string T(string source, params object[] args) => Loc.Tr("TextMergerPanel", source, args);
     private Window Owner => Window.GetWindow(this);
@@ -43,58 +49,66 @@ public partial class MergePanel : UserControl, ITabPanel
 
     public void Retranslate()
     {
-        Zone.Content = T("Drag files or folders here");
-        Zone.Tag = "txt · md · csv · docx · pdf · xlsx · hwpx " + T("supported");
-        AddFiles.Content = T("Add Files");
-        AddFolder.Content = T("Add Folder");
-        DeleteAll.Content = T("Delete All");
-        DeleteButton.Content = T("Delete Selected");
-        Up.Content = T("Up");
-        Down.Content = T("Down");
-        Files.SetHeaders(Loc.Tr("MergeFileTree", "Filename"), Loc.Tr("MergeFileTree", "Path"));
-        SaveTitle.Text = T("// Save Settings");
-        EncodingLabel.Text = T("Save Encoding:");
-        AutomationProperties.SetName(EncodingBox, EncodingLabel.Text);
-        var selected = Math.Max(0, EncodingBox.SelectedIndex);
-        EncodingBox.ItemsSource = Encodings.Select(e => T(e.Label)).ToList();
-        EncodingBox.SelectedIndex = selected;
+        Files.Retranslate();
+        Files.Table.SetHeaders(Loc.Tr("MergeFileTree", "Filename"), Loc.Tr("MergeFileTree", "Path"), T(Loc.Encoding));
+        Files.Table.SetEmptyNote(T("Drag files or folders here"), "txt · md · csv · docx · pdf · xlsx · hwpx " + T("supported"));
+        FolderTitle.Text = T(Loc.SaveFolder);
+        Folder.SetLabels(FolderTitle.Text, T(Loc.ChooseWhenSaving));
+        EncodingTitle.Text = T(Loc.Encoding);
+        AutomationProperties.SetName(EncodingBox, T("Save Encoding:"));
         Apply.Content = T("Apply");
-        PathLabel.Text = T("Save Path:");
-        Browse.Content = T("Select Path");
-        Reset.Content = T("Reset");
+        OptionsTitle.Text = T(Loc.Options);
         Separator.Content = T("Insert File Separator");
-        Merge.Content = T("Merge && Save");
-        Undo.Content = T("Undo");
-        ShowSaveDir();
-        ShowSelection();
-        ShowSummary();
-        Status.Text = _status();
+        Run.SetLabels(T("Merge && Save"), T(Loc.Stop), "merge_line", T("Undo"));
+        NameEncodings();
+        ShowState();
     }
 
-    private void SetStatus(Func<string> text)
+    /// <summary>Fills the box with the encodings, one of them marked as recommended.</summary>
+    private void NameEncodings()
     {
-        _status = () => Loc.Plain(text());
-        Status.Text = _status();
+        var selected = Math.Max(0, EncodingBox.SelectedIndex);
+        _naming = true;
+        EncodingBox.ItemsSource = Encodings.Select(e => e.Key == _recommended ? T(Loc.Recommended, T(e.Label)) : T(e.Label)).ToList();
+        EncodingBox.SelectedIndex = selected;
+        _naming = false;
+        Hint.Text = Loc.Plain(T("💡 Recommended: %1", _recommended));
+        ShowAdvice();
     }
 
-    private void ShowSaveDir() => PathText.Text = _saveDir.Length > 0 ? _saveDir : T("No save path specified");
-
-    /// <summary>Line count and encoding recommendation for the current list.</summary>
-    private void ShowSummary()
+    private void EncodingChanged(object sender, SelectionChangedEventArgs e)
     {
-        int count = Files.Rows.Count;
-        Stats.Text = T("%1 files | %2 lines total", count, Rows.Sum(r => (long)r.File.Lines).ToString("N0"));
+        if (!_naming) ShowAdvice();
+    }
+
+    /// <summary>The recommendation is worth a line of its own only while something else is chosen.</summary>
+    private void ShowAdvice() => Advice.Visibility =
+        Files.Table.Rows.Count > 0 && Encodings[Math.Max(0, EncodingBox.SelectedIndex)].Key != _recommended ? Visibility.Visible : Visibility.Collapsed;
+
+    private void ShowState()
+    {
+        int n = Files.Table.Rows.Count;
+        var (title, detail) = _result?.Invoke() ?? (n == 0 ? (T(Loc.NothingToMerge), "")
+            : (T(Loc.ReadyToMerge, $"{n:N0}"), T(Loc.LinesInOrder, $"{Rows.Sum(r => (long)r.File.Lines):N0}")));
+        Run.SetText(title, detail);
+        if (_result == null) (Run.Mark, Run.Results) = ("", []);
+        Run.CanStart = n > 0;
+        Run.CanUndo = _savedFile != null;
+    }
+
+    private void ListChanged()
+    {
+        _result = null;
         _recommended = TextMerger.RecommendEncoding(Rows.Select(r => r.File));
-        Hint.Text = count == 0 ? T("If unsure, select UTF-8") : Loc.Plain(T("💡 Recommended: %1", _recommended));
-        Apply.Visibility = count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        NameEncodings();
+        ShowState();
     }
 
     // ── Settings (same keys as v1.x) ─────────────────────────────
 
     public void LoadSettings(JsonObject s)
     {
-        var dir = AppConfig.Get(s, "save_dir", "");
-        if (Directory.Exists(dir)) { _saveDir = dir; ShowSaveDir(); }
+        Folder.Text = AppConfig.Get(s, "save_dir", "");
         var key = AppConfig.Get(s, "combo_enc", "UTF-8");
         EncodingBox.SelectedIndex = Math.Max(0, Array.FindIndex(Encodings, e => e.Key == key));
         Separator.IsChecked = AppConfig.Get(s, "sep_check", false);
@@ -102,26 +116,20 @@ public partial class MergePanel : UserControl, ITabPanel
 
     public void SaveSettings(JsonObject s)
     {
-        s["save_dir"] = _saveDir;
+        s["save_dir"] = Folder.Text;
         s["combo_enc"] = Encodings[EncodingBox.SelectedIndex].Key;
         s["sep_check"] = Separator.IsChecked == true;
     }
 
-    // ── List ─────────────────────────────────────────────────────
-
-    private void ShowSelection()
+    private void ApplyRecommendation(object sender, RoutedEventArgs e)
     {
-        static string Short(string s) => s.Length <= 20 ? s : s[..19] + "…";
-        var names = Files.SelectedRows.Select(r => r.Name).ToList();
-        SelectionText.Text = names.Count switch
-        {
-            0 => T("Selected: None"),
-            1 => T("Selected: %1", names[0]),
-            _ => T("%1 files selected: %2%3", names.Count, string.Join(", ", names.Take(2).Select(Short)), names.Count > 2 ? $" +{names.Count - 2}" : ""),
-        };
+        EncodingBox.SelectedIndex = Array.FindIndex(Encodings, x => x.Key == _recommended);
+        Log.Write($"[Text Merger] Recommended encoding applied: {_recommended}");
     }
 
-    private void AddFilesClick(object sender, RoutedEventArgs e)
+    // ── List ─────────────────────────────────────────────────────
+
+    private void PickFiles()
     {
         var dialog = new OpenFileDialog
         {
@@ -131,7 +139,7 @@ public partial class MergePanel : UserControl, ITabPanel
         if (dialog.ShowDialog(Owner) == true) Add(dialog.FileNames);
     }
 
-    private void AddFolderClick(object sender, RoutedEventArgs e)
+    private void PickFolder()
     {
         var dialog = new OpenFolderDialog { Title = T("Add Folder") };
         if (dialog.ShowDialog(Owner) == true) Add([dialog.FolderName]);
@@ -140,46 +148,41 @@ public partial class MergePanel : UserControl, ITabPanel
     private async void Add(IReadOnlyList<string> paths)
     {
         if (IsBusy || paths.Count == 0) return;
-        var known = Files.Rows.Select(r => r.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        using var work = Begin();
-        ScanBox.Visibility = Visibility.Visible;
-        ScanBar.Value = 0;
-        ScanText.Text = "";
-        var found = new Progress<int>(n => ScanText.Text = T("Scanning... %1 found", n));
-        IProgress<int> percent = new Progress<int>(p => ScanBar.Value = p);
-        FolderScan? scan = null;
+        var known = Files.Table.Rows.Select(r => r.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        FolderScan scan;
         List<MergeRow> added = [];
+        using var work = Begin();
         try
         {
-            (scan, added) = await Task.Run(() =>
+            var count = new Progress<int>(n => { if (IsBusy) Run.SetText(T("Scanning... %1 found", $"{n:N0}")); });
+            scan = await Task.Run(() => TextMerger.Scan(paths, count, work.Token), work.Token);
+            var fresh = scan.Files.Where(f => !known.Contains(f)).ToList();
+            if (fresh.Count > 0)
             {
-                var s = TextMerger.Scan(paths, found, work.Token);
-                var fresh = s.Files.Where(f => !known.Contains(f)).ToList();
-                var rows = new List<MergeRow>(fresh.Count);
-                int last = -1;
-                for (int i = 0; i < fresh.Count; i++)
+                // finding the encodings takes a while with many or big files
+                Run.StartProgress(fresh.Count, Path.GetFileName(fresh[0]));
+                await Task.Run(() =>
                 {
-                    work.Token.ThrowIfCancellationRequested();
-                    rows.Add(new MergeRow(TextMerger.Inspect(fresh[i])));
-                    int p = (i + 1) * 100 / fresh.Count;
-                    if (p != last) percent.Report(last = p);
-                }
-                return (s, rows);
-            }, work.Token);
+                    foreach (var path in fresh)
+                    {
+                        work.Token.ThrowIfCancellationRequested();
+                        Run.Report(new(added.Count, Path.GetFileName(path), 0, added.Count * 100.0 / fresh.Count));
+                        added.Add(new MergeRow(TextMerger.Inspect(path)));
+                    }
+                }, work.Token);
+            }
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) { return; }
         finally
         {
-            ScanBox.Visibility = Visibility.Collapsed;
+            Run.EndProgress();
             End();
         }
-        if (scan == null) return;
 
         if (added.Count > 0)
         {
-            Files.Append(added);
-            SetStatus(() => T("%1 file(s) added (encoding auto-detected)", added.Count));
-            Log.Write($"[Text Merger] Added {added.Count} files (total {Files.Rows.Count})");
+            Files.Table.Append(added);
+            Log.Write($"[Text Merger] Added {added.Count} files (total {Files.Table.Rows.Count})");
         }
         if (scan.LegacyHwp > 0)
         {
@@ -189,45 +192,6 @@ public partial class MergePanel : UserControl, ITabPanel
         }
         else if (scan.Files.Count == 0)
             MessageDialog.Show(Owner, "warn", T("Warning"), T("No supported files found in folder.\nSupported: txt · md · csv · docx · pdf · xlsx · hwpx, etc."));
-    }
-
-    private void DeleteSelected(object? sender, RoutedEventArgs? e)
-    {
-        if (!IsBusy && Files.RemoveSelected() is > 0 and var n) SetStatus(() => T("%1 file(s) removed", n));
-    }
-
-    private void DeleteAllClick(object sender, RoutedEventArgs e)
-    {
-        if (Files.Rows.Count == 0 || !MessageDialog.Ask(Owner, T("Confirm"), T("Remove all files from the list?"))) return;
-        Files.Clear();
-        SetStatus(() => T("All files cleared"));
-    }
-
-    private void UpClick(object sender, RoutedEventArgs e) => Files.Step(-1);
-    private void DownClick(object sender, RoutedEventArgs e) => Files.Step(1);
-
-    // ── Save settings ────────────────────────────────────────────
-
-    private void ApplyRecommendation(object sender, RoutedEventArgs e)
-    {
-        EncodingBox.SelectedIndex = Array.FindIndex(Encodings, x => x.Key == _recommended);
-        Log.Write($"[Text Merger] Recommended encoding applied: {_recommended}");
-    }
-
-    private void BrowseClick(object sender, RoutedEventArgs e)
-    {
-        var dialog = new OpenFolderDialog { Title = T("Select Path"), InitialDirectory = _saveDir };
-        if (dialog.ShowDialog(Owner) != true) return;
-        _saveDir = dialog.FolderName;
-        ShowSaveDir();
-        SetStatus(() => T("Save path set: %1", _saveDir));
-    }
-
-    private void ResetClick(object sender, RoutedEventArgs e)
-    {
-        _saveDir = "";
-        ShowSaveDir();
-        SetStatus(() => T("Save path reset"));
     }
 
     // ── Merge, save, undo ────────────────────────────────────────
@@ -243,45 +207,46 @@ public partial class MergePanel : UserControl, ITabPanel
     {
         _work = null;
         SetEnabled(true);
+        ShowState();
     }
 
     private void SetEnabled(bool on)
     {
-        foreach (var b in new Control[] { Zone, AddFiles, AddFolder, DeleteAll, DeleteButton, Up, Down, Merge, EncodingBox, Separator }) b.IsEnabled = on;
+        foreach (var c in new UIElement[] { Folder, EncodingBox, Advice, Separator }) c.IsEnabled = on;
         Files.Locked = !on;
-        Undo.IsEnabled = on && _savedFile != null;
+        Run.Busy = !on;
     }
 
-    private async void MergeClick(object sender, RoutedEventArgs e)
+    private async void Start()
     {
         if (IsBusy) return;
-        if (Files.Rows.Count == 0) { MessageDialog.Show(Owner, "warn", T("Warning"), T("No files to merge.")); return; }
+        if (Files.Table.Rows.Count == 0) { MessageDialog.Show(Owner, "warn", T("Warning"), T("No files to merge.")); return; }
         var files = Rows.Select(r => r.File).ToList();
         var encoding = Encodings[EncodingBox.SelectedIndex].Key;
         var separator = Separator.IsChecked == true;
         using var work = Begin();
-        MergeBar.Value = 0;
-        MergeBar.Visibility = Visibility.Visible;
-        SetStatus(() => T("📂  Reading files..."));
+        _result = null;
+        Run.StartProgress(files.Count, files[0].Name);
         Log.Write($"▶ [Text Merger] Merge started — {files.Count} files");
         try
         {
-            var progress = new Progress<int>(p => MergeBar.Value = p);
-            var text = await Task.Run(() => TextMerger.Merge(files, separator, progress, work.Token), work.Token);
-            MergeBar.Visibility = Visibility.Hidden;
-            SetStatus(() => T("Ready"));
+            var text = await Task.Run(() => TextMerger.Merge(files, separator, Run, work.Token), work.Token);
+            Run.SetText(T(Loc.Saving));
+            Run.EndProgress();
             await SaveAs(text, encoding, files);
         }
         catch (OperationCanceledException) { }
         catch (MergeReadException x)
         {
-            SetStatus(() => T("❌ Error occurred"));
+            var name = x.Message.Split('\n')[0];
+            _result = () => (Loc.Plain(T("❌ Error occurred")), name);
+            (Run.Mark, Run.Results) = ("bad", []);
             Log.Write("❌ [Text Merger] " + x.Message);
             MessageDialog.Show(Owner, "error", T("Error"), x.Message);
         }
         finally
         {
-            MergeBar.Visibility = Visibility.Hidden;
+            Run.EndProgress();
             End();
         }
     }
@@ -290,8 +255,9 @@ public partial class MergePanel : UserControl, ITabPanel
     {
         var dialog = new SaveFileDialog
         {
-            Title = T("Merge && Save"), FileName = "merged.txt", DefaultExt = ".txt", Filter = "Text Files|*.txt|All Files|*.*", InitialDirectory = StartFolder(),
+            Title = T("Merge && Save"), FileName = "merged.txt", DefaultExt = ".txt", Filter = "Text Files|*.txt|All Files|*.*", InitialDirectory = AppConfig.Nearest(Folder.Text.Length > 0 ? Folder.Text : AppConfig.OutputDir),
         };
+        if (Owner is MainWindow { IsVisible: false } hidden) hidden.ShowAgain();   // closed to the notification area meanwhile
         if (dialog.ShowDialog(Owner) != true) return;
         var path = dialog.FileName;
 
@@ -312,21 +278,14 @@ public partial class MergePanel : UserControl, ITabPanel
             return;
         }
         _savedFile = path;
-        SetStatus(() => T("Saved (%1): %2", encoding, path));
+        _result = () => ($"{T("Done")} ({encoding})", path);
+        (Run.Mark, Run.Results) = ("good", [path]);
+        Run.Shown = path;
         Log.Write($"✅ [Text Merger] Saved: {path}  ({encoding})");
-        var list = string.Join('\n', files.Select(f => $"  • {f.Name}  ({f.Encoding.ToUpperInvariant()})"));
-        if (MessageDialog.Show(Owner, "info", T("Done"), $"{T("Done")} ({encoding})\n{path}\n\nEncoding:\n{list}", other: T("Open in Explorer")) == false)
-            Process.Start("explorer.exe", $"/select,\"{path}\"");
+        foreach (var f in files) Log.Write($"  • {f.Name}  ({f.Encoding.ToUpperInvariant()})");
     }
 
-    private string StartFolder()
-    {
-        if (_saveDir.Length > 0) return _saveDir;
-        try { return Directory.CreateDirectory(AppConfig.OutputDir).FullName; }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return ""; }
-    }
-
-    private void UndoClick(object sender, RoutedEventArgs e)
+    private void Undo()
     {
         if (_savedFile is not { } path || IsBusy) return;
         try
@@ -335,10 +294,10 @@ public partial class MergePanel : UserControl, ITabPanel
             // recycle bin, so a file edited after merging can still be recovered
             if (exists) FileSystem.DeleteFile(path, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
             _savedFile = null;
-            Undo.IsEnabled = false;
-            SetStatus(() => T("Ready"));
+            _result = () => (exists ? T("Merged file deleted.") : T("File not found."), path);
+            (Run.Mark, Run.Results) = (exists ? "good" : "caution", []);
+            ShowState();
             Log.Write($"↩ [Text Merger] Undo — {path}");
-            MessageDialog.Show(Owner, exists ? "info" : "warn", T("Undo"), (exists ? T("Merged file deleted.") : T("File not found.")) + "\n" + path);
         }
         catch (Exception x) when (x is IOException or UnauthorizedAccessException or OperationCanceledException)
         {

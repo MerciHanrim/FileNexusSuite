@@ -1,7 +1,6 @@
 using System.IO;
 using System.Text.Json.Nodes;
 using System.Windows;
-using System.Windows.Automation;
 using System.Windows.Controls;
 using FileNexus.Core;
 using Microsoft.Win32;
@@ -13,17 +12,25 @@ public partial class BulkPanel : UserControl, ITabPanel
     private static readonly (string, string) SplitKeys = ("do_auto", "max_auto");
 
     private CancellationTokenSource? _work;
-    private Func<string> _status = () => T("Add files and start bulk fix.");
+    /// <summary>Title and detail of the last result; null until there is one, and after the list has changed.</summary>
+    private Func<(string, string)>? _result;
+
+    private readonly RowProgress<BulkFile> _progress;
 
     public BulkPanel()
     {
         InitializeComponent();
-        AppConfig.OutputDirChanged += (old, now) => { if (FolderField.Text.Trim() == old) FolderField.Text = now; };
-        FileDrop.Attach(this, Zone, paths => !IsBusy && paths.Any(p => BulkFixer.IsText(p) || Directory.Exists(p)), Add);
+        AppConfig.OutputDirChanged += (old, now) => { if (Folder.Text == old) Folder.Text = now; };
+        FileDrop.Attach(this, Files.Zone, paths => !IsBusy && paths.Any(p => BulkFixer.IsText(p) || Directory.Exists(p)), Add);
+        _progress = new(Files.Table);
+        Run.Looked += _progress.Show;
     }
 
     public bool IsBusy => _work != null;
     public void Stop() => _work?.Cancel();
+    public RunBar Bar => Run;
+    public bool Wants(string[] paths) => paths.Length > 0 && paths.All(BulkFixer.IsText);
+    public void Take(string[] paths) => Add(paths);
 
     private static string T(string source, params object[] args) => Loc.Tr("BulkFixerPanel", source, args);
     private Window Owner => Window.GetWindow(this);
@@ -32,54 +39,51 @@ public partial class BulkPanel : UserControl, ITabPanel
 
     public void Retranslate()
     {
-        Zone.Content = Loc.Tr("BulkFixerDropZone", "Drag files or folders here");
-        Zone.Tag = Loc.Tr("BulkFixerDropZone", "TXT (*.txt) supported");
-        AddFiles.Content = T("Add Files");
-        AddFolder.Content = T("Add Folder");
-        DeleteAll.Content = T("Delete All");
-        DeleteButton.Content = T("Delete Selected");
-        Up.Content = T("Up");
-        Down.Content = T("Down");
-        Files.SetHeaders(Loc.Tr("BulkFixerFileList", "Filename"), Loc.Tr("BulkFixerFileList", "Path"));
-        OptionsTitle.Text = T("// Fix Options");
+        Files.Retranslate();
+        Files.Table.SetHeaders(Loc.Tr("BulkFixerFileList", "Filename"), Loc.Tr("BulkFixerFileList", "Path"), T(Loc.Status));
+        Files.Table.SetEmptyNote(Loc.Tr("BulkFixerDropZone", "Drag files or folders here"), Loc.Tr("BulkFixerDropZone", "TXT (*.txt) supported"));
         Options.Retranslate(s => T(s));
-        PreviewTitle.Text = Preview.Caption = T("// Preview");
+        PreviewTitle.Text = Preview.Caption = Loc.Title(T("// Preview"));
         Preview.Hint = T("Select a file to preview");
-        SaveTitle.Text = T("// Save Settings");
-        SaveNote.Text = T("Saves with [Fixed] prefix. If no output folder is specified, saves alongside the original file.");
-        FolderField.Tag = T("Empty = save beside source file");
-        AutomationProperties.SetName(FolderField, SaveTitle.Text);
-        Browse.Content = T("Select Folder");
-        KeepFolders.Content = T("Preserve folder structure (when output folder is set)");
-        Start.Content = T("Start Bulk Fix");
-        StopButton.Content = T("Stop");
-        ShowCount();
-        Status.Text = _status();
+        SaveTitle.Text = T(Loc.SaveFolder);
+        SaveTitle.ToolTip = T("Saves with [Fixed] prefix. If no output folder is specified, saves alongside the original file.");
+        Folder.SetLabels(SaveTitle.Text, T("Empty = save beside source file"));
+        Loc.Label(KeepFolders, T("Preserve folder structure (when output folder is set)"));
+        Run.SetLabels(T("Start Bulk Fix"), T("Stop"), "bulk_line");
+        ShowState();
     }
 
-    private void SetStatus(Func<string> text)
+    /// <summary>What the run bar says.</summary>
+    private void ShowState()
     {
-        _status = () => Loc.Plain(text());
-        Status.Text = _status();
+        int n = Files.Table.Rows.Count;
+        var (title, detail) = _result?.Invoke() ?? (n == 0 ? T("Add files and start bulk fix.") : T(Loc.ReadyToStart, $"{n:N0}"), "");
+        Run.SetText(title, detail);
+        if (_result == null) (Run.Mark, Run.Results) = ("", []);
+        Run.CanStart = n > 0;
     }
 
-    private void ShowCount() => Count.Text = T("%1 file(s)", Files.Rows.Count);
+    private void ListChanged()
+    {
+        _result = null;
+        ShowState();
+    }
 
     // ── Settings (same keys as v1.x) ─────────────────────────────
 
     public void LoadSettings(JsonObject s)
     {
-        FolderField.Text = AppConfig.Get(s, "out_dir", AppConfig.OutputDir);
+        Folder.Text = AppConfig.Get(s, "out_dir", AppConfig.OutputDir);
         KeepFolders.IsChecked = AppConfig.Get(s, "keep_structure", false);
-        Options.Load(s, novel: false, SplitKeys);
-        FolderChanged(this, null);
+        Options.Settings.Load(s, novel: false, SplitKeys);
+        FolderChanged();
     }
 
     public void SaveSettings(JsonObject s)
     {
-        s["out_dir"] = FolderField.Text;
+        s["out_dir"] = Folder.Text;
         s["keep_structure"] = KeepFolders.IsChecked == true;
-        Options.Save(s, SplitKeys);
+        Options.Settings.Save(s, SplitKeys);
     }
 
     // ── List ─────────────────────────────────────────────────────
@@ -94,28 +98,27 @@ public partial class BulkPanel : UserControl, ITabPanel
     private void End()
     {
         _work = null;
-        Progress.Stop();
-        Status.Visibility = Visibility.Visible;
         SetEnabled(true);
+        ShowState();
     }
 
     private void SetEnabled(bool on)
     {
-        foreach (var c in new UIElement[] { Zone, AddFiles, AddFolder, DeleteAll, DeleteButton, Up, Down, Options, FolderField, Browse, Start }) c.IsEnabled = on;
+        foreach (var c in new UIElement[] { Options, Folder }) c.IsEnabled = on;
         Files.Locked = !on;
-        StopButton.IsEnabled = !on;
-        FolderChanged(this, null);
+        Run.Busy = !on;
+        FolderChanged();
     }
 
     private void Warn(string message) => MessageDialog.Show(Owner, "warn", Loc.Tr("TextConverterPanel", "Warning"), message);
 
-    private void AddFilesClick(object sender, RoutedEventArgs e)
+    private void PickFiles()
     {
         var dialog = new OpenFileDialog { Title = T("Add Files"), Multiselect = true, Filter = "TXT|*.txt" };
         if (dialog.ShowDialog(Owner) == true) Add(dialog.FileNames);
     }
 
-    private void AddFolderClick(object sender, RoutedEventArgs e)
+    private void PickFolder()
     {
         var dialog = new OpenFolderDialog { Title = T("Add Folder") };
         if (dialog.ShowDialog(Owner) == true) Add([dialog.FolderName]);
@@ -124,39 +127,25 @@ public partial class BulkPanel : UserControl, ITabPanel
     private async void Add(string[] paths)
     {
         if (IsBusy || paths.Length == 0) return;
-        var known = Files.Rows.Select(r => r.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var before = _status;
+        var known = Files.Table.Rows.Select(r => r.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
         List<string>? found = null;
         using var work = Begin();
         try
         {
-            var count = new Progress<int>(n => { if (IsBusy) SetStatus(() => T("Scanning... %1 found", n)); });
+            var count = new Progress<int>(n => { if (IsBusy) Run.SetText(T("Scanning... %1 found", $"{n:N0}")); });
             found = await Task.Run(() => FileScanner.Scan(paths, p => BulkFixer.IsText(p) && (!BulkFixer.IsReport(p) || paths.Contains(p)), found: count, cancel: work.Token), work.Token);
         }
         catch (OperationCanceledException) { }
-        finally
-        {
-            End();
-            SetStatus(before);
-        }
+        finally { End(); }
         if (found == null) return;
         var fresh = found.Where(known.Add).ToList();
         if (fresh.Count > 0)
         {
-            Files.Append(fresh.Select(p => new FileRow(p)));
-            Log.Write($"[Bulk Fixer] Added {fresh.Count} files (total {Files.Rows.Count})");
+            Files.Table.Append(fresh.Select(p => new BulkRow(p)));
+            Log.Write($"[Bulk Fixer] Added {fresh.Count} files (total {Files.Table.Rows.Count})");
         }
         else if (found.Count == 0) Warn(T("No TXT files found in the folder."));
     }
-
-    private void DeleteSelected(object? sender, RoutedEventArgs? e)
-    {
-        if (!IsBusy) Files.RemoveSelected();
-    }
-
-    private void DeleteAllClick(object sender, RoutedEventArgs e) => Files.Clear();
-    private void UpClick(object sender, RoutedEventArgs e) => Files.Step(-1);
-    private void DownClick(object sender, RoutedEventArgs e) => Files.Step(1);
 
     // ── Preview ──────────────────────────────────────────────────
 
@@ -165,7 +154,7 @@ public partial class BulkPanel : UserControl, ITabPanel
     /// <summary>The beginning of the first selected file, to check that it is the right one and readable.</summary>
     private async void SelectionMoved()
     {
-        var path = Files.SelectedRows.FirstOrDefault()?.Path;
+        var path = Files.Table.SelectedRows.FirstOrDefault()?.Path;
         if (path == _previewed) return;
         _previewed = path;
         if (path == null) { Preview.Text = ""; return; }
@@ -187,30 +176,17 @@ public partial class BulkPanel : UserControl, ITabPanel
 
     // ── Output folder ────────────────────────────────────────────
 
-    private void FolderChanged(object sender, TextChangedEventArgs? e) => KeepFolders.IsEnabled = !IsBusy && FolderField.Text.Trim().Length > 0;
-
-    private void BrowseClick(object sender, RoutedEventArgs e)
-    {
-        var start = FolderField.Text.Trim() is { Length: > 0 } typed ? typed : AppConfig.OutputDir;
-        var dialog = new OpenFolderDialog { Title = T("Select Folder"), InitialDirectory = Directory.Exists(start) ? start : "" };
-        if (dialog.ShowDialog(Owner) == true) FolderField.Text = dialog.FolderName;
-    }
+    private void FolderChanged() => KeepFolders.IsEnabled = !IsBusy && Folder.Text.Length > 0;
 
     // ── Correct ──────────────────────────────────────────────────
 
-    private void StopClick(object sender, RoutedEventArgs e)
-    {
-        Stop();
-        StopButton.IsEnabled = false;
-    }
-
-    private async void StartClick(object sender, RoutedEventArgs e)
+    private async void Start()
     {
         if (IsBusy) return;
-        var files = Files.Rows.Select(r => r.Path).ToList();
-        var folder = FolderField.Text.Trim();
+        var files = Files.Table.Rows.Select(r => r.Path).ToList();
         if (files.Count == 0) { Warn(T("No files to process.")); return; }
-        if (folder.Length > 0 && !AppConfig.HasFolder(folder)) { Warn(Loc.Tr("TextConverterPanel", "Output folder does not exist.")); return; }
+        if (!Folder.Ready()) return;
+        var folder = Folder.Text;
 
         bool keep = KeepFolders.IsChecked == true, overwrite = false;
         if (BulkFixer.CountExisting(files, folder, keep) is > 0 and var existing)
@@ -220,23 +196,28 @@ public partial class BulkPanel : UserControl, ITabPanel
             overwrite = answer == false;
         }
 
-        var options = Options.Value;
+        var options = Options.Settings.Value;
         using var work = Begin();
-        Progress.Start(() => Loc.Plain(T("⏳ Processing…")), files.Count, Path.GetFileName(files[0]));
-        Status.Visibility = Visibility.Hidden;
+        _result = null;
+        _progress.Start();
+        Run.StartProgress(files.Count, Path.GetFileName(files[0]));
         Log.Write($"▶ [Bulk Fixer] {files.Count} files");
         IReadOnlyList<BulkFile> results;
         try
         {
-            results = await Task.Run(() => BulkFixer.Run(files, folder, keep, options, overwrite, s => Loc.Tr("FileNexusSuite", s), Progress, work.Token));
+            results = await Task.Run(() => BulkFixer.Run(files, folder, keep, options, overwrite, s => Loc.Tr("FileNexusSuite", s), Run, work.Token, _progress.Finished));
         }
-        finally { End(); }
+        finally
+        {
+            Run.EndProgress();
+            _progress.End();
+            End();
+        }
         Report(results, files.Count, folder);
     }
 
     private void Report(IReadOnlyList<BulkFile> results, int total, string folder)
     {
-        string Reason(BulkFile f) => f.Error ?? Loc.Tr("BulkFixerWorker", "Cannot read file with supported encodings");
         foreach (var f in results)
         {
             var name = Path.GetFileName(f.Source);
@@ -245,16 +226,22 @@ public partial class BulkPanel : UserControl, ITabPanel
                 BulkOutcome.Fixed => $"  → {f.Saved}",
                 BulkOutcome.Damaged => $"  ⚠ {f.Saved} ({f.Encoding}, {f.Damaged:N0} damaged)",
                 BulkOutcome.Skipped => $"  ✗ {name}: skipped ({f.Encoding}, {f.Damaged:N0} damaged)",
-                _ => $"  ✗ {name}: {Reason(f)}",
+                _ => $"  ✗ {name}: {BulkRow.Reason(f)}",
             });
         }
 
         List<BulkFile> Those(BulkOutcome outcome) => [.. results.Where(f => f.Outcome == outcome)];
         var (good, damaged, skipped, failed) = (Those(BulkOutcome.Fixed), Those(BulkOutcome.Damaged), Those(BulkOutcome.Skipped), Those(BulkOutcome.Failed));
         int saved = good.Count + damaged.Count;
-        SetStatus(() => (results.Count < total ? T(Loc.Stopped, saved, total) : Loc.Plain(T("✔  Done — %1 file(s) processed", saved)))
-            + (skipped.Count > 0 ? $"  {T("Skipped")} ×{skipped.Count}" : "")
-            + (failed.Count > 0 ? $"  {T("Done (with errors)")} ×{failed.Count}" : ""));
+        _result = () => (results.Count < total ? T(Loc.Stopped, $"{saved:N0}", $"{total:N0}") : Loc.Plain(T("✔  Done — %1 file(s) processed", $"{saved:N0}")),
+            string.Join("  ·  ", new[] { (damaged.Count, Loc.WithDamage), (skipped.Count, "Skipped"), (failed.Count, Loc.NotDone) }
+                .Where(x => x.Item1 > 0).Select(x => $"{T(x.Item2)} {x.Item1:N0}")));
+        Run.Mark = saved == 0 ? "bad" : saved < total || damaged.Count > 0 ? "caution" : "good";
+        Run.Results = [.. good.Concat(damaged).Select(f => f.Saved!)];
+        // reports about damaged files count as well
+        string[] written = [.. results.Select(f => f.Saved ?? f.Report).OfType<string>()];
+        if (written.Length > 0) Run.Shown = written.Length == 1 ? written[0] : folder.Length > 0 ? folder : Path.GetDirectoryName(written[0])!;
+        ShowState();
 
         if (damaged.Count + skipped.Count + failed.Count > 0)
         {
@@ -267,10 +254,8 @@ public partial class BulkPanel : UserControl, ITabPanel
             }
             Add("Processed with warnings: %1 (encoding report generated)", damaged, f => $"  (� × {f.Damaged:N0})");
             Add("Skipped: %1 (review in Text Fixer recommended)", skipped, f => $"  (� × {f.Damaged:N0})");
-            Add("Failed: %1 (check debug log)", failed, f => ": " + Reason(f));
+            Add("Failed: %1 (check debug log)", failed, f => ": " + BulkRow.Reason(f));
             MessageDialog.Show(Owner, "warn", T("Correction Complete"), string.Join("\n\n", parts));
         }
-        var target = folder.Length > 0 ? folder : Path.GetDirectoryName(results.Select(f => f.Saved ?? f.Report).FirstOrDefault(p => p != null));
-        if (saved + skipped.Count > 0 && Directory.Exists(target)) ShownFolder.Open(target);
     }
 }

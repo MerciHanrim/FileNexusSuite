@@ -8,22 +8,22 @@
         <Setter.Value>
           <ControlTemplate TargetType="RepeatButton">
             <Border Background="Transparent">
-              <Path x:Name="Arrow" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Fill="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Path x:Name="Arrow" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{DynamicResource Muted}" StrokeThickness="1.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource Accent}"/></Trigger>
-              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource Disabled}"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource Accent}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Arrow" Property="Stroke" Value="{DynamicResource Disabled}"/></Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
         </Setter.Value>
       </Setter>
     </Style>
-    <Geometry x:Key="UpArrow">M0,5 L4,0 L8,5 Z</Geometry>
-    <Geometry x:Key="DownArrow">M0,0 L8,0 L4,5 Z</Geometry>
+    <Geometry x:Key="UpArrow">M0,3.5 L3.5,0 L7,3.5</Geometry>
+    <Geometry x:Key="DownArrow">M0,0 L3.5,3.5 L7,0</Geometry>
   </UserControl.Resources>
   <Grid>
     <TextBox x:Name="Field" Style="{StaticResource Field}" Height="28" MaxLength="4" InputMethod.IsInputMethodEnabled="False"
-             PreviewTextInput="DigitsOnly" DataObject.Pasting="Pasting" PreviewKeyDown="FieldKeyDown" LostKeyboardFocus="FieldLeft" PreviewMouseWheel="Wheel"/>
+             PreviewTextInput="DigitsOnly" DataObject.Pasting="Pasting" PreviewKeyDown="FieldKeyDown" LostKeyboardFocus="FieldLeft" TextChanged="Typed" PreviewMouseWheel="Wheel"/>
     <UniformGrid Columns="1" Width="20" Margin="0,3,3,3" HorizontalAlignment="Right">
       <RepeatButton Style="{StaticResource Step}" Tag="{StaticResource UpArrow}" Click="UpClick"/>
       <RepeatButton Style="{StaticResource Step}" Tag="{StaticResource DownArrow}" Click="DownClick"/>

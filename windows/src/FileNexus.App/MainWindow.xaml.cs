@@ -19,45 +19,78 @@ public partial class MainWindow : Window
         InitializeComponent();
         _panels = [(Merger, "Text Merger", "text_merger"), (Converter, "Text Converter", "text_converter"), (Tags, "Tag Editor", "tag_editor"),
             (Batch, "Batch Renamer", "batch"), (Fixer, "Text Fixer", "text_fixer"), (Bulk, "Bulk Fixer", "bulk_fixer")];
-        VersionText.Text = "v" + App.Version;
-        CopyrightText.Text = App.Copyright;
+        VersionText.Text = $"v{App.Version} · {App.Copyright}";
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
+        RestorePlace();
         Log.Written += AddToLog;
-        SourceInitialized += (_, _) => Themes.PaintTitleBar(this);
+        StartFrame();
+        StartTray();
         Loc.Changed += Retranslate;
         Retranslate();
         foreach (var p in _panels) p.Panel.LoadSettings(AppConfig.Section(p.Section));
+        SetNarrow(AppConfig.Get(AppConfig.Section("window"), "narrow_menu", false));
         BindShortcuts();
         Log.Write(T("✅ File Nexus Suite started — select a tab to begin"));
     }
 
     private static string T(string source) => Loc.Tr("AppSuite", source);
 
+    /// <summary>What a function does, in one line.</summary>
+    public static string About(string function) => Loc.Tr("FileNexusSuite", function switch
+    {
+        "Text Merger" => "Merge multiple files into a single text",
+        "Text Converter" => "Convert between TXT and EPUB formats",
+        "Text Fixer" => "Fix line breaks in a single TXT file",
+        "Bulk Fixer" => "Fix line breaks across multiple TXT files",
+        "Tag Editor" => "Batch add or remove [tags] from filenames",
+        _ => "Rename folders and files in bulk with rules",
+    });
+
     private void Retranslate()
     {
         App.ApplyLanguageTo(this);
-        Subtitle.Text = T("Integrated File Tool");
-        HelpButton.ToolTip = T("Help");
-        SettingsButton.ToolTip = T("Settings");
-        AutomationProperties.SetName(HelpButton, T("Help"));
-        AutomationProperties.SetName(SettingsButton, T("Settings"));
+        static string W(string source) => Loc.Tr("Window", source);
+        Nav.SetGroup(MergerTab, W(Loc.GroupContents));
+        Nav.SetGroup(TagsTab, W(Loc.GroupNames));
+        foreach (TabItem tab in Tabs.Items) Nav.SetAbout(tab, About((string)tab.Header));
+        HelpButton.Content = T("Help");
+        SettingsButton.Content = T("Settings");
+        LogToggle.Content = LogTitle.Text = T("Debug Log");
         LogClear.Content = T("Clear");
-        LabelLogToggle();
+        MenuButton.ToolTip = W(Loc.MenuSize);
+        AutomationProperties.SetName(MenuButton, W(Loc.MenuSize));
+        AutomationProperties.SetName(MinButton, W(Loc.MinimizeWindow));
+        AutomationProperties.SetName(CloseButton, W(Loc.CloseWindow));
+        NameTray();
+        FitState();
+        SetNarrow(Nav.GetNarrow(this));
         foreach (var p in _panels) p.Panel.Retranslate();
     }
+
+    /// <summary>The functions that can go on with files another one has made, for a menu.</summary>
+    public IEnumerable<(string Name, string Icon, bool Enabled, Action Go)> NextSteps(RunBar own, string[] files) =>
+        from tab in Tabs.Items.Cast<TabItem>()
+        let panel = (ITabPanel)tab.Content
+        where panel.Bar != own && panel.Wants(files)
+        select ((string)tab.Header, FileNexus.App.Icon.GetKind(tab), !panel.IsBusy, (Action)(() =>
+        {
+            Tabs.SelectedItem = tab;
+            panel.Take(files);
+        }));
 
     private void BindShortcuts()
     {
         CommandBindings.Clear();
         InputBindings.Clear();
         var keys = AppConfig.Shortcuts;
+        TabItem[] tabs = [MergerTab, ConverterTab, TagsTab, BatchTab, FixerTab, BulkTab];   // the order of the shortcuts, as in v1.x
         for (int i = 0; i < keys.Length; i++)
         {
             if (Shortcut.Parse(keys[i]) is not { } shortcut) continue;
-            var index = i;
+            var tab = tabs[i];
             var command = new RoutedCommand();
-            CommandBindings.Add(new CommandBinding(command, (_, _) => Tabs.SelectedIndex = index));
+            CommandBindings.Add(new CommandBinding(command, (_, _) => Tabs.SelectedItem = tab));
             InputBindings.Add(KeyButton.Binding(shortcut, command));
         }
     }
@@ -66,6 +99,7 @@ public partial class MainWindow : Window
     {
         new SettingsWindow { Owner = this }.ShowDialog();
         BindShortcuts();
+        FitTray();
         SaveSettings();
     }
 
@@ -98,18 +132,19 @@ public partial class MainWindow : Window
         });
     }
 
-    private void LabelLogToggle() => LogToggle.Content = T("Debug Log") + (LogBox.Visibility == Visibility.Visible ? "  ▲" : "  ▼");
     private void ClearLog(object sender, RoutedEventArgs e) => LogBox.Clear();
 
-    private void ToggleLog(object sender, RoutedEventArgs e)
-    {
-        LogBox.Visibility = LogClear.Visibility = LogBox.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-        LabelLogToggle();
-    }
+    private void ToggleLog(object sender, RoutedEventArgs e) =>
+        LogArea.Visibility = LogArea.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
 
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
+        if (HideInTray())
+        {
+            e.Cancel = true;
+            return;
+        }
         var busy = _panels.Where(p => p.Panel.IsBusy).Select(p => "▸ " + p.Name).ToList();
         if (busy.Count > 0)
         {
@@ -129,6 +164,8 @@ public partial class MainWindow : Window
         foreach (var p in _panels) p.Panel.SaveSettings(AppConfig.Section(p.Section));
         AppConfig.Set("theme", Themes.Current);
         AppConfig.Set("language", Loc.Language);
+        AppConfig.Section("window")["narrow_menu"] = Nav.GetNarrow(this);
+        SavePlace();
         AppConfig.Save();
     }
 }

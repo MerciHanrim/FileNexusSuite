@@ -11,7 +11,7 @@ public static class FileDrop
     public static void SetIsOver(DependencyObject o, bool value) => o.SetValue(IsOverProperty, value);
 
     /// <param name="accepts">Whether something in this list can be added right now.</param>
-    public static void Attach(Control panel, Button zone, Func<string[], bool> accepts, Action<string[]> dropped)
+    public static void Attach(Control panel, UIElement zone, Func<string[], bool> accepts, Action<string[]> dropped)
     {
         static string[]? Paths(DragEventArgs e) => e.Data.GetDataPresent(DataFormats.FileDrop) ? e.Data.GetData(DataFormats.FileDrop) as string[] : null;
         panel.AllowDrop = true;

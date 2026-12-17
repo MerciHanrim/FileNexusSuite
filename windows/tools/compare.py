@@ -26,6 +26,20 @@ for f in os.listdir(SRC):
 shutil.copytree(os.path.join(SRC, "translations"), os.path.join(app, "translations"))
 sys.path.insert(0, app)
 os.chdir(app)
+# v2 joins lines in its own way (README, "Joining lines"); v1 gets the same rule here, so that everything else can be compared
+JOIN = """
+def _v2_join(prev, nxt):
+    prev, nxt = prev.rstrip(), nxt.lstrip()
+    wide = lambda c: "\\u3001" <= c <= "\\u30ff" or "\\u3400" <= c <= "\\u9fff" or "\\uf900" <= c <= "\\ufaff" or "\\uff01" <= c <= "\\uff9f"
+    a, b = prev[-1], nxt[0]
+    return prev + ("" if wide(a) and (wide(b) or b in "“”‘’…—") or a in "“”‘’…—" and wide(b) else " ") + nxt
+"""
+with open("FileNexusSuite.py", encoding="utf-8", newline="") as f: code = f.read()
+for old in ("= prev + nxt.lstrip()", "= prev.rstrip() + ' ' + nxt.lstrip()"):
+    assert code.count(old) == 1, old
+    code = code.replace(old, "= _v2_join(prev, nxt)")
+code = code.replace("class TextFixerWorker(", JOIN + "\n\nclass TextFixerWorker(", 1)
+with open("FileNexusSuite.py", "w", encoding="utf-8", newline="") as f: f.write(code)
 import FileNexusSuite as v1  # noqa: E402
 import fns_utils as v1u      # noqa: E402
 
@@ -259,7 +273,8 @@ def bulk():
 def epub():
     r = Report("EPUB to text")
     h2t = v1._h2t  # v2 leaves out the invisible <title>
-    v1._h2t = lambda html, titles=True: h2t(re.sub(r"<head\b[^>]*>[\s\S]*?</head>", "", html, count=1, flags=re.I), titles)
+    # and the spaces in empty lines
+    v1._h2t = lambda html, titles=True: re.sub(r"(?<=\n) +(?=\r?\n)", "", h2t(re.sub(r"<head\b[^>]*>[\s\S]*?</head>", "", html, count=1, flags=re.I), titles))
     d = os.path.join(SRC, "test")
     samples = sorted(x for x in os.listdir(d) if x.endswith(".epub")) if os.path.isdir(d) else []
     if not samples: print("     skipped: the sample files are not in this repository")

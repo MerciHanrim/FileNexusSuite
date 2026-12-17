@@ -13,6 +13,8 @@ public partial class NumberBox : UserControl
 
     public NumberBox() => InitializeComponent();
 
+    public event Action? Changed;
+
     public int Minimum { get; set; }
     public int Maximum { get; set; } = 9999;
     public string Caption { set => AutomationProperties.SetName(Field, value); }
@@ -27,6 +29,7 @@ public partial class NumberBox : UserControl
         }
     }
 
+    private void Typed(object sender, TextChangedEventArgs e) => Changed?.Invoke();
     private void UpClick(object sender, RoutedEventArgs e) => Value++;
     private void DownClick(object sender, RoutedEventArgs e) => Value--;
     private void FieldLeft(object sender, KeyboardFocusChangedEventArgs e) => Value = Value;   // shows the number really used

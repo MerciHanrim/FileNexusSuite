@@ -19,24 +19,24 @@
    <translation>&lt;b&gt;调整顺序&lt;/b&gt; — 在列表中拖动或使用&lt;code&gt;[上移]&lt;/code&gt;/&lt;code&gt;[下移]&lt;/code&gt;设置合并顺序。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set encoding&lt;/b&gt; — Select the &lt;b&gt;read encoding&lt;/b&gt; for each file via the combo box, and choose the &lt;b&gt;save encoding&lt;/b&gt; in the 'Save Settings' panel.</source>
-   <translation>&lt;b&gt;设置编码&lt;/b&gt; — 从每个文件右侧的下拉框中选择&lt;b&gt;读取编码&lt;/b&gt;，在右侧「保存设置」面板中选择&lt;b&gt;保存编码&lt;/b&gt;。</translation>
+   <source>&lt;b&gt;Set encoding&lt;/b&gt; — The encoding of each file is detected automatically and shown in the list. Choose the encoding of the result under &lt;b&gt;Encoding&lt;/b&gt; on the right.</source>
+   <translation>&lt;b&gt;设置编码&lt;/b&gt; — 每个文件的编码会自动检测并显示在列表中。请在右侧的&lt;b&gt;编码&lt;/b&gt;中选择结果文件的编码。</translation>
   </message>
   <message>
    <source>&lt;b&gt;File separator&lt;/b&gt; (optional) — Enable 'Insert File Separator' to automatically insert a divider line with the filename between each file.</source>
    <translation>&lt;b&gt;文件分隔线&lt;/b&gt;（可选）— 勾选「插入文件分隔线」后，合并时会在每个文件之间自动插入含文件名的分隔线。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set save path&lt;/b&gt; (optional) — Click &lt;code&gt;[Select Path]&lt;/code&gt; to pre-select a save location. If not set, a save dialog will appear when you run the merge.</source>
-   <translation>&lt;b&gt;指定保存路径&lt;/b&gt;（可选）— 点击&lt;code&gt;[选择路径]&lt;/code&gt;预先设置保存位置，执行时自动保存。未设置则在执行时弹出保存对话框。</translation>
+   <source>&lt;b&gt;Save to&lt;/b&gt; (optional) — The folder chosen here is the one the save dialog opens with. Without one, it opens with the default output folder.</source>
+   <translation>&lt;b&gt;保存位置&lt;/b&gt;（可选）— 保存对话框会先打开此处选择的文件夹。未选择时打开默认输出文件夹。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge. The completion message shows a per-file encoding summary.</source>
-   <translation>&lt;b&gt;&lt;code&gt;[合并并保存]&lt;/code&gt;&lt;/b&gt; — 点击执行合并。完成消息中可查看各文件的编码摘要。</translation>
+   <source>&lt;b&gt;&lt;code&gt;[Merge &amp; Save]&lt;/code&gt;&lt;/b&gt; — Click to merge and choose a file name. Afterwards &lt;code&gt;[Open in Explorer]&lt;/code&gt; shows the new file, and &lt;code&gt;[Undo]&lt;/code&gt; moves it to the recycle bin.</source>
+   <translation>&lt;b&gt;&lt;code&gt;[合并并保存]&lt;/code&gt;&lt;/b&gt; — 点击后合并并指定文件名。完成后可用&lt;code&gt;[在资源管理器中打开]&lt;/code&gt;查看新文件，用&lt;code&gt;[撤销]&lt;/code&gt;将其移到回收站。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The encoding is detected automatically when files are added. If the text looks garbled, select it manually.</source>
-   <translation>&lt;b&gt;编码自动检测&lt;/b&gt; — 添加文件时会自动检测编码。如果出现乱码，请从下拉框手动选择。</translation>
+   <source>&lt;b&gt;Auto encoding detection&lt;/b&gt; — The percentage beside the encoding says how sure the detection is. If it is low, check that part of the result.</source>
+   <translation>&lt;b&gt;编码自动检测&lt;/b&gt; — 编码旁边的数字是检测的可信度。如果较低，请检查结果中的相应部分。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save encoding guide&lt;/b&gt; — UTF-8: general use / UTF-8-BOM: prevents garbled text in Excel / EUC-KR·CP949: legacy Korean apps / UTF-16: special use / &lt;b&gt;Shift-JIS·GBK·Big5&lt;/b&gt;: Japanese / Chinese (Simplified·Traditional) legacy systems</source>
@@ -47,8 +47,8 @@
    <translation>&lt;b&gt;分隔线格式&lt;/b&gt; — 启用后，每个文件前插入 &lt;code&gt;───── ▶ 文件名.txt ──────&lt;/code&gt; 格式的行。</translation>
   </message>
   <message>
-   <source>If a file fails to read, it is skipped and the rest are merged normally. Errors are shown in the completion message.</source>
-   <translation>读取文件时若出现错误，仅跳过该文件，其余文件正常合并。错误内容显示在完成消息中。</translation>
+   <source>If a file cannot be read, merging stops and nothing is saved. The message names the file, so that you can take it off the list.</source>
+   <translation>如果有文件无法读取，合并会停止，不会保存任何内容。请从列表中移除消息中显示的文件后重试。</translation>
   </message>
   <message>
    <source>&lt;code&gt;[Undo]&lt;/code&gt; moves the merged file to the Recycle Bin. &lt;b&gt;Original files are never modified.&lt;/b&gt;</source>
@@ -67,20 +67,20 @@
    <translation>将TXT文件转换为EPUB电子书，或从EPUB中提取文本。添加多个文件后将按顺序自动批量转换。</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top first.</source>
-   <translation>请先选择顶部的&lt;b&gt;[TXT → EPUB]&lt;/b&gt;或&lt;b&gt;[EPUB → TXT]&lt;/b&gt;选项卡。</translation>
+   <source>Select &lt;b&gt;[TXT → EPUB]&lt;/b&gt; or &lt;b&gt;[EPUB → TXT]&lt;/b&gt; at the top right first.</source>
+   <translation>请先选择右上方的&lt;b&gt;[TXT → EPUB]&lt;/b&gt;或&lt;b&gt;[EPUB → TXT]&lt;/b&gt;。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files&lt;/b&gt; — Click &lt;code&gt;[Add Files]&lt;/code&gt; or drag and drop.</source>
    <translation>&lt;b&gt;添加文件&lt;/b&gt; — 点击&lt;code&gt;[添加文件]&lt;/code&gt;或拖放。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; in the 'Book Info' panel and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;.</source>
-   <translation>&lt;b&gt;TXT → EPUB 设置&lt;/b&gt; — 在右侧「书籍信息」面板中输入&lt;b&gt;书名、作者、语言&lt;/b&gt;，并选择&lt;b&gt;章节分割方式&lt;/b&gt;。</translation>
+   <source>&lt;b&gt;TXT → EPUB settings&lt;/b&gt; — Enter &lt;b&gt;title, author, and language&lt;/b&gt; under 'Book Info' and choose a &lt;b&gt;chapter splitting method&lt;/b&gt;. For a &lt;b&gt;cover&lt;/b&gt;, choose an image (JPG, PNG, GIF) or drop it onto the window. All files in the list get the same one.</source>
+   <translation>&lt;b&gt;TXT → EPUB 设置&lt;/b&gt; — 在“书籍信息”中输入&lt;b&gt;书名、作者和语言&lt;/b&gt;，并选择&lt;b&gt;章节分割方式&lt;/b&gt;。如需&lt;b&gt;封面&lt;/b&gt;，请选择图片（JPG、PNG、GIF）或将其拖入窗口。列表中的所有文件使用同一封面。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Configure chapter separator, title inclusion, blank line cleanup, and save encoding in the 'Conversion Options' panel.</source>
-   <translation>&lt;b&gt;EPUB → TXT 设置&lt;/b&gt; — 在右侧「转换选项」面板中设置章节分隔线插入、章节标题包含、连续空行整理及保存编码。</translation>
+   <source>&lt;b&gt;EPUB → TXT settings&lt;/b&gt; — Set the chapter separator, chapter titles, blank line cleanup, and the encoding on the right. &lt;b&gt;Save images too&lt;/b&gt; puts the images of the book in a folder next to the text, such as &lt;code&gt;book_images&lt;/code&gt;.</source>
+   <translation>&lt;b&gt;EPUB → TXT 设置&lt;/b&gt; — 在右侧设置章节分隔线、章节标题、空行整理和编码。开启&lt;b&gt;同时保存图片&lt;/b&gt;后，书中的图片会保存到文本旁边的&lt;code&gt;书名_images&lt;/code&gt;文件夹中。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Output folder&lt;/b&gt; (optional) — The default output folder is set in ⚙ Settings (default: &lt;code&gt;Output/&lt;/code&gt;). The folder opens automatically after saving.</source>
@@ -127,28 +127,28 @@
    <translation>批量添加或删除文件名中的&lt;code&gt;[临时]&lt;/code&gt;、&lt;code&gt;[最终]&lt;/code&gt;等括号标签，同时一次性整理多余的前导0。</translation>
   </message>
   <message>
-   <source>Choose &lt;b&gt;[Remove Tags]&lt;/b&gt;, &lt;b&gt;[Add Tags]&lt;/b&gt;, or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; from the top tab first.</source>
-   <translation>请根据操作类型从顶部选项卡选择&lt;b&gt;[删除标签]&lt;/b&gt;/&lt;b&gt;[添加标签]&lt;/b&gt;/&lt;b&gt;[删除前导零]&lt;/b&gt;。</translation>
+   <source>First choose &lt;b&gt;[Remove Tag]&lt;/b&gt;, &lt;b&gt;[Add Tag]&lt;/b&gt; or &lt;b&gt;[Remove Leading Zeros]&lt;/b&gt; at the top.</source>
+   <translation>请先在顶部选择&lt;b&gt;[删除标签]&lt;/b&gt;、&lt;b&gt;[添加标签]&lt;/b&gt;或&lt;b&gt;[删除前导零]&lt;/b&gt;。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Add files or folders&lt;/b&gt; — Use &lt;code&gt;[Add Files]&lt;/code&gt; / &lt;code&gt;[Add Folder]&lt;/code&gt; or drag and drop. Adding a folder reads files recursively based on the 'Include subfolders' option.</source>
    <translation>&lt;b&gt;添加文件或文件夹&lt;/b&gt; — 使用&lt;code&gt;[添加文件]&lt;/code&gt;/&lt;code&gt;[添加文件夹]&lt;/code&gt;或拖放添加目标。添加文件夹时，根据「包含子文件夹」选项递归读取文件。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Filter settings&lt;/b&gt; — Specify target extensions in the 'Filter' panel (comma-separated). Enable 'All extensions' to process all files regardless of type.</source>
-   <translation>&lt;b&gt;筛选器设置&lt;/b&gt; — 在左下角「筛选器设置」面板中指定目标扩展名（逗号分隔）。勾选「所有扩展名」则不限类型处理所有文件。</translation>
+   <source>&lt;b&gt;Files to add&lt;/b&gt; — Choose all files or only certain extensions (comma-separated), and whether subfolders are included. This applies to files added from then on.</source>
+   <translation>&lt;b&gt;要添加的文件&lt;/b&gt; — 选择所有文件或仅特定扩展名（逗号分隔），以及是否包含子文件夹。从之后添加的文件开始生效。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Configure options&lt;/b&gt; — Set mode-specific options in the right panel.</source>
-   <translation>&lt;b&gt;选项设置&lt;/b&gt; — 在右侧面板中设置各模式的选项。</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — The options at the right belong to the task chosen at the top.</source>
+   <translation>&lt;b&gt;选项设置&lt;/b&gt; — 在右侧设置顶部所选操作的选项。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to see the 'Before → After' table. &lt;b&gt;Always verify before applying.&lt;/b&gt;</source>
-   <translation>&lt;b&gt;预览确认&lt;/b&gt; — 点击&lt;code&gt;[预览]&lt;/code&gt;查看「原文件名 → 修改后文件名」的对照表。&lt;b&gt;请务必确认后再应用。&lt;/b&gt;</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear next to the present names right away and follow every change of the options. Files that cannot be renamed show the reason in red and are skipped.</source>
+   <translation>&lt;b&gt;确认新名称&lt;/b&gt; — 新名称会立即显示在当前名称旁边，并随选项一起变化。无法重命名的文件会以红色显示原因并被跳过。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Apply&lt;/b&gt; — Click &lt;code&gt;[Apply]&lt;/code&gt; if the results look correct.</source>
-   <translation>&lt;b&gt;应用&lt;/b&gt; — 结果正确后点击&lt;code&gt;[应用]&lt;/code&gt;。</translation>
+   <source>&lt;b&gt;Apply&lt;/b&gt; — Click the button at the bottom right if the new names look correct.</source>
+   <translation>&lt;b&gt;应用&lt;/b&gt; — 新名称正确时，点击右下角的按钮。</translation>
   </message>
   <message>
    <source>Remove Tags</source>
@@ -199,8 +199,8 @@
    <translation>2024-01-01 日记.txt  ← 受保护，无变化</translation>
   </message>
   <message>
-   <source>&lt;b&gt;File renaming can be undone once with [Undo] immediately after applying.&lt;/b&gt; However, the undo data is lost if you run another task or close the window. Always verify with &lt;code&gt;[Preview]&lt;/code&gt; before clicking &lt;code&gt;[Apply]&lt;/code&gt;.</source>
-   <translation>&lt;b&gt;文件名修改后可立即使用[撤销]恢复一次。&lt;/b&gt;但执行新任务或关闭窗口后恢复数据将丢失。请务必先通过&lt;code&gt;[预览]&lt;/code&gt;确认后再点击&lt;code&gt;[应用]&lt;/code&gt;。</translation>
+   <source>&lt;b&gt;The last renaming can be undone with [Undo].&lt;/b&gt; This is no longer possible after another renaming or after closing the window. Check the new names in the list before you apply them.</source>
+   <translation>&lt;b&gt;最近一次重命名可通过[撤销]恢复。&lt;/b&gt;再次重命名或关闭窗口后将无法恢复。应用前请在列表中确认新名称。</translation>
   </message>
   <message>
    <source>Batch Renamer</source>
@@ -215,20 +215,20 @@
    <translation>使用基于模式的规则批量重命名子文件夹或文件。支持自动识别编号的「智能提取」和手动指定编号的「顺序编号」两种方式。</translation>
   </message>
   <message>
-   <source>Select &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; from the top tab first.</source>
-   <translation>请先从顶部选项卡选择&lt;b&gt;[重命名文件夹]&lt;/b&gt;或&lt;b&gt;[重命名文件]&lt;/b&gt;。</translation>
+   <source>First choose &lt;b&gt;[Rename Folders]&lt;/b&gt; or &lt;b&gt;[Rename Files]&lt;/b&gt; at the top.</source>
+   <translation>请先在顶部选择&lt;b&gt;[重命名文件夹]&lt;/b&gt;或&lt;b&gt;[重命名文件]&lt;/b&gt;。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Select target folder&lt;/b&gt; — Use &lt;code&gt;[Select Folder]&lt;/code&gt; or drag and drop to specify the &lt;b&gt;parent folder&lt;/b&gt;. The folder itself is not changed — only its &lt;b&gt;contents&lt;/b&gt; are renamed.</source>
    <translation>&lt;b&gt;指定目标文件夹&lt;/b&gt; — 使用&lt;code&gt;[选择文件夹]&lt;/code&gt;或拖放指定&lt;b&gt;上级文件夹&lt;/b&gt;。指定的文件夹本身不会改变，只有&lt;b&gt;其内部的下级项目&lt;/b&gt;才会被重命名。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Select method&lt;/b&gt; — Choose 'Smart Extract' or 'Sequential Number' in the right panel.</source>
-   <translation>&lt;b&gt;选择方式&lt;/b&gt; — 在右侧面板选择「智能提取」或「顺序编号」。</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — For folders, choose 'Smart Extract' or 'Sequential' at the right. For files, set the prefix, the numbers and which files are included. Files are numbered in the order of their names, and hidden files (.*) are left out.</source>
+   <translation>&lt;b&gt;选项设置&lt;/b&gt; — 文件夹：在右侧选择「智能提取」或「顺序编号」。文件：设置前缀、编号和目标文件。文件按名称顺序编号，隐藏文件（.*）除外。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Preview&lt;/b&gt; — Click &lt;code&gt;[Preview]&lt;/code&gt; to review changes. Conflicts are highlighted in the table.</source>
-   <translation>&lt;b&gt;预览确认&lt;/b&gt; — 点击&lt;code&gt;[预览]&lt;/code&gt;查看修改结果。名称冲突时表格中会显示警告。</translation>
+   <source>&lt;b&gt;Check the new names&lt;/b&gt; — They appear in the list right away and follow every change of the options. While a name is not possible, the reason is shown in red and nothing can be renamed.</source>
+   <translation>&lt;b&gt;确认新名称&lt;/b&gt; — 新名称会立即显示在列表中，并随选项一起变化。若有不可用的名称，会以红色显示原因，解决之前无法执行。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Rename&lt;/b&gt; — Click &lt;code&gt;[Rename]&lt;/code&gt;. You can undo once with &lt;code&gt;[Undo]&lt;/code&gt; immediately after.</source>
@@ -283,24 +283,24 @@
    <translation>从PDF或EPUB提取的文本常因页面宽度出现强制换行。Text Fixer可智能还原段落结构。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the drop zone, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
-   <translation>&lt;b&gt;文本输入方法&lt;/b&gt; — 将.txt文件拖到放置区，使用&lt;code&gt;[打开文件]&lt;/code&gt;，或直接在左侧「原始文本」区域粘贴。</translation>
+   <source>&lt;b&gt;Input methods&lt;/b&gt; — Drag a .txt file onto the window, use &lt;code&gt;[Open File]&lt;/code&gt;, or paste text directly into the left 'Original Text' pane.</source>
+   <translation>&lt;b&gt;文本输入方法&lt;/b&gt; — 将.txt文件拖到窗口中，使用&lt;code&gt;[打开文件]&lt;/code&gt;，或直接在左侧「原始文本」区域粘贴。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Load text&lt;/b&gt; — Open a file or paste text into the left pane.</source>
    <translation>&lt;b&gt;输入文本&lt;/b&gt; — 打开文件或将文本粘贴到左侧区域。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Choose options&lt;/b&gt; — Combine the four options as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases.</source>
-   <translation>&lt;b&gt;选择选项&lt;/b&gt; — 根据需要组合四个选项。大多数情况下先从&lt;b&gt;① + ④&lt;/b&gt;开始尝试。</translation>
+   <source>&lt;b&gt;Choose options&lt;/b&gt; — Turn the four options above the text on or off as needed. Start with &lt;b&gt;① + ④&lt;/b&gt; for most cases. A preset sets all of them at once.</source>
+   <translation>&lt;b&gt;选择选项&lt;/b&gt; — 根据需要开启或关闭文本上方的四个选项。大多数情况下先从&lt;b&gt;① + ④&lt;/b&gt;开始尝试。选择预设可一次设置全部选项。</translation>
   </message>
   <message>
    <source>&lt;b&gt;&lt;code&gt;[Fix]&lt;/code&gt;&lt;/b&gt; — Compare the left (original) and right (result) panes side by side.</source>
    <translation>&lt;b&gt;&lt;code&gt;[执行修复]&lt;/code&gt;&lt;/b&gt; — 左侧（原始）与右侧（结果）并排比较，确认修复效果。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save ▼]&lt;/code&gt; if satisfied. If not, use &lt;code&gt;[Undo]&lt;/code&gt; to restore the original and retry with different options.</source>
-   <translation>&lt;b&gt;保存&lt;/b&gt; — 满意后点击&lt;code&gt;[保存 ▼]&lt;/code&gt;。不满意则使用&lt;code&gt;[撤销]&lt;/code&gt;还原，更换选项后重新尝试。</translation>
+   <source>&lt;b&gt;Save&lt;/b&gt; — Click &lt;code&gt;[Save]&lt;/code&gt; if satisfied. If not, change the options and run &lt;code&gt;[Fix]&lt;/code&gt; again.</source>
+   <translation>&lt;b&gt;保存&lt;/b&gt; — 满意后点击&lt;code&gt;[保存]&lt;/code&gt;。不满意则更换选项后再次点击&lt;code&gt;[执行修复]&lt;/code&gt;。</translation>
   </message>
   <message>
    <source>① Merge Line Breaks (blank-line basis)</source>
@@ -339,16 +339,16 @@
    <translation>&lt;b&gt;推荐组合&lt;/b&gt; — PDF/EPUB文本修复：&lt;b&gt;① + ④&lt;/b&gt; / 对话为主的文本：&lt;b&gt;① + ③&lt;/b&gt; / OCR结果·长段落整理：&lt;b&gt;① + ② + ④&lt;/b&gt;</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;b&gt;Save as [Fixed] beside original&lt;/b&gt;: keeps original, saves corrected version as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; / &lt;b&gt;Save As&lt;/b&gt;: choose location and name / &lt;b&gt;Undo&lt;/b&gt;: restores the pre-fix text in the left pane (available once after running Fix)</source>
-   <translation>&lt;b&gt;保存方式&lt;/b&gt; — &lt;b&gt;在原位置以[Fixed]标签保存&lt;/b&gt;：保留原文件，修复版另存为&lt;code&gt;[Fixed]文件名.txt&lt;/code&gt; / &lt;b&gt;另存为&lt;/b&gt;：手动指定位置和文件名 / &lt;b&gt;撤销&lt;/b&gt;：将修复前的原始文本还原到左侧窗格（执行修复后可使用一次）</translation>
+   <source>&lt;b&gt;Save options&lt;/b&gt; — &lt;code&gt;[Save]&lt;/code&gt; keeps the original and saves the result beside it as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt;. The arrow next to it offers &lt;b&gt;Save As&lt;/b&gt;, for a location and name of your own. &lt;code&gt;[Undo]&lt;/code&gt; brings back the text as it was before fixing.</source>
+   <translation>&lt;b&gt;保存方式&lt;/b&gt; — &lt;code&gt;[保存]&lt;/code&gt;保留原文件，并将结果以&lt;code&gt;[Fixed]文件名.txt&lt;/code&gt;保存在旁边。点击旁边的箭头可选择&lt;b&gt;另存为&lt;/b&gt;，自行指定位置和名称。&lt;code&gt;[撤销]&lt;/code&gt;可恢复校正前的文本。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Yellow lines&lt;/b&gt; = lines merged / &lt;b&gt;Orange lines&lt;/b&gt; = blank lines removed / &lt;b&gt;Green lines&lt;/b&gt; = lines split, blank lines added. The Prev and Next buttons jump between the changes.</source>
-   <translation>&lt;b&gt;黄色行&lt;/b&gt; = 已合并的行 / &lt;b&gt;橙色行&lt;/b&gt; = 已删除的空行 / &lt;b&gt;绿色行&lt;/b&gt; = 已拆分的行和插入的空行。可用上一个、下一个按钮依次查看更改之处。</translation>
+   <source>&lt;b&gt;Yellow&lt;/b&gt; = lines merged / &lt;b&gt;Orange&lt;/b&gt; = blank lines removed / &lt;b&gt;Green&lt;/b&gt; = lines split, blank lines added. The arrows above the result go from change to change.</source>
+   <translation>&lt;b&gt;黄色&lt;/b&gt; = 已合并的行 / &lt;b&gt;橙色&lt;/b&gt; = 已删除的空行 / &lt;b&gt;绿色&lt;/b&gt; = 已拆分的行和插入的空行。可用结果上方的箭头依次查看更改之处。</translation>
   </message>
   <message>
-   <source>The status bar at the bottom shows &lt;b&gt;merge count, blank lines removed, original line count, and final line count&lt;/b&gt;.</source>
-   <translation>底部统计栏显示&lt;b&gt;合并次数、空行删除数、原始行数、最终行数&lt;/b&gt;。</translation>
+   <source>The bar at the bottom shows &lt;b&gt;how many lines were merged and blank lines removed&lt;/b&gt;. The number of lines is above each text.</source>
+   <translation>底部栏显示&lt;b&gt;合并的行数和删除的空行数&lt;/b&gt;。各文本上方显示其行数。</translation>
   </message>
   <message>
    <source>Press &lt;b&gt;Ctrl+F&lt;/b&gt; to search within the source and result text. Enter jumps to the next match, Shift+Enter to the previous.</source>
@@ -359,8 +359,8 @@
    <translation>文件始终以&lt;b&gt;UTF-8&lt;/b&gt;编码保存。如需保留原始编码（如EUC-KR），请另行转换。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD), and the status bar shows a &lt;b&gt;⚠&lt;/b&gt; icon with a 'Partial encoding failure' warning.</source>
-   <translation>&lt;b&gt;部分损坏文件的处理&lt;/b&gt; — 部分字节损坏的文件也可以打开。损坏的字符显示为&lt;code&gt;�&lt;/code&gt;（U+FFFD），状态栏会显示&lt;b&gt;⚠&lt;/b&gt;图标和"部分编码失败"警告。</translation>
+   <source>&lt;b&gt;Partially corrupted files&lt;/b&gt; — Files with damaged bytes can still be opened. Corrupted characters are shown as &lt;code&gt;�&lt;/code&gt; (U+FFFD). A message tells you how many there are, and the number stays next to the file name.</source>
+   <translation>&lt;b&gt;部分损坏文件的处理&lt;/b&gt; — 部分字节损坏的文件也可以打开。损坏的字符显示为&lt;code&gt;�&lt;/code&gt;（U+FFFD）。会有消息提示其数量，文件名旁也会一直显示。</translation>
   </message>
   <message>
    <source>Text Fixer is optimized for &lt;b&gt;detailed inspection of a single file&lt;/b&gt;. Open corrupted files to see exactly where the damage is, edit those spots manually, or decide whether to re-acquire the original.</source>
@@ -387,16 +387,16 @@
    <translation>&lt;b&gt;添加文件&lt;/b&gt; — 使用&lt;code&gt;[添加文件]&lt;/code&gt;或&lt;code&gt;[添加文件夹]&lt;/code&gt;加载TXT文件。也可以将文件夹直接拖放到文件列表中，自动递归收集&lt;code&gt;.txt&lt;/code&gt;文件。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. Use the &lt;b&gt;Preset&lt;/b&gt; dropdown to quickly apply "General document" or "Book / Novel" settings.</source>
-   <translation>&lt;b&gt;设置选项&lt;/b&gt; — 在右侧面板中选择合并模式（自动/韩语/英语）和四个校正选项。使用&lt;b&gt;预设&lt;/b&gt;下拉框选择"一般文档"或"书籍·小说"可一键配置选项。</translation>
+   <source>&lt;b&gt;Set options&lt;/b&gt; — Choose the merge mode (Auto / Korean / English) and correction options in the right panel. &lt;b&gt;Preset&lt;/b&gt; quickly applies the settings for documents or for books.</source>
+   <translation>&lt;b&gt;设置选项&lt;/b&gt; — 在右侧面板中选择合并模式（自动/韩语/英语）和四个校正选项。使用&lt;b&gt;预设&lt;/b&gt;选择"一般文档"或"书籍·小说"可一键配置选项。</translation>
   </message>
   <message>
    <source>&lt;b&gt;Save settings&lt;/b&gt; — Specify an output folder, or leave it empty to save as &lt;code&gt;[Fixed]filename.txt&lt;/code&gt; beside each original file. Enable &lt;b&gt;Preserve folder structure&lt;/b&gt; to recreate the original subfolder hierarchy inside the output folder.</source>
    <translation>&lt;b&gt;保存设置&lt;/b&gt; — 指定输出文件夹，或留空则以&lt;code&gt;[Fixed]文件名.txt&lt;/code&gt;保存在原文件旁边。勾选&lt;b&gt;保留文件夹结构&lt;/b&gt;可在输出文件夹中重现原始子文件夹层级。</translation>
   </message>
   <message>
-   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — Progress is shown during processing; a summary of successes and failures is displayed on completion.</source>
-   <translation>&lt;b&gt;点击&lt;code&gt;[开始批量修复]&lt;/code&gt;&lt;/b&gt; — 处理期间显示进度，完成后通知成功和失败文件数。</translation>
+   <source>&lt;b&gt;Click &lt;code&gt;[Start Bulk Fix]&lt;/code&gt;&lt;/b&gt; — The bar at the bottom shows the overall progress, and the Status column shows how each file turned out. The same button stops the work.</source>
+   <translation>&lt;b&gt;点击 &lt;code&gt;[开始批量修复]&lt;/code&gt;&lt;/b&gt; — 底部的进度条显示总进度，列表的状态列显示每个文件的结果。使用同一按钮可停止任务。</translation>
   </message>
   <message>
    <source>Click any file in the list to preview the corrected result in the preview panel on the right.</source>
@@ -459,8 +459,8 @@
    <translation>在 Text Fixer 中搜索文本</translation>
   </message>
   <message>
-   <source>⚙ button (top right)</source>
-   <translation>⚙ 按钮(右上角)</translation>
+   <source>⚙ Settings (bottom left)</source>
+   <translation>⚙ 设置(左下角)</translation>
   </message>
   <message>
    <source>Open Settings — change theme, language, and shortcuts</source>

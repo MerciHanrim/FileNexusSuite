@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Glyph = FileNexus.App.Icon;
 
 namespace FileNexus.App;
@@ -19,7 +21,7 @@ public sealed class HelpWindow : Window
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
 
         var pages = new TabControl { Style = (Style)FindResource("SideTabs") };
-        pages.Items.Add(Page("info_line", T("About"), About()));
+        pages.Items.Add(Page("info_line", T("About"), About(i => pages.SelectedIndex = i)));
         foreach (var s in HelpContent.Sections) pages.Items.Add(Page(s.Icon, T(s.Title), Section(s)));
         Content = pages;
     }
@@ -70,11 +72,33 @@ public sealed class HelpWindow : Window
         return Box(Lead(mark, Text(html)), background, null);
     }
 
-    private static StackPanel About() => new()
+    /// <summary>The first page: what the program is, and the way to the page of each function.</summary>
+    private static StackPanel About(Action<int> open)
     {
-        Margin = new Thickness(28, 24, 28, 24),
-        Children = { Text("File Nexus Suite", 18, "Accent", bold: true), Text("v" + App.Version, 12, "Muted"), Text(T(HelpContent.Intro), top: 12), Text(App.Copyright, 12, "Muted", top: 16) },
-    };
+        var picture = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/FileNexusSuite;component/Assets/app.ico")), Width = 52, Height = 52, Margin = new Thickness(0, 0, 16, 0) };
+        RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
+        var page = new StackPanel { Margin = new Thickness(28, 26, 28, 24) };
+        page.Children.Add(Lead(picture, new StackPanel { Children = { Text("File Nexus Suite", 19, bold: true), Text($"v{App.Version} · {App.Copyright}", 12, "Muted", top: 2) } }));
+        page.Children.Add(Text(T(HelpContent.Intro), top: 18));
+        var list = new StackPanel { Margin = new Thickness(0, 18, 0, 0) };
+        for (int i = 0; i < HelpContent.Sections.Length && i < 6; i++)
+        {
+            int number = i + 1;
+            var (name, about) = (T(HelpContent.Sections[i].Title), MainWindow.About(HelpContent.Sections[i].Title));
+            var title = new TextBlock { Text = name, Width = 124, FontWeight = FontWeights.SemiBold };
+            title.SetResourceReference(TextBlock.ForegroundProperty, "Text");
+            var b = new Button { Style = (Style)Application.Current.FindResource("NavButton"), Height = 44, Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { title, new TextBlock { Text = about } } } };
+            System.Windows.Automation.AutomationProperties.SetName(b, $"{name}, {about}");
+            Glyph.SetKind(b, HelpContent.Sections[i].Icon);
+            b.Click += (_, _) => open(number);
+            list.Children.Add(b);
+        }
+        var box = Box(list, "Surface", "Border");
+        (box.Padding, box.Margin) = (new Thickness(6), new Thickness(0, 18, 0, 0));
+        list.Margin = default;
+        page.Children.Add(box);
+        return page;
+    }
 
     private static StackPanel Section(HelpSection s)
     {
