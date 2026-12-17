@@ -109,10 +109,12 @@ dotnet run -c Release --project src/FileNexus.App
 | [`windows/`](./windows) | v2, C#과 WPF로 만든 Windows 네이티브 앱 | 현재 버전 |
 | [`python/`](./python) | v1.1.4, Python과 PySide6 | 개발 종료 |
 
-더 읽을거리: [프로젝트의 시작](./python/docs/STORY.md) · [v2의 변경 기록](./windows/CHANGELOG_KO.md) · [v1의 변경 기록](./python/CHANGELOG_KO.md) · [보안 정책](./SECURITY_KO.md)
+더 읽을거리: [프로젝트의 시작](./docs/STORY_KO.md) · [v2의 변경 기록](./windows/CHANGELOG_KO.md) · [v1의 변경 기록](./python/CHANGELOG_KO.md) · [보안 정책](./SECURITY_KO.md)
 
 ## 라이선스
 
 [MIT 라이선스](./LICENSE). Copyright © 2026 Hanrim
+
+저작권 표시와 라이선스 문구를 남기면 자유롭게 쓰고, 고치고, 나누고, 판매할 수 있습니다. 프로그램은 어떠한 보증도 없이 있는 그대로 제공되며, 사용하면서 생긴 손해를 제작자가 책임지지 않습니다. 법적 효력은 영문 라이선스를 기준으로 합니다.
 
 앱은 .NET, AvalonEdit, PdfPig, UTF.Unknown으로, 설치판은 Inno Setup으로 만들었습니다. 각각의 라이선스는 [제3자 고지](./windows/THIRD-PARTY-NOTICES.md)와 앱의 **설정 → 라이선스**에 있습니다.

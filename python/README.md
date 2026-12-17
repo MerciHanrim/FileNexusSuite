@@ -38,7 +38,7 @@ File Nexus Suite integrates everyday file tasks into a single Windows desktop ap
 
 This project was developed with **AI pair programming (Claude)**. The full source code is published in this repository for open review and study.
 
-> 📖 For project origin, design philosophy, and safety architecture, see [docs/STORY.md](docs/STORY.md) *(English & Korean)*.
+> 📖 For project origin, design philosophy, and safety architecture, see [the story of File Nexus Suite](../docs/STORY.md).
 
 ---
 
@@ -176,7 +176,7 @@ Open-source libraries used:
 - chardet (LGPL-2.1)
 - python-docx, pdfplumber, openpyxl, python-hwpx (MIT)
 
-Full license information is available in the app at **[Settings → License]**, and also in the [`LICENSE`](../LICENSE) file in the repository root.
+Full license information is available in the app at **[Settings → License]**, and also in the [`LICENSE`](../LICENSE) file in the repository root. The sample texts of the tests are under CC0; see [TEST_DATA_LICENSE.md](./TEST_DATA_LICENSE.md).
 
 Copyright © 2026 Hanrim
 

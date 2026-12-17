@@ -109,7 +109,7 @@ Tests, the structure of the code and everything that differs from v1 are describ
 | [`windows/`](./windows) | v2, native Windows app in C# and WPF | Current version |
 | [`python/`](./python) | v1.1.4, Python and PySide6 | Finished, no further development |
 
-More to read: [how the project began](./python/docs/STORY.md) · [changes in v2](./windows/CHANGELOG.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
+More to read: [how the project began](./docs/STORY.md) · [changes in v2](./windows/CHANGELOG.md) · [changes in v1](./python/CHANGELOG.md) · [security policy](./SECURITY.md)
 
 ## License
 

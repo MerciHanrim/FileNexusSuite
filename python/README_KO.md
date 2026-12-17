@@ -38,7 +38,7 @@ File Nexus Suite는 일상적인 파일 작업을 하나의 데스크톱 애플�
 
 본 프로젝트는 **AI 페어 프로그래밍(Claude)으로 개발**되었습니다. 전체 소스 코드는 본 저장소에 공개되어 있어 자유롭게 검토·학습할 수 있습니다.
 
-> 📖 프로젝트의 시작 동기, 설계 철학, 안전 설계 상세는 [docs/STORY.md](docs/STORY.md)를 참조하세요.
+> 📖 프로젝트의 시작 동기, 설계 철학, 안전 설계 상세는 [File Nexus Suite 이야기](../docs/STORY_KO.md)를 참조하세요.
 
 ---
 
@@ -176,7 +176,7 @@ python FileNexusSuite.py
 - chardet (LGPL-2.1)
 - python-docx, pdfplumber, openpyxl, python-hwpx (MIT)
 
-전체 라이선스 정보는 앱 내 **[설정 → 라이선스]** 에서 확인할 수 있으며, 저장소 루트의 [`LICENSE`](../LICENSE) 파일에서도 확인 가능합니다.
+전체 라이선스 정보는 앱 내 **[설정 → 라이선스]** 에서 확인할 수 있으며, 저장소 루트의 [`LICENSE`](../LICENSE) 파일에서도 확인 가능합니다. 테스트에 쓰는 견본 글은 CC0이며, [TEST_DATA_LICENSE.md](./TEST_DATA_LICENSE.md)에 안내가 있습니다.
 
 Copyright © 2026 Hanrim
 

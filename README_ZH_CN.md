@@ -111,7 +111,7 @@ dotnet run -c Release --project src/FileNexus.App
 | [`windows/`](./windows) | v2，用 C# 和 WPF 编写的 Windows 原生应用 | 当前版本 |
 | [`python/`](./python) | v1.1.4，Python 和 PySide6 | 已停止开发 |
 
-更多内容（英文）：[项目的起源](./python/docs/STORY.md) · [v2 更新日志](./windows/CHANGELOG.md) · [v1 更新日志](./python/CHANGELOG.md) · [安全政策](./SECURITY.md)
+更多内容（英文）：[项目的起源](./docs/STORY.md) · [v2 更新日志](./windows/CHANGELOG.md) · [v1 更新日志](./python/CHANGELOG.md) · [安全政策](./SECURITY.md)
 
 ## 许可证
 
