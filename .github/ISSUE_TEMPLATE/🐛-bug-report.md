@@ -33,10 +33,10 @@ assignees: MerciHanrim
 
 ## 💻 환경 정보 · Environment
 
-- **File Nexus Suite 버전 / Version**: <!-- 예: v1.0.5 -->
+- **File Nexus Suite 버전 / Version**: <!-- 예: v2.0.0 (왼쪽 메뉴 맨 아래 / bottom of the menu on the left) -->
 - **Windows 버전 / Windows Version**: <!-- 예: Windows 11 23H2 -->
 - **언어 / Language**: <!-- 예: 한국어 / English / 日本語 / 中文简体 / 中文繁體 -->
-- **테마 / Theme**: <!-- 예: Light / Dark / Sakura / ... -->
+- **테마 / Theme**: <!-- 예: Auto / White / Dark -->
 
 ## 📄 추가 정보 · Additional Context
 
