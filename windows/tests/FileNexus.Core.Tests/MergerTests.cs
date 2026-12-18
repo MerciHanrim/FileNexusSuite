@@ -68,6 +68,14 @@ public sealed class MergerTests : IDisposable
     public void Counts_lines(string text, int lines) => Assert.Equal(lines, TextMerger.Inspect(Save("n.txt", text)).Lines);
 
     [Fact]
+    public void Korean_after_a_long_plain_start_is_still_read_as_Korean()
+    {
+        var file = TextMerger.Inspect(Save("late.csv", new string('a', 40000) + "\n한글 이름\n", "cp949"));
+        Assert.NotEqual("utf-8", file.Encoding);
+        Assert.EndsWith("한글 이름\n", TextMerger.Merge([file], false));
+    }
+
+    [Fact]
     public void Merges_with_and_without_separator()
     {
         MergeFile[] files = [TextMerger.Inspect(Save("1.txt", "안녕하세요\r\n", "cp949")), TextMerger.Inspect(Save("2.txt", "둘"))];

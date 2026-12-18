@@ -260,9 +260,10 @@ public partial class TagPanel : UserControl, ITabPanel
 
     private Func<List<RenamePair>> Names()
     {
-        var paths = Files.Table.Rows.Select(r => r.Path).ToList();
+        // a file that has its new name is left alone: adding a tag again would put it there twice
+        var paths = Files.Table.Rows.Select(r => (r.Path, Done: ((RenameRow)r).IsDone)).ToList();
         var rule = Rule();
-        return () => [.. paths.Select(p => new RenamePair(p, rule(Path.GetFileName(p)) ?? Path.GetFileName(p)))];
+        return () => [.. paths.Select(p => new RenamePair(p.Path, (p.Done ? null : rule(Path.GetFileName(p.Path))) ?? Path.GetFileName(p.Path)))];
     }
 
     /// <summary>New name for a file name, or null when it stays as it is.</summary>
@@ -319,7 +320,7 @@ public partial class TagPanel : UserControl, ITabPanel
     private async void Start()
     {
         // looks at the disk once more
-        if (IsBusy || await _live.Now() is not { Renames: { Count: > 0 } planned }) return;
+        if (IsBusy || await _live.Now() is not { Renames: { Count: > 0 } planned } || IsBusy) return;
         if (!MessageDialog.Ask(Owner, T("Confirm"), T("Rename %1 file(s).\nContinue?", $"{planned.Count:N0}"))) return;
         var label = _mode switch { Mode.Remove => "Remove Tag", Mode.Add => "Add Tag", _ => "Remove Leading Zeros" };
         var steps = Run.StartSteps(planned.Count, T(label));
@@ -342,9 +343,9 @@ public partial class TagPanel : UserControl, ITabPanel
     {
         int count = result.Done.Count, seen = count + result.Failures.Count;
         // The same rule would go on from the new names, so they are left alone until something changes.
-        // When something is left to do, it can be tried again at once.
-        mark &= count == total;
+        // When something is left to do, it can be tried again at once: only for the files that were not renamed.
         var renamed = mark ? result.Done.Select(RenameBatch.Target).ToHashSet(StringComparer.OrdinalIgnoreCase) : [];
+        mark &= count == total;
         _finishing = true;
         Files.Table.Replace([.. Files.Table.Rows.Select(r => moved(r.Path)).Select(p => new RenameRow(p) { IsDone = renamed.Contains(p) })]);
         _finishing = false;

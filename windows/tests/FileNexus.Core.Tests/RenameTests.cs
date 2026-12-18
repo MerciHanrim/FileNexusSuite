@@ -72,6 +72,19 @@ public sealed class RenameTests : IDisposable
         Assert.Equal("a=a b=b", State());
     }
 
+    [Fact]
+    public void A_locked_file_in_a_circle_of_three_can_still_be_undone()
+    {
+        var files = Make("a", "b", "c");
+        var plan = RenameBatch.Plan(files, Map(("a", "b"), ("b", "c"), ("c", "a")));
+        RenameResult r;
+        using (File.Open(files[1], FileMode.Open, FileAccess.Read, FileShare.Read))
+            r = RenameBatch.Apply(plan.Renames);
+        Assert.NotEmpty(r.Failures);
+        Assert.Empty(RenameBatch.Undo(r.Done).Failures);
+        Assert.Equal("a=a b=b c=c", State());
+    }
+
     [Theory]
     [InlineData("n.txt", TagPosition.Front, false, "[a] [b] n.txt")]
     [InlineData("n.txt", TagPosition.Back, false, "n [a] [b].txt")]

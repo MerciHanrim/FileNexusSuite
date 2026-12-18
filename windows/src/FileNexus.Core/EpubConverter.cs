@@ -50,7 +50,12 @@ public static partial class EpubConverter
                     var attrs = m.Groups[1].Value;
                     var (id, href, type) = (Id().Match(attrs), Href().Match(attrs), MediaType().Match(attrs));
                     if (id.Success && href.Success)
-                        Manifest[id.Groups[1].Value] = (root + href.Groups[1].Value.Split('#')[0], type.Groups[1].Value.ToLowerInvariant());
+                    {
+                        // the link is written from the folder of the OPF, and may climb out of it with ../
+                        var written = root + href.Groups[1].Value.Split('#')[0];
+                        var resolved = DocumentReader.Resolve(root, HtmlText.Unescape(href.Groups[1].Value).Split('#')[0]);
+                        Manifest[id.Groups[1].Value] = (Find(written) == null && Find(resolved) != null ? resolved : written, type.Groups[1].Value.ToLowerInvariant());
+                    }
                 }
             }
             catch { _zip.Dispose(); throw; }

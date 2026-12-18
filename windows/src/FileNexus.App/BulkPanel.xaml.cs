@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
 using FileNexus.Core;
+using Microsoft.VisualBasic.FileIO;
 using Microsoft.Win32;
 
 namespace FileNexus.App;
@@ -16,6 +17,8 @@ public partial class BulkPanel : UserControl, ITabPanel
     private Func<(string, string)>? _result;
 
     private readonly RowProgress<BulkFile> _progress;
+    /// <summary>The corrected texts and reports of the last run, to take them back.</summary>
+    private IReadOnlyList<string> _created = [];
 
     public BulkPanel()
     {
@@ -64,6 +67,7 @@ public partial class BulkPanel : UserControl, ITabPanel
         Run.SetText(title, detail);
         if (_result == null) (Run.Mark, Run.Results) = ("", []);
         Run.CanStart = n > 0;
+        Run.CanUndo = _created.Count > 0;
     }
 
     private void ListChanged()
@@ -136,7 +140,7 @@ public partial class BulkPanel : UserControl, ITabPanel
         try
         {
             var count = new Progress<int>(n => { if (IsBusy) Run.SetText(T("Scanning... %1 found", $"{n:N0}")); });
-            found = await Task.Run(() => FileScanner.Scan(paths, p => BulkFixer.IsText(p) && (!BulkFixer.IsReport(p) || paths.Contains(p)), found: count, cancel: work.Token), work.Token);
+            found = await Task.Run(() => FileScanner.Scan(paths, p => BulkFixer.IsText(p) && (!Earlier(p) || paths.Contains(p)), found: count, cancel: work.Token), work.Token);
         }
         catch (OperationCanceledException) { }
         finally { End(); }
@@ -148,6 +152,17 @@ public partial class BulkPanel : UserControl, ITabPanel
             Log.Write($"[Bulk Fixer] Added {fresh.Count} files (total {Files.Table.Rows.Count})");
         }
         else if (found.Count == 0) Warn(T("No TXT files found in the folder."));
+    }
+
+    /// <summary>
+    /// What an earlier run has left in a folder: a report, or a corrected text next to its source.
+    /// Such a file is corrected again only when it is added by itself.
+    /// </summary>
+    public static bool Earlier(string path)
+    {
+        if (BulkFixer.IsReport(path)) return true;
+        var name = Path.GetFileName(path);
+        return name.StartsWith(BulkFixer.Prefix, StringComparison.Ordinal) && File.Exists(Path.Combine(Path.GetDirectoryName(path)!, name[BulkFixer.Prefix.Length..]));
     }
 
     // ── Preview ──────────────────────────────────────────────────
@@ -243,6 +258,8 @@ public partial class BulkPanel : UserControl, ITabPanel
         Run.Results = [.. good.Concat(damaged).Select(f => f.Saved!)];
         // reports about damaged files count as well
         string[] written = [.. results.Select(f => f.Saved ?? f.Report).OfType<string>()];
+        string[] made = [.. results.SelectMany(f => new[] { f.Saved, f.Report }).OfType<string>()];
+        if (made.Length > 0) _created = made;
         if (written.Length > 0) Run.Shown = written.Length == 1 ? written[0] : folder.Length > 0 ? folder : Path.GetDirectoryName(written[0])!;
         ShowState();
 
@@ -260,5 +277,33 @@ public partial class BulkPanel : UserControl, ITabPanel
             Add("Failed: %1 (check debug log)", failed, f => ": " + BulkRow.Reason(f));
             MessageDialog.Show(Owner, "warn", T("Correction Complete"), string.Join("\n\n", parts));
         }
+    }
+
+    /// <summary>Sends what the last run has made to the recycle bin. The source files were never changed.</summary>
+    private void Undo()
+    {
+        if (IsBusy || _created.Count == 0) return;
+        int deleted = 0;
+        List<string> left = [], errors = [];
+        foreach (var path in _created)
+            try
+            {
+                if (File.Exists(path)) FileSystem.DeleteFile(path, UIOption.OnlyErrorDialogs, RecycleOption.SendToRecycleBin);
+                deleted++;
+            }
+            catch (Exception x) when (x is IOException or UnauthorizedAccessException or OperationCanceledException)
+            {
+                if (File.Exists(path)) left.Add(path);
+                errors.Add($"  • {Path.GetFileName(path)}: {x.Message}");
+            }
+        _created = left;
+        foreach (var row in Files.Table.Rows.Cast<BulkRow>()) row.Result = null;
+        _result = () => (Loc.Tr("TextConverterPanel", "%1 file(s) %2 complete.", deleted, Loc.Tr("TextConverterPanel", "Undo")), "");
+        (Run.Mark, Run.Results) = (errors.Count > 0 ? "caution" : "good", []);
+        ShowState();
+        Log.Write($"↩ [Bulk Fixer] Undo — {deleted} files deleted, {errors.Count} failed");
+        if (errors.Count > 0)
+            MessageDialog.Show(Owner, "warn", Loc.Tr("TextConverterPanel", "Undo"),
+                $"{Loc.Tr("TextConverterPanel", "Done (with errors)")} ×{errors.Count}\n{string.Join('\n', errors.Take(10))}");
     }
 }

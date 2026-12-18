@@ -147,6 +147,20 @@ public sealed class CoreTests : IDisposable
         Assert.Equal(expected, string.Join('|', lines));
     }
 
+    [Fact]
+    public void A_book_whose_pages_lie_beside_the_folder_of_its_index_is_read()
+    {
+        var epub = Path.Combine(_dir, "up.epub");
+        using (var zip = new System.IO.Compression.ZipArchive(File.Create(epub), System.IO.Compression.ZipArchiveMode.Create))
+        {
+            void Add(string name, string text) { using var w = new StreamWriter(zip.CreateEntry(name).Open()); w.Write(text); }
+            Add("META-INF/container.xml", "<rootfile full-path=\"OEBPS/package/c.opf\"/>");
+            Add("OEBPS/package/c.opf", "<dc:title>책</dc:title><item id=\"a\" href=\"../Text/a&amp;b.xhtml\" media-type=\"application/xhtml+xml\"/><spine><itemref idref=\"a\"/></spine>");
+            Add("OEBPS/Text/a&b.xhtml", "<html><body><p>본문입니다</p></body></html>");
+        }
+        Assert.Contains("본문입니다", EpubConverter.ToText(epub, new()).Text);
+    }
+
     // ── Spreadsheets ─────────────────────────────────────────────
 
     [Fact]

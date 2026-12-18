@@ -41,7 +41,7 @@ public static class TextMerger
     {
         var ext = Path.GetExtension(path);
         if (DocumentExtensions.Contains(ext)) return new(path, ext[1..].ToUpperInvariant(), 1.0, 0);
-        var enc = TextEncodings.Detect(path);
+        var enc = TextEncodings.DetectWhole(path);
         int lines = 0;
         try
         {

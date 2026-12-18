@@ -40,7 +40,7 @@ public static class BatchConverter
         Run(files, folder, ".epub", overwrite, (source, temp, inFile) =>
         {
             var title = Py.IsBlank(meta.Title) ? Path.GetFileNameWithoutExtension(source) : meta.Title;
-            EpubConverter.FromText(source, temp, meta with { Title = title, Encoding = TextEncodings.Detect(source).Name }, inFile);
+            EpubConverter.FromText(source, temp, meta with { Title = title, Encoding = TextEncodings.DetectWhole(source).Name }, inFile);
             return false;
         }, progress, cancel, finished);
 

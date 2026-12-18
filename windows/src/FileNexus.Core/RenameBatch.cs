@@ -52,7 +52,7 @@ public static class RenameBatch
         return new([.. renames.Where(p => moving.Contains(p.Path))], skipped);
     }
 
-    private static bool IsValid(string name) =>
+    internal static bool IsValid(string name) =>
         name.Length > 0 && name.AsSpan().IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && name[^1] is not (' ' or '.');
 
     private static bool Exists(string path) => File.Exists(path) || Directory.Exists(path);
@@ -136,7 +136,12 @@ public static class RenameBatch
                     failures.Add(new(Path.GetFileName(p.Path), e.Message));
                     if (source != p.Path)
                         try { Move(source, p.Path, patience); }
-                        catch (Exception x) when (IsIo(x)) { failures.Add(new(Path.GetFileName(source), x.Message)); }
+                        catch (Exception x) when (IsIo(x))
+                        {
+                            // its old name has gone to another file of the circle: it stays under the spare name, and undo brings it back
+                            failures.Add(new(Path.GetFileName(source), x.Message));
+                            done.Add(new(p.Path, Path.GetFileName(source)));
+                        }
                 }
                 progress?.Report(done.Count + failures.Count);
             }

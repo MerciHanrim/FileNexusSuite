@@ -19,15 +19,17 @@ public static partial class Loc
     public static void Use(string language)
     {
         Language = Languages.Any(l => l.Code == language) ? language : "en";
-        _table = [];
+        // filled apart and put in place at once: a job in the background may be reading the texts
+        Dictionary<(string Context, string Source), string> table = [];
         foreach (var file in new[] { "fns", "help" })
         {
             using var s = typeof(Loc).Assembly.GetManifestResourceStream($"{file}_{Language}.ts")!;
             foreach (var context in XDocument.Load(s).Root!.Elements("context"))
                 foreach (var m in context.Elements("message"))
                     if ((string?)m.Element("translation") is { Length: > 0 } text)
-                        _table[((string)context.Element("name")!, (string)m.Element("source")!)] = text;
+                        table[((string)context.Element("name")!, (string)m.Element("source")!)] = text;
         }
+        _table = table;
         Changed?.Invoke();
     }
 
@@ -37,7 +39,7 @@ public static partial class Loc
         if (name.StartsWith("ko")) return "ko";
         if (name.StartsWith("ja")) return "ja";
         if (!name.StartsWith("zh")) return "en";
-        return name.Contains("TW") || name.Contains("HK") || name.Contains("Hant") ? "zh_tw" : "zh_cn";
+        return name.Contains("TW") || name.Contains("HK") || name.Contains("MO") || name.Contains("Hant") ? "zh_tw" : "zh_cn";
     }
 
     /// <summary>Translated text with %1, %2 … filled in. Falls back to the English source.</summary>

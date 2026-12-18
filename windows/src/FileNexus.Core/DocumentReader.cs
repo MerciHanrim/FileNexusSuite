@@ -37,7 +37,7 @@ public static partial class DocumentReader
     private static string? Attr(this XElement? e, string name) =>
         e?.Attributes().FirstOrDefault(a => a.Name.LocalName == name)?.Value;
 
-    private static string Resolve(string part, string target)
+    internal static string Resolve(string part, string target)
     {
         if (target.StartsWith('/')) return target[1..];
         var stack = new List<string>(part.Split('/')[..^1]);
@@ -238,6 +238,9 @@ public static partial class DocumentReader
         foreach (var row in ws.Kids("sheetData").Kids("row"))
         {
             rowNo = int.TryParse(row.Attr("r"), NumberStyles.Float, CultureInfo.InvariantCulture, out var r) ? r : rowNo + 1;
+            // a sheet has no more rows than this; a file that says otherwise must not make us fill millions of lines
+            if (rowNo is < 1 or > MaxRows) throw new InvalidDataException($"row {rowNo}");
+            if ((long)(rowNo - expected) * Math.Max(1, width) > MaxPadding) throw new InvalidDataException($"row {rowNo}");
             for (; expected < rowNo; expected++) lines.Add(new string('\t', Math.Max(0, width - 1)));
             expected = rowNo + 1;
 
@@ -253,11 +256,14 @@ public static partial class DocumentReader
         }
     }
 
+    /// <summary>The size of a sheet in Excel, and how many blanks between two rows are still believed.</summary>
+    private const int MaxRows = 1_048_576, MaxColumns = 16_384, MaxPadding = 50_000_000;
+
     private static int Column(string reference)
     {
         int n = 0;
         foreach (var ch in reference)
-            if (char.IsAsciiLetter(ch)) n = n * 26 + (char.ToUpperInvariant(ch) - 'A' + 1);
+            if (char.IsAsciiLetter(ch) && (n = n * 26 + (char.ToUpperInvariant(ch) - 'A' + 1)) > MaxColumns) throw new InvalidDataException($"column {reference}");
         return n;
     }
 

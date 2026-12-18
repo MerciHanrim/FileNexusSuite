@@ -34,8 +34,19 @@ public partial class App : Application
         Themes.WatchSystem();
         Loc.Use(AppConfig.Get("language", Loc.Detect()));
 
-        _single = new Mutex(true, @"Local\FileNexusSuite.v2", out var first);
-        var show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\FileNexusSuite.v2.show");
+        bool first;
+        EventWaitHandle show;
+        try
+        {
+            _single = new Mutex(true, @"Local\FileNexusSuite.v2", out first);
+            show = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\FileNexusSuite.v2.show");
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // the program is open already, started as administrator: it cannot be reached from here
+            Shutdown();
+            return;
+        }
         if (!first)
         {
             // the window that is there already, perhaps only in the notification area, comes to the front

@@ -9,10 +9,14 @@ public partial class MainWindow
     private Tray? _tray;
     /// <summary>The program is really to end, not just the window to close.</summary>
     private bool _quit;
+    /// <summary>Windows is ending the session: nothing may be asked then.</summary>
+    private bool _ending;
+    /// <summary>The question whether to quit is open. WPF allows neither showing nor closing the window until it is answered.</summary>
+    private bool _asking;
 
     private void StartTray()
     {
-        Application.Current.SessionEnding += (_, _) => _quit = true;   // never hold up Windows
+        Application.Current.SessionEnding += (_, _) => _quit = _ending = true;   // never hold up Windows
         Closed += (_, _) => _tray?.Dispose();
         SourceInitialized += (_, _) =>
         {
@@ -42,6 +46,9 @@ public partial class MainWindow
 
     private void Quit()
     {
+        if (_asking) return;
+        // the question about a running job needs the window: it cannot be brought back once closing has begun
+        if (!IsVisible && _panels.Any(p => p.Panel.IsBusy)) ShowAgain();
         _quit = true;
         Close();
         _quit = false;   // only matters if the user has changed their mind
@@ -50,6 +57,7 @@ public partial class MainWindow
     /// <summary>Brings the window back, from the notification area or from behind other windows.</summary>
     public void ShowAgain()
     {
+        if (_asking) return;
         Show();
         if (WindowState == WindowState.Minimized) SystemCommands.RestoreWindow(this);
         Activate();

@@ -343,7 +343,7 @@ public partial class BatchPanel : UserControl, ITabPanel
     private async void Start()
     {
         // looks at the disk once more
-        if (IsBusy || await _live.Now() is not { Skipped.Count: 0, Renames: { Count: > 0 } planned }) return;
+        if (IsBusy || await _live.Now() is not { Skipped.Count: 0, Renames: { Count: > 0 } planned } || IsBusy) return;
         var windows = new ExplorerWindows(OnFolders ? planned.Select(p => p.Path) : []);
         var question = Counted(planned.Count, "items will be renamed") + (Loc.Language == "en" ? "." : "") + Notice(windows);
         if (MessageDialog.Show(Owner, "question", T("Rename Confirmation"), question, T("Rename"), T("Cancel")) != true) return;

@@ -26,7 +26,7 @@ public sealed record WorkflowResult(IReadOnlyList<string> Final, IReadOnlyList<s
 
 /// <summary>
 /// Runs several functions one after the other, each on the results of the one before. The steps work in a temporary folder,
-/// so the source files are only read, and a run that fails or is stopped leaves no half-made result behind.
+/// so the source files are only read. The results are handed over at the end, so a run that fails or is stopped leaves nothing behind.
 /// </summary>
 public static class Workflow
 {
@@ -52,6 +52,8 @@ public static class Workflow
         var work = Path.Combine(Path.GetTempPath(), "FileNexusSuite", "workflow-" + Guid.NewGuid().ToString("N")[..12]);
         var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         List<Item> items = [.. files.Select(f => new Item(Path.GetFullPath(f), Path.GetFullPath(f)))];
+        // what goes to the user, once every step has succeeded: nothing is handed over by a run that fails or is stopped
+        List<Item> keep = [], results = [];
         try
         {
             for (int n = 0; n < steps.Count; n++)
@@ -71,10 +73,16 @@ public static class Workflow
                         WorkflowStep.Fix => Fix(items, folder, plan.Fix!, translate, failures, reports, ref damaged, progress, cancel),
                         WorkflowStep.Merge => Merge(items, folder, plan, failures, progress, cancel),
                         WorkflowStep.Epub => Epub(items, folder, plan, failures, progress, cancel),
-                        _ => Tag(items, plan.Tag!, failures),
+                        _ => Tag(items, folder, plan.Tag!, translate, failures),
                     };
                 }
                 catch (OperationCanceledException) { made = null; }
+                // a full disk, a name that is too long: the step ends like one that could not read a file
+                catch (Exception e) when (IsIo(e))
+                {
+                    failures.Add(new(Path.GetFileName(items[0].Origin), e.Message));
+                    made = null;
+                }
                 if (made == null)
                 {
                     if (failures.Count > 0) failedAt = step; else cancelled = true;
@@ -86,13 +94,26 @@ public static class Workflow
 
                 // a tag is put on the names of what the step before has made, so that step is not saved under its old names as well
                 bool tagFollows = !last && n + 1 == steps.Count - 1 && steps[n + 1] == WorkflowStep.Tag;
-                if (last || (!plan.LastOnly && !tagFollows))
-                {
-                    if (!Deliver([.. items, .. reports], plan.Folder, taken, saved, failures)) { failedAt = step; break; }
-                    if (last) final.AddRange(saved.Skip(saved.Count - items.Count - reports.Count).Take(items.Count));
-                }
-                if (step == WorkflowStep.Fix && !last) items = WithoutPrefix(items);
+                bool kept = !last && !plan.LastOnly && !tagFollows;
+                // the reports say where characters were lost, so they are kept whatever becomes of the corrected texts
+                keep.AddRange(reports);
+                if (last) results = items;
+                else if (kept) keep.AddRange(items);
+                if (step == WorkflowStep.Fix && !last)
+                    try { items = WithoutPrefix(items, copy: kept); }
+                    catch (Exception e) when (IsIo(e))
+                    {
+                        failures.Add(new(Path.GetFileName(items[0].Origin), e.Message));
+                        failedAt = step;
+                        break;
+                    }
                 ended?.Invoke(step, items.Count);
+            }
+            if (failedAt == null && !cancelled && results.Count > 0)
+            {
+                if (cancel.IsCancellationRequested) cancelled = true;
+                else if (!Deliver([.. keep, .. results], plan.Folder, taken, saved, failures)) failedAt = steps[^1];
+                else final.AddRange(saved.TakeLast(results.Count));
             }
         }
         finally
@@ -127,7 +148,8 @@ public static class Workflow
     }
 
     /// <summary>The next step reads the names: of the files between the parts, and for the title of a book.</summary>
-    private static List<Item> WithoutPrefix(List<Item> items) =>
+    /// <param name="copy">The files with the prefix are still needed: they go to the user as they are.</param>
+    private static List<Item> WithoutPrefix(List<Item> items, bool copy) =>
     [
         .. items.Select(i =>
         {
@@ -135,7 +157,7 @@ public static class Workflow
             if (!name.StartsWith(BulkFixer.Prefix, StringComparison.Ordinal) || name.Length == BulkFixer.Prefix.Length + Path.GetExtension(name).Length) return i;
             var plain = Path.Combine(Path.GetDirectoryName(i.Path)!, name[BulkFixer.Prefix.Length..]);
             if (File.Exists(plain)) return i;
-            File.Move(i.Path, plain);
+            if (copy) File.Copy(i.Path, plain); else File.Move(i.Path, plain);
             return i with { Path = plain };
         }),
     ];
@@ -185,7 +207,8 @@ public static class Workflow
         return [.. result.Created.Select((path, i) => new Item(path, items[i].Origin))];
     }
 
-    private static List<Item>? Tag(List<Item> items, Func<string, string?> rule, List<ConvertFailure> failures)
+    /// <summary>The files get their new names in the folder of this step. A source file is copied there, never renamed.</summary>
+    private static List<Item>? Tag(List<Item> items, string folder, Func<string, string?> rule, Func<string, string> translate, List<ConvertFailure> failures)
     {
         var made = new List<Item>(items.Count);
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -195,12 +218,14 @@ public static class Workflow
             try
             {
                 var name = rule(old) ?? old;
-                var target = Path.Combine(Path.GetDirectoryName(i.Path)!, name);
-                for (int n = 2; !used.Add(target) || (target != i.Path && File.Exists(target)); n++) target = BatchConverter.Numbered(Path.Combine(Path.GetDirectoryName(i.Path)!, name), n);
-                if (target != i.Path) File.Move(i.Path, target);
+                // a colon would write into a stream of another file, a backslash into another folder
+                if (!RenameBatch.IsValid(name)) { failures.Add(new(old, translate("Characters not allowed in file names"))); continue; }
+                var target = Path.Combine(folder, name);
+                for (int n = 2; !used.Add(target); n++) target = BatchConverter.Numbered(Path.Combine(folder, name), n);
+                if (i.Path == i.Origin) File.Copy(i.Path, target); else File.Move(i.Path, target);
                 made.Add(i with { Path = target });
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            catch (Exception e) when (IsIo(e))
             {
                 failures.Add(new(old, e.Message));
             }
@@ -222,11 +247,13 @@ public static class Workflow
                 taken.Add(free);
                 saved.Add(free);
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            catch (Exception e) when (IsIo(e))
             {
                 failures.Add(new(Path.GetFileName(i.Path), e.Message));
                 return false;
             }
         return true;
     }
+
+    private static bool IsIo(Exception e) => e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException;
 }

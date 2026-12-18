@@ -158,6 +158,8 @@ public partial class WorkflowPanel : UserControl, ITabPanel
     private void Open(WorkflowStep step)
     {
         if (Main is not { } main) return;
+        Forget();   // the options may change there: what the last run says would no longer be true
+        ShowState();
         main.Open(step switch { WorkflowStep.Fix => main.Bulk, WorkflowStep.Merge => main.Merger, WorkflowStep.Epub => main.Converter, _ => main.Tags }, fromFlow: true);
         if (step == WorkflowStep.Tag) main.Tags.ShowAdding();
     }
@@ -228,7 +230,7 @@ public partial class WorkflowPanel : UserControl, ITabPanel
         try
         {
             var count = new Progress<int>(n => { if (IsBusy) Run.SetText(Loc.Tr("BulkFixerPanel", "Scanning... %1 found", $"{n:N0}")); });
-            found = await Task.Run(() => FileScanner.Scan(paths, p => BulkFixer.IsText(p) && (!BulkFixer.IsReport(p) || paths.Contains(p)), found: count, cancel: work.Token), work.Token);
+            found = await Task.Run(() => FileScanner.Scan(paths, p => BulkFixer.IsText(p) && (!BulkPanel.Earlier(p) || paths.Contains(p)), found: count, cancel: work.Token), work.Token);
         }
         catch (OperationCanceledException) { }
         finally { End(); }

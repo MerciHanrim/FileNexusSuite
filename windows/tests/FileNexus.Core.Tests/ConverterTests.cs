@@ -30,6 +30,19 @@ public sealed class ConverterTests : IDisposable
     }
 
     [Fact]
+    public void Named_characters_of_a_page_are_kept()
+    {
+        Assert.Equal("\u201C그래\u2026\u201D\nQ&A &lt; \u00C9 &unknown;", HtmlText.ToText("<p>&ldquo;그래&hellip;&rdquo;</p><p>Q&amp;A &amp;lt; &Eacute; &unknown;</p>", false));
+    }
+
+    [Fact]
+    public void Windows_line_ends_and_a_byte_order_mark_leave_nothing_behind()
+    {
+        var text = HtmlText.ToText("\uFEFF<html><body><p>One</p>\r\n<p>Two</p>\r\n</body></html>", false);
+        Assert.Equal("One\n\nTwo", text);
+    }
+
+    [Fact]
     public void Detects_encoding_and_uses_file_name_as_title()
     {
         var a = Save("가을.txt", "첫 줄\n안녕하세요 반갑습니다.\n오늘은 날씨가 맑습니다.", "cp949");

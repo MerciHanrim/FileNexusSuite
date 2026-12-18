@@ -19,9 +19,7 @@ public static partial class HtmlText
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex Tag();
     [GeneratedRegex(@"[ \t]+")] private static partial Regex Spaces();
     [GeneratedRegex(@"(?<=\n) +(?=\r?\n)")] private static partial Regex BlankLine();
-    [GeneratedRegex(@"&#([0-9]+);")] private static partial Regex DecimalRef();
-    [GeneratedRegex(@"&#x([0-9a-fA-F]+);")] private static partial Regex HexRef();
-    [GeneratedRegex(@"&[a-z]+;")] private static partial Regex NamedRef();
+    [GeneratedRegex(@"&(?:#([0-9]+)|#[xX]([0-9a-fA-F]+)|([A-Za-z][A-Za-z0-9]*));")] private static partial Regex Reference();
 
     /// <summary>The page title. Readers do not show it, so it is not part of the text.</summary>
     public static string PageTitle(string html) =>
@@ -31,6 +29,8 @@ public static partial class HtmlText
 
     public static string ToText(string html, bool keepTitles)
     {
+        // a page saved on Windows, or with a byte order mark, must not leave \r or the mark in the text
+        html = TextEncodings.NormalizeNewlines(html.TrimStart('\uFEFF'));
         html = Head().Replace(html, "", 1);
         html = Style().Replace(Script().Replace(html, ""), "");
         html = keepTitles
@@ -41,14 +41,11 @@ public static partial class HtmlText
         return Py.Strip(BlankLine().Replace(Spaces().Replace(Unescape(html), " "), ""));
     }
 
-    public static string Unescape(string s)
-    {
-        s = s.Replace("&amp;", "&").Replace("&lt;", "<").Replace("&gt;", ">")
-             .Replace("&quot;", "\"").Replace("&apos;", "'").Replace("&#39;", "'").Replace("&nbsp;", " ");
-        s = DecimalRef().Replace(s, m => CodePoint(m.Groups[1].Value, NumberStyles.None));
-        s = HexRef().Replace(s, m => CodePoint(m.Groups[1].Value, NumberStyles.AllowHexSpecifier));
-        return NamedRef().Replace(s, "");
-    }
+    /// <summary>One pass, so that &amp;amp;lt; stays &amp;lt;. A name that is not known is left as it is written.</summary>
+    public static string Unescape(string s) => s.Contains('&') ? Reference().Replace(s, m =>
+        m.Groups[1].Success ? CodePoint(m.Groups[1].Value, NumberStyles.None)
+        : m.Groups[2].Success ? CodePoint(m.Groups[2].Value, NumberStyles.AllowHexSpecifier)
+        : m.Groups[3].Value == "nbsp" ? " " : System.Net.WebUtility.HtmlDecode(m.Value)) : s;
 
     private static string CodePoint(string digits, NumberStyles style) =>
         uint.TryParse(digits, style, CultureInfo.InvariantCulture, out var n) && n >= 0x20 && Rune.IsValid(n)

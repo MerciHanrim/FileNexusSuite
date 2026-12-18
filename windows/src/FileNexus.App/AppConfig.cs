@@ -17,6 +17,8 @@ public static class AppConfig
     private static readonly JsonSerializerOptions Format = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     private static JsonObject _root = [];
+    /// <summary>The settings file is there but could not be opened, so what we hold is not what it says.</summary>
+    private static bool _unread;
 
     public static void Load()
     {
@@ -29,13 +31,16 @@ public static class AppConfig
             // keep the unreadable file for the user instead of overwriting it on exit
             try { File.Copy(FilePath, FilePath + ".bad", true); } catch (Exception e) when (IsIo(e)) { }
         }
-        catch (Exception e) when (IsIo(e)) { }
+        catch (Exception e) when (IsIo(e)) { _unread = true; }
     }
 
     public static void Save()
     {
         try
         {
+            // a file another program held at the start (a sync folder, a virus scan) is kept before it is replaced
+            if (_unread && File.Exists(FilePath)) File.Copy(FilePath, FilePath + ".bad", true);
+            _unread = false;
             var temp = FilePath + ".tmp";
             File.WriteAllText(temp, _root.ToJsonString(Format));
             File.Move(temp, FilePath, true);

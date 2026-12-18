@@ -118,6 +118,26 @@ public sealed class WorkflowTests : IDisposable
         Assert.Empty(r.Saved);
     }
 
+    [Fact]
+    public void A_tag_alone_leaves_the_sources_under_their_names()
+    {
+        var files = Chapters();
+        var r = Run(files, new(Tag: n => "[완결] " + n, Folder: Folder("out")));
+        Assert.Null(r.FailedAt);
+        Assert.Equal(["1.txt", "2.txt"], Names(Path.Combine(_dir, "book")));
+        Assert.Equal(["[완결] 1.txt", "[완결] 2.txt"], Names(Folder("out")));
+    }
+
+    [Fact]
+    public void A_tag_alone_next_to_the_sources_adds_copies()
+    {
+        var files = Chapters();
+        var r = Run(files, new(Tag: n => "[완결] " + n));
+        Assert.Null(r.FailedAt);
+        Assert.Equal(["1.txt", "2.txt", "[완결] 1.txt", "[완결] 2.txt"], Names(Path.Combine(_dir, "book")));
+        Assert.Equal("그는 천천히\n걸어갔다.", File.ReadAllText(files[0]));
+    }
+
     [Theory]
     [InlineData(WorkflowStep.Fix)]
     [InlineData(WorkflowStep.Merge)]
@@ -132,6 +152,54 @@ public sealed class WorkflowTests : IDisposable
         Assert.Empty(r.Saved);
         Assert.Empty(Names(Folder("out")));
         Assert.Equal(["1.txt", "2.txt"], Names(Path.Combine(_dir, "book")));
+    }
+
+    [Fact]
+    public void Stopped_late_nothing_is_saved_even_when_every_step_is_kept()
+    {
+        using var cancel = new CancellationTokenSource();
+        var r = Workflow.Run(Chapters(), new(Fix: new(), Merge: true, Epub: new(), Folder: Folder("out"), LastOnly: false), s => s,
+            began: (step, _) => { if (step == WorkflowStep.Epub) cancel.Cancel(); }, cancel: cancel.Token);
+        Assert.True(r.Cancelled);
+        Assert.Empty(r.Saved);
+        Assert.Empty(Names(Folder("out")));
+    }
+
+    [Theory]
+    [InlineData("Re:Zero")]
+    [InlineData(@"..\..\out")]
+    [InlineData("a/b")]
+    public void A_tag_that_is_no_file_name_stops_the_run(string tag)
+    {
+        var r = Run(Chapters(), new(Tag: n => $"[{tag}] {n}", Folder: Folder("out")));
+        Assert.Equal(WorkflowStep.Tag, r.FailedAt);
+        Assert.Equal(2, r.Failures.Count);
+        Assert.Empty(r.Saved);
+        Assert.Empty(Directory.GetFileSystemEntries(Folder("out")));
+        Assert.Equal(["1.txt", "2.txt"], Names(Path.Combine(_dir, "book")));
+    }
+
+    [Fact]
+    public void A_name_that_is_too_long_fails_instead_of_ending_the_program()
+    {
+        var r = Run(Chapters(), new(Merge: true, Name: new string('가', 300), Folder: Folder("out")));
+        Assert.Equal(WorkflowStep.Merge, r.FailedAt);
+        Assert.NotEmpty(r.Failures);
+        Assert.Empty(Names(Folder("out")));
+    }
+
+    [Fact]
+    public void The_report_on_lost_characters_is_kept_with_the_last_result()
+    {
+        var bad = Path.Combine(_dir, "book", "3.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(bad)!);
+        File.WriteAllBytes(bad, [.. Encoding.UTF8.GetBytes("처음 문장입니다. 그리고 다음 문장입니다.\n"), 0xFF, .. Encoding.UTF8.GetBytes("\n마지막 문장입니다.")]);
+        var r = Run([bad], new(Fix: new(), Epub: new(), Folder: Folder("out")));
+        Assert.Null(r.FailedAt);
+        Assert.Equal(1, r.Damaged);
+        Assert.Equal(["3.epub"], r.Final.Select(Path.GetFileName));
+        Assert.Contains(Names(Folder("out")), n => n.EndsWith(".txt", StringComparison.Ordinal));
+        Assert.Equal(2, r.Saved.Count);
     }
 
     [Fact]

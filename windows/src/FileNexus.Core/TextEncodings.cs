@@ -137,6 +137,19 @@ public static class TextEncodings
 
     // ── Detection ────────────────────────────────────────────────
 
+    /// <summary>
+    /// The encoding to read all of a file with. The detection looks at the start only: a file that begins with plain
+    /// letters and has Korean further down would be taken for UTF-8 and read as broken characters.
+    /// </summary>
+    public static DetectedEncoding DetectWhole(string path)
+    {
+        var start = Detect(path);
+        try { if (new FileInfo(path).Length <= SampleSize) return start; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return start; }
+        var whole = ReadSafe(path);
+        return whole.Text == null || whole.Lossy || whole.Encoding == start.Name ? start : new(whole.Encoding, 0.5);
+    }
+
     public static DetectedEncoding Detect(string path)
     {
         try
@@ -283,8 +296,13 @@ public static class TextEncodings
     public static (string Text, IReadOnlyList<DecodeFailure> Failures, int Total) DecodeTracked(byte[] raw, string name)
     {
         name = name.ToLowerInvariant();
+        // as in Decode: the mark is no text, and it tells which way round UTF-16 is
+        int skip = 0;
+        if (name == "utf-8-sig" && raw is [0xEF, 0xBB, 0xBF, ..]) skip = 3;
+        if (name == "utf-16" && raw is [0xFF, 0xFE, ..]) skip = 2;
+        if (name == "utf-16" && raw is [0xFE, 0xFF, ..]) { skip = 2; name = "utf-16-be"; }
         var tracker = new TrackingFallback();
-        var text = IsLegacy(name) ? DecodeLegacy(raw, name, tracker.Hits, out tracker.Count) : Get(name, null, tracker).GetString(raw);
+        var text = IsLegacy(name) ? DecodeLegacy(raw, name, tracker.Hits, out tracker.Count) : Get(name, null, tracker).GetString(raw, skip, raw.Length - skip);
         text = AfterDecoding(text, name);
         if (tracker.Count == 0) return (text, [], 0);
 
@@ -297,7 +315,7 @@ public static class TextEncodings
             var (pos, bytes) = tracker.Hits[hit++];
             int from = Math.Max(0, scan - 20), to = Math.Min(text.Length, scan + 21);
             var ctx = text[from..to].Replace('\r', ' ').Replace('\n', ' ').Replace('\t', ' ');
-            failures.Add(new(pos, string.Join(' ', bytes.Select(b => $"0x{b:X2}")), line, scan - lineStart, ctx));
+            failures.Add(new(pos + skip, string.Join(' ', bytes.Select(b => $"0x{b:X2}")), line, scan - lineStart, ctx));
         }
         return (text, failures, tracker.Count);
     }
