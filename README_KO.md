@@ -12,10 +12,7 @@
 
 [English](./README.md) · **한국어** · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/ko/bulk-fixer-dark.png">
-  <img src="./docs/images/ko/bulk-fixer.png" width="860" alt="파일 일곱 개를 교정한 Bulk Fixer 화면과 옵션, 미리보기">
-</picture>
+<img src="./docs/images/ko/demo.gif" width="860" alt="파일 여덟 개를 끌어다 놓아 병합하고, 줄바꿈을 교정하고, 파일 이름에 태그를 붙이는 15초 시연">
 
 </div>
 
@@ -67,6 +64,11 @@ PDF나 오래된 문서에서 옮겨 온 글은 문장 중간에서 줄이 끊�
 글 하나를 교정 전후로 비교하려면 Text Fixer를, 폴더째 처리하려면 Bulk Fixer를 쓰세요. 교정한 글은 새 파일로 저장하고, **이어서 작업**을 누르면 병합 같은 다음 기능에서 바로 열립니다.
 
 <p align="center"><img src="./docs/images/ko/text-fixer.png" width="800" alt="원본과 교정본을 나란히 놓고 바뀐 곳을 표시한 Text Fixer"></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/ko/bulk-fixer-dark.png">
+  <img src="./docs/images/ko/bulk-fixer.png" width="800" alt="파일 일곱 개를 교정한 Bulk Fixer 화면과 옵션, 미리보기">
+</picture></p>
 
 ## Tag Editor
 
