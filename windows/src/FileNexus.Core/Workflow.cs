@@ -80,6 +80,8 @@ public static class Workflow
                     if (failures.Count > 0) failedAt = step; else cancelled = true;
                     break;
                 }
+                // a step that was told to stop may hand back less than it was given: nothing of that goes on
+                if (cancel.IsCancellationRequested) { cancelled = true; break; }
                 items = made;
 
                 // a tag is put on the names of what the step before has made, so that step is not saved under its old names as well

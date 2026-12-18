@@ -118,6 +118,38 @@ public sealed class WorkflowTests : IDisposable
         Assert.Empty(r.Saved);
     }
 
+    [Theory]
+    [InlineData(WorkflowStep.Fix)]
+    [InlineData(WorkflowStep.Merge)]
+    [InlineData(WorkflowStep.Epub)]
+    public void Stopped_in_the_middle_nothing_is_saved(WorkflowStep at)
+    {
+        using var cancel = new CancellationTokenSource();
+        var r = Workflow.Run(Chapters(), new(Fix: new(), Merge: true, Epub: new(), Folder: Folder("out")), s => s,
+            began: (step, _) => { if (step == at) cancel.Cancel(); }, cancel: cancel.Token);
+        Assert.True(r.Cancelled);
+        Assert.Null(r.FailedAt);
+        Assert.Empty(r.Saved);
+        Assert.Empty(Names(Folder("out")));
+        Assert.Equal(["1.txt", "2.txt"], Names(Path.Combine(_dir, "book")));
+    }
+
+    [Fact]
+    public void Stopped_while_a_step_is_reporting_nothing_is_saved()
+    {
+        using var cancel = new CancellationTokenSource();
+        var r = Workflow.Run(Chapters(), new(Fix: new(), Merge: true, Epub: new(), Folder: Folder("out")), s => s,
+            progress: new Stopper(cancel), cancel: cancel.Token);
+        Assert.True(r.Cancelled);
+        Assert.Empty(r.Saved);
+        Assert.Empty(Names(Folder("out")));
+    }
+
+    private sealed class Stopper(CancellationTokenSource cancel) : IProgress<FileProgress>
+    {
+        public void Report(FileProgress value) => cancel.Cancel();
+    }
+
     [Fact]
     public void Files_of_the_same_name_from_two_folders_both_arrive()
     {

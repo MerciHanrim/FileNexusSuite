@@ -118,7 +118,7 @@ public partial class WorkflowPanel : UserControl, ITabPanel
             card.Title = Title(step);
             card.Switch.IsEnabled = !IsBusy && Possible(step);
             var (function, options) = Source(step, main);
-            card.Describe(_notes[(int)step] ?? (!Possible(step) ? options : options.Length > 0 ? $"{function}  ·  {options}" : function), IsBusy ? null : T(Loc.ChangeOptions));
+            card.Describe(_notes[(int)step] ?? (!Possible(step) ? options : options.Length > 0 ? $"{function}  ·  {options}" : function), IsBusy || _states[(int)step] == "bad" ? null : T(Loc.ChangeOptions));
             card.Show(on ? _states[(int)step] : "off", number);
         }
         NameArea.Visibility = On(WorkflowStep.Merge) ? Visibility.Visible : Visibility.Collapsed;
@@ -341,7 +341,7 @@ public partial class WorkflowPanel : UserControl, ITabPanel
 
         if (r.FailedAt is { } failed)
         {
-            (_states[(int)failed], _notes[(int)failed]) = ("bad", r.Failures.Count > 0 ? $"{r.Failures[0].Name}: {r.Failures[0].Message}" : null);
+            (_states[(int)failed], _notes[(int)failed]) = ("bad", r.Failures.Count > 0 ? T(Loc.StepFailed, r.Failures[0].Name) + (r.Failures.Count > 1 ? $" (+{r.Failures.Count - 1})" : "") : null);
             var broken = r.Failures.Select(f => f.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
             foreach (var row in Rows)
                 if (broken.Contains(row.Name)) row.Set("bad", tip: r.Failures.First(f => f.Name.Equals(row.Name, StringComparison.OrdinalIgnoreCase)).Message);
