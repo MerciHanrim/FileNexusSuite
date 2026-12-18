@@ -20,6 +20,12 @@ public partial class MainWindow : Window
         _panels = [(Merger, "Text Merger", "text_merger"), (Converter, "Text Converter", "text_converter"), (Tags, "Tag Editor", "tag_editor"),
             (Batch, "Batch Renamer", "batch"), (Fixer, "Text Fixer", "text_fixer"), (Bulk, "Bulk Fixer", "bulk_fixer"), (Flow, "Workflow", "workflow")];
         VersionText.Text = $"v{App.Version} · {App.Copyright}";
+        Tabs.SelectionChanged += (_, e) =>
+        {
+            if (e.OriginalSource != Tabs) return;
+            if (Tabs.SelectedItem != _fromFlow) _fromFlow = null;
+            BackToFlow.Visibility = _fromFlow != null ? Visibility.Visible : Visibility.Collapsed;
+        };
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
         RestorePlace();
@@ -56,6 +62,7 @@ public partial class MainWindow : Window
         Nav.SetGroup(TagsTab, W(Loc.GroupNames));
         Nav.SetGroup(FlowTab, W(Loc.GroupSeveral));
         foreach (TabItem tab in Tabs.Items) Nav.SetAbout(tab, About((string)tab.Header));
+        BackToFlow.Content = W(Loc.BackToFlow);
         HelpButton.Content = T("Help");
         SettingsButton.Content = T("Settings");
         LogToggle.Content = LogTitle.Text = T("Debug Log");
@@ -82,7 +89,19 @@ public partial class MainWindow : Window
         }));
 
     /// <summary>Shows the screen of a function.</summary>
-    public void Open(ITabPanel panel) => Tabs.SelectedItem = Tabs.Items.Cast<TabItem>().First(tab => tab.Content == panel);
+    /// <param name="fromFlow">Offers the way back to the workflow for as long as that screen stays open.</param>
+    public void Open(ITabPanel panel, bool fromFlow = false)
+    {
+        var tab = Tabs.Items.Cast<TabItem>().First(tab => tab.Content == panel);
+        _fromFlow = fromFlow ? tab : null;
+        Tabs.SelectedItem = tab;
+        BackToFlow.Visibility = _fromFlow != null ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>The function that a workflow step has opened, while it is shown.</summary>
+    private TabItem? _fromFlow;
+
+    private void BackToFlowClick(object sender, RoutedEventArgs e) => Tabs.SelectedItem = FlowTab;
 
     private void BindShortcuts()
     {

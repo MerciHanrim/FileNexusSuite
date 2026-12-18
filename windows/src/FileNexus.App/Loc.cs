@@ -140,6 +140,7 @@ public static partial class Loc
         [HelpFlowSafe] = new() { ["ko"] = "<b>원본 파일은 절대 바뀌지 않으며</b>, 이미 있는 파일을 덮어쓰지도 않습니다. 같은 이름이 있으면 새 파일에 번호를 붙입니다. <code>[실행 취소]</code>는 저장한 파일을 휴지통으로 보냅니다.", ["ja"] = "<b>元のファイルは一切変更されず</b>、既にあるファイルも上書きしません。同じ名前がある場合は新しいファイルに番号を付けます。<code>[元に戻す]</code> は保存したファイルをごみ箱に移動します。", ["zh_cn"] = "<b>原始文件绝不会被修改</b>，已有的文件也不会被覆盖：同名时新文件会加上编号。<code>[撤销]</code> 会把已保存的文件移到回收站。", ["zh_tw"] = "<b>原始檔案絕不會被修改</b>，已有的檔案也不會被覆寫：同名時新檔案會加上編號。<code>[復原]</code> 會把已儲存的檔案移到資源回收筒。" },
         [HelpGoFlow] = new() { ["ko"] = "Workflow로 이동", ["ja"] = "Workflow へ移動", ["zh_cn"] = "前往 Workflow", ["zh_tw"] = "前往 Workflow" },
         [StepFailed] = new() { ["ko"] = "%1 처리 실패", ["ja"] = "%1 を処理できませんでした", ["zh_cn"] = "无法处理 %1", ["zh_tw"] = "無法處理 %1" },
+        [BackToFlow] = new() { ["ko"] = "Workflow로 돌아가기", ["ja"] = "Workflow に戻る", ["zh_cn"] = "返回 Workflow", ["zh_tw"] = "返回 Workflow" },
         [About] = new() { ["ko"] = "정보", ["ja"] = "情報", ["zh_cn"] = "关于", ["zh_tw"] = "關於" },
         [VersionIs] = new() { ["ko"] = "버전 %1", ["ja"] = "バージョン %1", ["zh_cn"] = "版本 %1", ["zh_tw"] = "版本 %1" },
         [OnThisPc] = new()
@@ -387,6 +388,7 @@ public static partial class Loc
     public const string HelpFlowSafe = "<b>Original files are never modified</b>, and a file that already exists is never replaced: the new one gets a number. <code>[Undo]</code> moves the saved files to the Recycle Bin.";
     public const string HelpGoFlow = "Go to Workflow";
     public const string StepFailed = "Could not process %1";
+    public const string BackToFlow = "Back to Workflow";
     public const string About = "About";
     public const string VersionIs = "Version %1";
     public const string OnThisPc = "Files are processed on this PC only. The program does not connect to the internet.";

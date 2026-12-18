@@ -52,6 +52,9 @@
       <TabItem x:Name="BatchTab" Header="Batch Renamer" local:Icon.Kind="rename_line"><local:BatchPanel x:Name="Batch"/></TabItem>
       <TabItem x:Name="FlowTab" Header="Workflow" local:Icon.Kind="flow_line"><local:WorkflowPanel x:Name="Flow"/></TabItem>
     </TabControl>
+    <!-- Shown in a function that was opened from a workflow step, next to its title -->
+    <Button x:Name="BackToFlow" Grid.ColumnSpan="2" Visibility="Collapsed" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,26,0" Height="34" Padding="12,0" BorderThickness="1"
+            local:Icon.Kind="undo_line" Click="BackToFlowClick"/>
 
     <Border x:Name="LogArea" Grid.Row="1" Grid.Column="1" Visibility="Collapsed" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="26,8,20,10">
       <DockPanel>

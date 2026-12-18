@@ -212,6 +212,13 @@ public partial class TagPanel : UserControl, ITabPanel
     private static List<string> SplitList(string text) => [.. text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Distinct()];
     private List<string> Tags => SplitList(TagField.Text);
 
+    /// <summary>For a workflow, which only adds tags: shows the options for adding, with the cursor where the tags go.</summary>
+    public void ShowAdding()
+    {
+        if (ModeBox.IsEnabled) ModeBox.SelectedIndex = (int)Mode.Add;
+        Dispatcher.BeginInvoke(() => TagField.Focus(), System.Windows.Threading.DispatcherPriority.Input);
+    }
+
     /// <summary>For a workflow: the rule that adds the tags entered here, whatever the mode shown, and how they will read. Null without tags.</summary>
     public (Func<string, string?> Rule, string Shown)? AddingTags
     {

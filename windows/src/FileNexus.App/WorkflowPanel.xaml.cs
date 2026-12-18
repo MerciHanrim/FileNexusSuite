@@ -158,7 +158,8 @@ public partial class WorkflowPanel : UserControl, ITabPanel
     private void Open(WorkflowStep step)
     {
         if (Main is not { } main) return;
-        main.Open(step switch { WorkflowStep.Fix => main.Bulk, WorkflowStep.Merge => main.Merger, WorkflowStep.Epub => main.Converter, _ => main.Tags });
+        main.Open(step switch { WorkflowStep.Fix => main.Bulk, WorkflowStep.Merge => main.Merger, WorkflowStep.Epub => main.Converter, _ => main.Tags }, fromFlow: true);
+        if (step == WorkflowStep.Tag) main.Tags.ShowAdding();
     }
 
     // ── Settings ─────────────────────────────────────────────────
