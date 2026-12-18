@@ -44,6 +44,7 @@ The installed app saves to `Documents\File Nexus Suite` unless you choose anothe
 | **Bulk Fixer** | Repairs broken lines in many files at once |
 | **Tag Editor** | Adds or removes `[tags]` in file names |
 | **Batch Renamer** | Renames and numbers folders and files by a rule |
+| **Workflow** | Runs several of these in a row with one click |
 
 ## Text Merger
 
@@ -81,6 +82,12 @@ Add tags, remove them or replace old ones with new ones. The new names appear ne
 Give photos the name of their folder and a number, or rename the folders themselves. Names that would collide are marked in red, and nothing is renamed until they are solved.
 
 <p align="center"><img src="./docs/images/en/batch-renamer.png" width="800" alt="Batch Renamer numbering photos by the name of their folder"></p>
+
+## Workflow
+
+Run several functions in a row with one click. Add the chapters of a manuscript, and Workflow fixes the line breaks, merges them into one text and makes an e-book of it. A tag can be added to the name at the end. Each step uses the options you last set in its own function. Your files are only read, and nothing is saved if a step fails or you stop.
+
+<p align="center"><img src="./docs/images/en/workflow.png" width="800" alt="Workflow after turning seven chapters into one e-book in three steps"></p>
 
 ## Made to be safe
 

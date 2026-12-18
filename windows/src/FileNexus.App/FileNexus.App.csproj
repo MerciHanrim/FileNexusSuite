@@ -11,7 +11,7 @@
     <RootNamespace>FileNexus.App</RootNamespace>
     <Product>File Nexus Suite</Product>
     <Copyright>Copyright © 2026 Hanrim</Copyright>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

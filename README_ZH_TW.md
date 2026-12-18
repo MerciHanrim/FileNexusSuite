@@ -34,7 +34,7 @@ File Nexus Suite 是一款 Windows 應用程式，適合經常處理大量文字
 >
 > 如果檔案是從上述頁面下載的，請點選**其他資訊**，然後選擇**仍要執行**。想確認是否為原始檔案，可以在 PowerShell 中執行 `Get-FileHash <檔案>`，將得到的 SHA-256 值與該頁面上的值互相比對。全部原始碼都在本儲存庫中公開。
 
-## 六項功能
+## 七項功能
 
 | | |
 |---|---|
@@ -44,6 +44,7 @@ File Nexus Suite 是一款 Windows 應用程式，適合經常處理大量文字
 | **Bulk Fixer** | 一次修復多個檔案的換行 |
 | **Tag Editor** | 新增或移除檔名中的 `[標籤]` |
 | **Batch Renamer** | 依規則重新命名資料夾和檔案並編號 |
+| **Workflow** | 一鍵依序執行多項功能 |
 
 ## Text Merger
 
@@ -81,6 +82,12 @@ File Nexus Suite 是一款 Windows 應用程式，適合經常處理大量文字
 用資料夾名稱加編號為照片命名，或者直接重新命名資料夾。重複的名稱會標為紅色，在解決之前不會變更任何名稱。
 
 <p align="center"><img src="./docs/images/zh_tw/batch-renamer.png" width="800" alt="用資料夾名稱和編號為照片命名的 Batch Renamer"></p>
+
+## Workflow
+
+一鍵依序執行多項功能。加入書稿的各個章節後，它會校正換行、合併為一個文字檔，並製作成電子書，最後還可以為檔名加上標籤。每個步驟都使用您在對應功能中最後設定的選項。原始檔案只會被讀取；如果某個步驟失敗或您中途停止，則不會儲存任何內容。
+
+<p align="center"><img src="./docs/images/zh_tw/workflow.png" width="800" alt="用三個步驟把七個章節製作成一本電子書的 Workflow"></p>
 
 ## 放心使用
 

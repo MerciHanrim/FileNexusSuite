@@ -2,7 +2,7 @@
 
 **English** | [한국어](./README_KO.md)
 
-This folder holds the native Windows version. The core logic, all six functions, the settings and the help are in place.
+This folder holds the native Windows version. The core logic, all seven functions, the settings and the help are in place.
 
 | Folder | Contents |
 |---|---|
@@ -63,6 +63,8 @@ python tools/compare.py ..\python <work folder>
 - **Text Fixer, saving:** If the `[Fixed]` file exists already, you are asked (keep both, overwrite, or close to cancel).
 - **Text Fixer, very long lines:** Lines of more than 4,000 characters are split about every 2,000 characters on the screen only. Saving and copying do not split them.
 - **Bulk Fixer, saving:** If a file with the same name exists, you are asked. Files with the same name from different folders are numbered, so all of them are kept in one output folder; in v1 the later file replaced the earlier one. A file that is itself in the list is never overwritten.
+- **Bulk Fixer, undo (v2.1):** The corrected texts and reports of the last run go to the recycle bin. Corrected texts of an earlier run that lie next to their source are not added again with a folder.
+- **Workflow (v2.1):** A seventh function that runs line-break correction, merging, EPUB conversion and tagging in a row. It works in a temporary folder, reads the source files only, and hands over the results when every step has succeeded.
 - **Bulk Fixer, adding folders:** Several folders dropped at once are all added; v1 added only the first. Encoding reports are not picked up from folders.
 - **Bulk Fixer, preserving the folder structure:** When the files are on different drives, the results go directly into the output folder. In v1 all of them failed.
 - **Bulk Fixer, stopping:** It stops without waiting for the current file to finish and says how many files were processed.
