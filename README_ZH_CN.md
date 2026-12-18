@@ -12,10 +12,7 @@
 
 [English](./README.md) · [한국어](./README_KO.md) · [日本語](./README_JA.md) · **简体中文** · [繁體中文](./README_ZH_TW.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/zh_cn/bulk-fixer-dark.png">
-  <img src="./docs/images/zh_cn/bulk-fixer.png" width="860" alt="Bulk Fixer 修复七个文件后的界面，以及选项和预览">
-</picture>
+<img src="./docs/images/zh_cn/demo.gif" width="860" alt="15 秒演示：拖入八个文件并合并，修复换行，为文件名添加标签">
 
 </div>
 
@@ -67,6 +64,11 @@ File Nexus Suite 是一款 Windows 应用，适合经常处理大量文本文件
 想对比一篇文字修复前后的差别，请使用 Text Fixer；要处理整个文件夹，请使用 Bulk Fixer。修复后的文字会保存为新文件，点击**继续处理**即可在下一项功能中直接打开，例如进行合并。
 
 <p align="center"><img src="./docs/images/zh_cn/text-fixer.png" width="800" alt="并排显示原始文本与修复后的文本并标出更改的 Text Fixer"></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/zh_cn/bulk-fixer-dark.png">
+  <img src="./docs/images/zh_cn/bulk-fixer.png" width="800" alt="Bulk Fixer 修复七个文件后的界面，以及选项和预览">
+</picture></p>
 
 ## Tag Editor
 

@@ -12,10 +12,7 @@
 
 [English](./README.md) · [한국어](./README_KO.md) · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · **繁體中文**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/zh_tw/bulk-fixer-dark.png">
-  <img src="./docs/images/zh_tw/bulk-fixer.png" width="860" alt="Bulk Fixer 修復七個檔案後的畫面，以及選項和預覽">
-</picture>
+<img src="./docs/images/zh_tw/demo.gif" width="860" alt="15 秒示範：拖入八個檔案並合併，修復換行，為檔名加上標籤">
 
 </div>
 
@@ -67,6 +64,11 @@ File Nexus Suite 是一款 Windows 應用程式，適合經常處理大量文字
 想比較一篇文字修復前後的差別，請使用 Text Fixer；要處理整個資料夾，請使用 Bulk Fixer。修復後的文字會儲存為新檔案，點選**繼續處理**即可在下一項功能中直接開啟，例如進行合併。
 
 <p align="center"><img src="./docs/images/zh_tw/text-fixer.png" width="800" alt="並排顯示原始文字與修復後文字並標出變更的 Text Fixer"></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/zh_tw/bulk-fixer-dark.png">
+  <img src="./docs/images/zh_tw/bulk-fixer.png" width="800" alt="Bulk Fixer 修復七個檔案後的畫面，以及選項和預覽">
+</picture></p>
 
 ## Tag Editor
 

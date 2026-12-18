@@ -12,10 +12,7 @@
 
 [English](./README.md) · [한국어](./README_KO.md) · **日本語** · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/ja/bulk-fixer-dark.png">
-  <img src="./docs/images/ja/bulk-fixer.png" width="860" alt="Bulk Fixer で 7 個のファイルを修正した画面。オプションとプレビュー付き">
-</picture>
+<img src="./docs/images/ja/demo.gif" width="860" alt="15 秒のデモ：8 個のファイルをドロップして結合し、改行を修正し、ファイル名にタグを付ける">
 
 </div>
 
@@ -67,6 +64,11 @@ PDF や古い文書からコピーした文章は、文の途中で改行され�
 ひとつの文章を修正の前後で見比べるなら Text Fixer、フォルダごと処理するなら Bulk Fixer をお使いください。修正した文章は新しいファイルとして保存され、**続けて作業**を押すと、結合など次の機能でそのまま開けます。
 
 <p align="center"><img src="./docs/images/ja/text-fixer.png" width="800" alt="元のテキストと修正済みテキストを並べ、変更箇所に印を付けた Text Fixer"></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/ja/bulk-fixer-dark.png">
+  <img src="./docs/images/ja/bulk-fixer.png" width="800" alt="Bulk Fixer で 7 個のファイルを修正した画面。オプションとプレビュー付き">
+</picture></p>
 
 ## Tag Editor
 

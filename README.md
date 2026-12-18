@@ -12,10 +12,7 @@
 
 **English** · [한국어](./README_KO.md) · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/en/bulk-fixer-dark.png">
-  <img src="./docs/images/en/bulk-fixer.png" width="860" alt="Bulk Fixer with seven corrected files, the options and a preview">
-</picture>
+<img src="./docs/images/en/demo.gif" width="860" alt="A 15-second demo: eight files are dropped and merged, line breaks are fixed, and tags are added to file names">
 
 </div>
 
@@ -67,6 +64,11 @@ Text copied from a PDF or an old document often breaks in the middle of a senten
 Use Text Fixer to compare one text before and after, and Bulk Fixer for a whole folder. The corrected texts are saved as new files, and **Continue with…** opens them in the next function, for example to merge them.
 
 <p align="center"><img src="./docs/images/en/text-fixer.png" width="800" alt="Text Fixer showing the original and the fixed text side by side with the changes marked"></p>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/images/en/bulk-fixer-dark.png">
+  <img src="./docs/images/en/bulk-fixer.png" width="800" alt="Bulk Fixer with seven corrected files, the options and a preview">
+</picture></p>
 
 ## Tag Editor
 
