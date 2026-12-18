@@ -514,7 +514,7 @@ public partial class FixerPanel : UserControl, ITabPanel
     {
         var dialog = new SaveFileDialog
         {
-            Title = T("Save As…"), Filter = FileTypes, DefaultExt = ".txt", InitialDirectory = AppConfig.Nearest(AppConfig.OutputDir),
+            Title = T("Save As…"), Filter = FileTypes, DefaultExt = ".txt", InitialDirectory = AppConfig.Nearest(AppConfig.DialogFolder(_path)),
             FileName = "[Fixed]" + (_path != null ? Path.GetFileName(_path) : "text.txt"),
         };
         if (dialog.ShowDialog(Owner) == true) Write(dialog.FileName);

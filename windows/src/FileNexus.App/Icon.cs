@@ -91,6 +91,8 @@ public sealed class Icon : FrameworkElement
         ["undo_line"] = new(null, "M8.5 4.5L4 9l4.5 4.5M4 9h10.5a5 5 0 0 1 0 10H9"),
         ["add_file_line"] = new(null, "M13 3H6v18h12V8zM13 3v5h5M12 11.5v6M9 14.5h6"),
         ["check_line"] = new(null, "M5.5 12.5l4.5 4.5 8.5-9.5"),
+        ["flow_line"] = new(null, "M4 4h7v5H4zM13 15h7v5h-7zM7.5 9v5.5a3 3 0 0 0 3 3H13"),
+        ["shield_line"] = new(null, "M12 3l7 2.8v5.4c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V5.8zM9 12l2.2 2.2 4-4.4"),
         ["next_line"] = new(null, "M4 5v5a4 4 0 0 0 4 4h12M15.5 9.5L20 14l-4.5 4.5"),
         // dialog symbols
         ["info"] = new(Circle(12, 7.4, 1.6), "M12 11v6"),

@@ -34,6 +34,9 @@ public sealed class FixSettings
     /// <summary>The user has changed an option.</summary>
     public event Action? Changed;
 
+    /// <summary>The name of the preset in use, as the list shows it.</summary>
+    public string Preset => _preset.SelectedItem as string ?? "";
+
     public LineFixOptions Value => new(_join.IsChecked == true, _collapse.IsChecked == true, _blankCount.Value, _space.IsChecked == true,
         _split.IsChecked == true, _splitLength.Value, (LanguageMode)Math.Max(0, _language.SelectedIndex));
 

@@ -32,6 +32,9 @@ public partial class BulkPanel : UserControl, ITabPanel
     public bool Wants(string[] paths) => paths.Length > 0 && paths.All(BulkFixer.IsText);
     public void Take(string[] paths) => Add(paths);
 
+    /// <summary>For a workflow: the options as they are set here.</summary>
+    public (LineFixOptions Options, string Preset) FixChoice => (Options.Settings.Value, Options.Settings.Preset);
+
     private static string T(string source, params object[] args) => Loc.Tr("BulkFixerPanel", source, args);
     private Window Owner => Window.GetWindow(this);
 
@@ -73,7 +76,7 @@ public partial class BulkPanel : UserControl, ITabPanel
 
     public void LoadSettings(JsonObject s)
     {
-        Folder.Text = AppConfig.Get(s, "out_dir", AppConfig.OutputDir);
+        Folder.Text = AppConfig.Get(s, "out_dir", AppConfig.TabFolder);
         KeepFolders.IsChecked = AppConfig.Get(s, "keep_structure", false);
         Options.Settings.Load(s, novel: false, SplitKeys);
         FolderChanged();

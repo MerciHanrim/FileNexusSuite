@@ -50,6 +50,7 @@
       <TabItem x:Name="BulkTab" Header="Bulk Fixer" local:Icon.Kind="bulk_line"><local:BulkPanel x:Name="Bulk"/></TabItem>
       <TabItem x:Name="TagsTab" Header="Tag Editor" local:Icon.Kind="tag_line"><local:TagPanel x:Name="Tags"/></TabItem>
       <TabItem x:Name="BatchTab" Header="Batch Renamer" local:Icon.Kind="rename_line"><local:BatchPanel x:Name="Batch"/></TabItem>
+      <TabItem x:Name="FlowTab" Header="Workflow" local:Icon.Kind="flow_line"><local:WorkflowPanel x:Name="Flow"/></TabItem>
     </TabControl>
 
     <Border x:Name="LogArea" Grid.Row="1" Grid.Column="1" Visibility="Collapsed" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="0,1,0,0" Padding="26,8,20,10">

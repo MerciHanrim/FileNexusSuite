@@ -54,6 +54,10 @@ public partial class ConvertPanel : UserControl, ITabPanel
         Add(paths);
     }
 
+    /// <summary>For a workflow: author, language, chapters and cover as they are set here. The title is left to the workflow.</summary>
+    public EpubMetadata BookInfo => new("", AuthorField.Text.Trim() is { Length: > 0 } author ? author : T("Unknown"), BookLanguages[Math.Max(0, LanguageBox.SelectedIndex)].Code,
+        Mode: (ChapterMode)Math.Max(0, ChapterBox.SelectedIndex), Cover: _cover);
+
     private static string T(string source, params object[] args) => Loc.Tr("TextConverterPanel", source, args);
     private Window Owner => Window.GetWindow(this);
     private string SourceExtension => _toText ? ".epub" : ".txt";
@@ -145,7 +149,7 @@ public partial class ConvertPanel : UserControl, ITabPanel
 
     public void LoadSettings(JsonObject s)
     {
-        Folder.Text = AppConfig.Get(s, "output_dir", AppConfig.OutputDir);
+        Folder.Text = AppConfig.Get(s, "output_dir", AppConfig.TabFolder);
         Separator.IsChecked = AppConfig.Get(s, "chk_sep", true);
         Titles.IsChecked = AppConfig.Get(s, "chk_ttl", true);
         Trim.IsChecked = AppConfig.Get(s, "chk_trim", true);

@@ -18,7 +18,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _panels = [(Merger, "Text Merger", "text_merger"), (Converter, "Text Converter", "text_converter"), (Tags, "Tag Editor", "tag_editor"),
-            (Batch, "Batch Renamer", "batch"), (Fixer, "Text Fixer", "text_fixer"), (Bulk, "Bulk Fixer", "bulk_fixer")];
+            (Batch, "Batch Renamer", "batch"), (Fixer, "Text Fixer", "text_fixer"), (Bulk, "Bulk Fixer", "bulk_fixer"), (Flow, "Workflow", "workflow")];
         VersionText.Text = $"v{App.Version} · {App.Copyright}";
         Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         Width = Math.Min(Width, SystemParameters.WorkArea.Width);
@@ -39,6 +39,7 @@ public partial class MainWindow : Window
     /// <summary>What a function does, in one line.</summary>
     public static string About(string function) => Loc.Tr("FileNexusSuite", function switch
     {
+        "Workflow" => Loc.FlowAbout,
         "Text Merger" => "Merge multiple files into a single text",
         "Text Converter" => "Convert between TXT and EPUB formats",
         "Text Fixer" => "Fix line breaks in a single TXT file",
@@ -53,6 +54,7 @@ public partial class MainWindow : Window
         static string W(string source) => Loc.Tr("Window", source);
         Nav.SetGroup(MergerTab, W(Loc.GroupContents));
         Nav.SetGroup(TagsTab, W(Loc.GroupNames));
+        Nav.SetGroup(FlowTab, W(Loc.GroupSeveral));
         foreach (TabItem tab in Tabs.Items) Nav.SetAbout(tab, About((string)tab.Header));
         HelpButton.Content = T("Help");
         SettingsButton.Content = T("Settings");
@@ -79,12 +81,15 @@ public partial class MainWindow : Window
             panel.Take(files);
         }));
 
+    /// <summary>Shows the screen of a function.</summary>
+    public void Open(ITabPanel panel) => Tabs.SelectedItem = Tabs.Items.Cast<TabItem>().First(tab => tab.Content == panel);
+
     private void BindShortcuts()
     {
         CommandBindings.Clear();
         InputBindings.Clear();
         var keys = AppConfig.Shortcuts;
-        TabItem[] tabs = [MergerTab, ConverterTab, TagsTab, BatchTab, FixerTab, BulkTab];   // the order of the shortcuts, as in v1.x
+        TabItem[] tabs = [MergerTab, ConverterTab, TagsTab, BatchTab, FixerTab, BulkTab, FlowTab];   // the order of the shortcuts, as in v1.x
         for (int i = 0; i < keys.Length; i++)
         {
             if (Shortcut.Parse(keys[i]) is not { } shortcut) continue;

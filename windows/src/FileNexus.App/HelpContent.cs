@@ -8,7 +8,7 @@ public sealed record HelpSection(string Icon, string Title, string Subtitle, str
 public static class HelpContent
 {
     public const string Intro =
-        "File Nexus Suite is an integrated file utility for managing text, e-books, and media files. Text merging, EPUB conversion, file-name tag editing, batch renaming, line-break correction, and bulk fixing — six core features, all in one window.";
+        "File Nexus Suite is an integrated file utility for managing text, e-books, and media files. Text merging, EPUB conversion, file-name tag editing, batch renaming, line-break correction, and bulk fixing — six core features in one window, and Workflow to run several of them in a row.";
 
     public const string Formats = "TXT  MD  CSV  LOG  JSON  XML  HTML  PY  DOCX  PDF  XLSX  HWPX";
 
@@ -121,6 +121,17 @@ public static class HelpContent
             new("warn", "<b>Renaming takes effect immediately.</b> You can undo once with <code>[Undo]</code>, but the data is lost when you run another task or close the window."),
             new("warn", "The specified parent folder itself is not modified. Only its contents are renamed."),
         ]),
+        new("flow_line", "Workflow", Loc.HelpFlowSub, Loc.HelpFlowText,
+        [
+            new("step", Loc.HelpFlowAdd),
+            new("step", Loc.HelpFlowSteps),
+            new("step", Loc.HelpFlowOptions),
+            new("step", Loc.HelpFlowName),
+            new("step", Loc.HelpFlowRun),
+            new("divider", ""),
+            new("info", Loc.HelpFlowStop),
+            new("warn", Loc.HelpFlowSafe),
+        ]),
         new("keyboard_line", "Shortcuts & Tips", "",
             "Use keyboard shortcuts to navigate quickly. All shortcuts can be customized in Settings.",
         [
@@ -130,6 +141,7 @@ public static class HelpContent
             new("shortcut", "Go to Batch Renamer", "4"),
             new("shortcut", "Go to Text Fixer", "5"),
             new("shortcut", "Go to Bulk Fixer", "6"),
+            new("shortcut", Loc.HelpGoFlow, "7"),
             new("shortcut", "Search text in Text Fixer", "Ctrl+F"),
             new("shortcut", "Open Settings — change theme, language, and shortcuts", "⚙ Settings (bottom left)"),
             new("tip", "Settings (theme, language, shortcuts) are saved automatically on exit and restored on next launch."),

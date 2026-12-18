@@ -1,0 +1,32 @@
+<UserControl x:Class="FileNexus.App.WorkflowPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:FileNexus.App" Background="Transparent">
+  <DockPanel>
+    <local:RunBar x:Name="Run" DockPanel.Dock="Bottom" Started="Start" Stopped="Stop" Undone="Undo"/>
+    <Grid Margin="26,0,15,18">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition Width="323"/></Grid.ColumnDefinitions>
+
+      <local:FileCard x:Name="Files" FilesWanted="PickFiles" FolderWanted="PickFolder" RowsChanged="ListChanged"/>
+
+      <!-- The steps and where their result goes. The column is wider than they are, for the scroll bar -->
+      <ScrollViewer Grid.Column="2" Style="{StaticResource HintScroll}">
+        <StackPanel Width="312" HorizontalAlignment="Left" Margin="0,2,0,0">
+          <DockPanel Margin="0,0,0,8">
+            <TextBlock x:Name="StepsTitle" FontWeight="Bold"/>
+            <TextBlock x:Name="StepsNote" Margin="8,0,0,0" FontSize="12.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>
+          </DockPanel>
+          <StackPanel x:Name="Cards"/>
+          <StackPanel x:Name="NameArea">
+            <TextBlock x:Name="NameTitle" Style="{StaticResource Heading}" Margin="0,16,0,8"/>
+            <TextBox x:Name="NameField" Style="{StaticResource Field}"/>
+          </StackPanel>
+          <TextBlock x:Name="FolderTitle" Style="{StaticResource Heading}" Margin="0,16,0,8"/>
+          <local:FolderBox x:Name="Folder"/>
+          <CheckBox x:Name="LastOnly" Style="{StaticResource Switch}" Margin="0,6,0,0"/>
+          <TextBlock x:Name="LastOnlyNote" FontSize="12.5" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>

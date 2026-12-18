@@ -97,6 +97,68 @@ public static partial class Loc
             ["zh_cn"] = "可使用与 Ctrl 或 Alt 的组合键，或 F1～F24 键。如果选择其他功能的快捷键，两者会互换。",
             ["zh_tw"] = "可使用與 Ctrl 或 Alt 的組合鍵，或 F1～F24 鍵。如果選擇其他功能的快速鍵，兩者會互換。",
         },
+        [GroupSeveral] = new() { ["ko"] = "여러 작업", ["ja"] = "まとめて処理", ["zh_cn"] = "连续处理", ["zh_tw"] = "連續處理" },
+        [FlowAbout] = new() { ["ko"] = "여러 작업을 순서대로 한 번에 실행합니다", ["ja"] = "複数の処理を順番に一度で実行します", ["zh_cn"] = "按顺序一次执行多项处理", ["zh_tw"] = "依序一次執行多項處理" },
+        [FlowSteps] = new() { ["ko"] = "할 일", ["ja"] = "処理内容", ["zh_cn"] = "处理步骤", ["zh_tw"] = "處理步驟" },
+        [FlowOrder] = new() { ["ko"] = "위에서 아래로 실행합니다", ["ja"] = "上から順に実行します", ["zh_cn"] = "从上到下依次执行", ["zh_tw"] = "由上到下依序執行" },
+        [StepFix] = new() { ["ko"] = "줄바꿈 교정", ["ja"] = "改行を修正", ["zh_cn"] = "校正换行", ["zh_tw"] = "校正換行" },
+        [StepMerge] = new() { ["ko"] = "하나로 병합", ["ja"] = "1つに結合", ["zh_cn"] = "合并为一个", ["zh_tw"] = "合併為一個" },
+        [StepEpub] = new() { ["ko"] = "EPUB으로 변환", ["ja"] = "EPUBに変換", ["zh_cn"] = "转换为 EPUB", ["zh_tw"] = "轉換為 EPUB" },
+        [StepTag] = new() { ["ko"] = "이름에 태그 붙이기", ["ja"] = "名前にタグを付ける", ["zh_cn"] = "为名称添加标签", ["zh_tw"] = "為名稱加上標籤" },
+        [ChangeOptions] = new() { ["ko"] = "옵션 바꾸기", ["ja"] = "オプションを変更", ["zh_cn"] = "更改选项", ["zh_tw"] = "變更選項" },
+        [NoTag] = new() { ["ko"] = "Tag Editor에서 태그를 먼저 입력하세요", ["ja"] = "先に Tag Editor でタグを入力してください", ["zh_cn"] = "请先在 Tag Editor 中输入标签", ["zh_tw"] = "請先在 Tag Editor 中輸入標籤" },
+        [WithSeparator] = new() { ["ko"] = "파일 구분선 있음", ["ja"] = "区切り線あり", ["zh_cn"] = "有文件分隔线", ["zh_tw"] = "有檔案分隔線" },
+        [NoSeparator] = new() { ["ko"] = "파일 구분선 없음", ["ja"] = "区切り線なし", ["zh_cn"] = "无文件分隔线", ["zh_tw"] = "無檔案分隔線" },
+        [WithCover] = new() { ["ko"] = "표지 있음", ["ja"] = "表紙あり", ["zh_cn"] = "有封面", ["zh_tw"] = "有封面" },
+        [WithoutCover] = new() { ["ko"] = "표지 없음", ["ja"] = "表紙なし", ["zh_cn"] = "无封面", ["zh_tw"] = "無封面" },
+        [ResultName] = new() { ["ko"] = "결과 이름", ["ja"] = "結果の名前", ["zh_cn"] = "结果名称", ["zh_tw"] = "結果名稱" },
+        [BlankName] = new() { ["ko"] = "비워두면 %1", ["ja"] = "空欄の場合は %1", ["zh_cn"] = "留空则为 %1", ["zh_tw"] = "留空則為 %1" },
+        [BlankNameFolder] = new() { ["ko"] = "비워두면 폴더 이름", ["ja"] = "空欄の場合はフォルダー名", ["zh_cn"] = "留空则使用文件夹名称", ["zh_tw"] = "留空則使用資料夾名稱" },
+        [LastOnly] = new() { ["ko"] = "마지막 결과만 저장", ["ja"] = "最後の結果だけ保存", ["zh_cn"] = "只保存最终结果", ["zh_tw"] = "只儲存最終結果" },
+        [LastOnlyNote] = new() { ["ko"] = "중간에 만든 파일은 남기지 않습니다. 이미 있는 파일은 덮어쓰지 않습니다.", ["ja"] = "途中で作成したファイルは残しません。既にあるファイルは上書きしません。", ["zh_cn"] = "不保留中途生成的文件。已有的文件不会被覆盖。", ["zh_tw"] = "不保留中途產生的檔案。已有的檔案不會被覆寫。" },
+        [RunAll] = new() { ["ko"] = "한 번에 실행", ["ja"] = "まとめて実行", ["zh_cn"] = "一键执行", ["zh_tw"] = "一鍵執行" },
+        [FlowEmpty] = new() { ["ko"] = "파일을 추가하고 할 일을 켜세요.", ["ja"] = "ファイルを追加し、必要な処理をオンにしてください。", ["zh_cn"] = "请添加文件并开启需要的步骤。", ["zh_tw"] = "請新增檔案並開啟需要的步驟。" },
+        [FlowNoStep] = new() { ["ko"] = "할 일을 하나 이상 켜세요.", ["ja"] = "処理を1つ以上オンにしてください。", ["zh_cn"] = "请至少开启一个步骤。", ["zh_tw"] = "請至少開啟一個步驟。" },
+        [FlowReady] = new() { ["ko"] = "파일 %1개를 %2단계로 처리할 준비가 됐습니다", ["ja"] = "%1個のファイルを%2ステップで処理できます", ["zh_cn"] = "可以分 %2 步处理 %1 个文件", ["zh_tw"] = "可以分 %2 步處理 %1 個檔案" },
+        [FlowDone] = new() { ["ko"] = "완료 — 파일 %1개 저장", ["ja"] = "完了 — %1個のファイルを保存", ["zh_cn"] = "完成 — 已保存 %1 个文件", ["zh_tw"] = "完成 — 已儲存 %1 個檔案" },
+        [FlowFailed] = new() { ["ko"] = "'%1' 단계에서 멈췄습니다", ["ja"] = "「%1」で停止しました", ["zh_cn"] = "在“%1”步骤停止", ["zh_tw"] = "在「%1」步驟停止" },
+        [FlowNothingSaved] = new() { ["ko"] = "저장된 파일이 없습니다.", ["ja"] = "保存されたファイルはありません。", ["zh_cn"] = "没有保存任何文件。", ["zh_tw"] = "沒有儲存任何檔案。" },
+        [FlowKept] = new() { ["ko"] = "그 전에 만든 파일 %1개는 저장됐습니다.", ["ja"] = "それまでに作成した%1個のファイルは保存されました。", ["zh_cn"] = "此前生成的 %1 个文件已保存。", ["zh_tw"] = "此前產生的 %1 個檔案已儲存。" },
+        [FlowCancelled] = new() { ["ko"] = "중단했습니다", ["ja"] = "中断しました", ["zh_cn"] = "已停止", ["zh_tw"] = "已停止" },
+        [FlowUndone] = new() { ["ko"] = "파일 %1개를 휴지통으로 보냈습니다", ["ja"] = "%1個のファイルをごみ箱に移動しました", ["zh_cn"] = "已将 %1 个文件移到回收站", ["zh_tw"] = "已將 %1 個檔案移到資源回收筒" },
+        [FilesDone] = new() { ["ko"] = "파일 %1개 완료", ["ja"] = "%1個完了", ["zh_cn"] = "已完成 %1 个文件", ["zh_tw"] = "已完成 %1 個檔案" },
+        [StepWorking] = new() { ["ko"] = "진행 중…", ["ja"] = "処理中…", ["zh_cn"] = "处理中…", ["zh_tw"] = "處理中…" },
+        [FlowDamaged] = new() { ["ko"] = "손상 글자가 있는 파일 %1개", ["ja"] = "破損文字のあるファイル %1個", ["zh_cn"] = "%1 个文件含损坏字符", ["zh_tw"] = "%1 個檔案含損壞字元" },
+        [HelpFlowSub] = new() { ["ko"] = "여러 기능을 순서대로 한 번에 실행합니다", ["ja"] = "複数の機能を順番に一度で実行します", ["zh_cn"] = "按顺序一次执行多项功能", ["zh_tw"] = "依序一次執行多項功能" },
+        [HelpFlowText] = new() { ["ko"] = "Workflow는 TXT 파일을 한 번의 클릭으로 최대 네 단계까지 처리합니다. 줄바꿈 교정, 하나로 병합, EPUB으로 변환, 이름에 태그 붙이기 순서이며, 각 단계는 앞 단계의 결과로 작업합니다.", ["ja"] = "Workflow は TXT ファイルをワンクリックで最大4つのステップに通します。改行の修正、1つに結合、EPUBに変換、名前にタグを付ける、の順で、各ステップは前のステップの結果を処理します。", ["zh_cn"] = "Workflow 可一键让 TXT 文件依次经过最多四个步骤：校正换行、合并为一个、转换为 EPUB、为名称添加标签。每个步骤处理上一步的结果。", ["zh_tw"] = "Workflow 可一鍵讓 TXT 檔案依序經過最多四個步驟：校正換行、合併為一個、轉換為 EPUB、為名稱加上標籤。每個步驟處理上一步的結果。" },
+        [HelpFlowAdd] = new() { ["ko"] = "<b>파일 추가</b> — <code>[파일 추가]</code>나 <code>[폴더 추가]</code>를 누르거나 TXT 파일을 끌어다 놓습니다. 병합은 목록 순서대로 합니다.", ["ja"] = "<b>ファイルを追加</b> — <code>[ファイル追加]</code> または <code>[フォルダー追加]</code> をクリックするか、TXT ファイルをドラッグ＆ドロップします。結合はリストの順に行います。", ["zh_cn"] = "<b>添加文件</b> — 点击 <code>[添加文件]</code> 或 <code>[添加文件夹]</code>，或拖放 TXT 文件。合并时按列表顺序进行。", ["zh_tw"] = "<b>新增檔案</b> — 按一下 <code>[新增檔案]</code> 或 <code>[新增資料夾]</code>，或拖放 TXT 檔案。合併時依清單順序進行。" },
+        [HelpFlowSteps] = new() { ["ko"] = "<b>할 일 고르기</b> — 단계마다 스위치로 켜고 끕니다. 항상 위에서 아래로 실행합니다.", ["ja"] = "<b>処理を選ぶ</b> — ステップごとにオン・オフを切り替えます。常に上から順に実行します。", ["zh_cn"] = "<b>选择步骤</b> — 用开关开启或关闭每个步骤。始终从上到下依次执行。", ["zh_tw"] = "<b>選擇步驟</b> — 用開關開啟或關閉每個步驟。一律由上到下依序執行。" },
+        [HelpFlowOptions] = new() { ["ko"] = "<b>옵션</b> — 단계에는 따로 옵션이 없고, 해당 기능에서 정한 옵션을 그대로 씁니다. Bulk Fixer의 프리셋, Text Merger의 파일 구분선, Text Converter의 책 정보와 표지, Tag Editor의 태그입니다. <code>옵션 바꾸기</code>를 누르면 그 기능으로 갑니다.", ["ja"] = "<b>オプション</b> — ステップ独自のオプションはなく、各機能で設定した内容をそのまま使います。Bulk Fixer のプリセット、Text Merger の区切り線、Text Converter の書籍情報と表紙、Tag Editor のタグです。<code>オプションを変更</code> でその機能に移動します。", ["zh_cn"] = "<b>选项</b> — 步骤没有自己的选项，而是沿用对应功能中的设置：Bulk Fixer 的预设、Text Merger 的文件分隔线、Text Converter 的书籍信息和封面、Tag Editor 的标签。点击 <code>更改选项</code> 可前往该功能。", ["zh_tw"] = "<b>選項</b> — 步驟沒有自己的選項，而是沿用對應功能中的設定：Bulk Fixer 的預設、Text Merger 的檔案分隔線、Text Converter 的書籍資訊和封面、Tag Editor 的標籤。按一下 <code>變更選項</code> 可前往該功能。" },
+        [HelpFlowName] = new() { ["ko"] = "<b>결과 이름</b> (병합할 때) — 병합한 텍스트의 이름이자 책 제목입니다. 비워두면 첫 파일이 있는 폴더의 이름을 씁니다.", ["ja"] = "<b>結果の名前</b>（結合する場合）— 結合したテキストの名前であり、本のタイトルです。空欄の場合は最初のファイルがあるフォルダーの名前を使います。", ["zh_cn"] = "<b>结果名称</b>（合并时）— 合并后文本的名称，也是书名。留空则使用第一个文件所在文件夹的名称。", ["zh_tw"] = "<b>結果名稱</b>（合併時）— 合併後文字的名稱，也是書名。留空則使用第一個檔案所在資料夾的名稱。" },
+        [HelpFlowRun] = new() { ["ko"] = "<b><code>[한 번에 실행]</code></b> — 어느 단계까지 왔는지 단계마다 보입니다. <b>마지막 결과만 저장</b>을 끄면 모든 단계의 결과를 저장합니다.", ["ja"] = "<b><code>[まとめて実行]</code></b> — どのステップまで進んだかが表示されます。<b>最後の結果だけ保存</b> をオフにすると、すべてのステップの結果を保存します。", ["zh_cn"] = "<b><code>[一键执行]</code></b> — 各步骤会显示进度。关闭 <b>只保存最终结果</b> 后，将保存每个步骤的结果。", ["zh_tw"] = "<b><code>[一鍵執行]</code></b> — 各步驟會顯示進度。關閉 <b>只儲存最終結果</b> 後，將儲存每個步驟的結果。" },
+        [HelpFlowStop] = new() { ["ko"] = "한 단계가 파일을 처리하지 못하면 거기서 멈추고, 그 뒤의 단계는 실행하지 않습니다. 어떤 파일인지 메시지로 알려 줍니다.", ["ja"] = "あるステップでファイルを処理できない場合はそこで停止し、以降のステップは実行しません。該当するファイルはメッセージに表示されます。", ["zh_cn"] = "如果某个步骤无法处理某个文件，将在该处停止，其后的步骤不会执行。提示信息会指出是哪个文件。", ["zh_tw"] = "如果某個步驟無法處理某個檔案，將在該處停止，其後的步驟不會執行。訊息會指出是哪個檔案。" },
+        [HelpFlowSafe] = new() { ["ko"] = "<b>원본 파일은 절대 바뀌지 않으며</b>, 이미 있는 파일을 덮어쓰지도 않습니다. 같은 이름이 있으면 새 파일에 번호를 붙입니다. <code>[실행 취소]</code>는 저장한 파일을 휴지통으로 보냅니다.", ["ja"] = "<b>元のファイルは一切変更されず</b>、既にあるファイルも上書きしません。同じ名前がある場合は新しいファイルに番号を付けます。<code>[元に戻す]</code> は保存したファイルをごみ箱に移動します。", ["zh_cn"] = "<b>原始文件绝不会被修改</b>，已有的文件也不会被覆盖：同名时新文件会加上编号。<code>[撤销]</code> 会把已保存的文件移到回收站。", ["zh_tw"] = "<b>原始檔案絕不會被修改</b>，已有的檔案也不會被覆寫：同名時新檔案會加上編號。<code>[復原]</code> 會把已儲存的檔案移到資源回收筒。" },
+        [HelpGoFlow] = new() { ["ko"] = "Workflow로 이동", ["ja"] = "Workflow へ移動", ["zh_cn"] = "前往 Workflow", ["zh_tw"] = "前往 Workflow" },
+        [About] = new() { ["ko"] = "정보", ["ja"] = "情報", ["zh_cn"] = "关于", ["zh_tw"] = "關於" },
+        [VersionIs] = new() { ["ko"] = "버전 %1", ["ja"] = "バージョン %1", ["zh_cn"] = "版本 %1", ["zh_tw"] = "版本 %1" },
+        [OnThisPc] = new()
+        {
+            ["ko"] = "파일은 이 PC 안에서만 처리합니다. 프로그램은 인터넷에 접속하지 않습니다.",
+            ["ja"] = "ファイルはこの PC の中だけで処理します。プログラムはインターネットに接続しません。",
+            ["zh_cn"] = "文件只在这台电脑上处理。程序不会连接互联网。",
+            ["zh_tw"] = "檔案只在這台電腦上處理。程式不會連線到網際網路。",
+        },
+        [NewVersion] = new() { ["ko"] = "새 버전 확인", ["ja"] = "新しいバージョンを確認", ["zh_cn"] = "检查新版本", ["zh_tw"] = "檢查新版本" },
+        [Changelog] = new() { ["ko"] = "변경 기록", ["ja"] = "変更履歴", ["zh_cn"] = "更新日志", ["zh_tw"] = "更新日誌" },
+        [InBrowser] = new() { ["ko"] = "버튼을 누르면 브라우저에서 열립니다.", ["ja"] = "ボタンを押すとブラウザーで開きます。", ["zh_cn"] = "点击按钮后在浏览器中打开。", ["zh_tw"] = "按下按鈕後在瀏覽器中開啟。" },
+        [BesideKeep] = new() { ["ko"] = "원본 파일 옆에 저장", ["ja"] = "元のファイルと同じ場所に保存", ["zh_cn"] = "保存在原文件旁边", ["zh_tw"] = "儲存在原始檔案旁邊" },
+        [BesideNote] = new()
+        {
+            ["ko"] = "Text Converter와 Bulk Fixer는 저장 폴더를 비운 채 시작하고, Text Merger와 Text Fixer의 저장 창은 원본이 있는 폴더에서 열립니다. 기능에서 직접 정한 폴더는 바뀌지 않습니다.",
+            ["ja"] = "Text Converter と Bulk Fixer は保存先を空欄にして開始し、Text Merger と Text Fixer の保存ダイアログは元のファイルのフォルダーで開きます。各機能で指定したフォルダーは変わりません。",
+            ["zh_cn"] = "Text Converter 和 Bulk Fixer 的保存位置将留空，Text Merger 和 Text Fixer 的保存窗口会在原文件所在的文件夹打开。在功能中自行指定的文件夹不会改变。",
+            ["zh_tw"] = "Text Converter 和 Bulk Fixer 的儲存位置將留空，Text Merger 和 Text Fixer 的儲存視窗會在原始檔案所在的資料夾開啟。在功能中自行指定的資料夾不會改變。",
+        },
         [LicenseText] = new() { ["ko"] = "라이선스 전문", ["ja"] = "ライセンス全文", ["zh_cn"] = "许可证全文", ["zh_tw"] = "授權條款全文" },
         [BlankTitle] = new()
         {
@@ -281,6 +343,56 @@ public static partial class Loc
     public const string BadFolder = "This folder cannot be used. The current folder is still %1.";
     public const string KeyRule = "Use a combination with Ctrl or Alt, or one of the keys F1–F24. Choosing the shortcut of another function swaps the two.";
     public const string LicenseText = "License text";
+    public const string GroupSeveral = "Several at once";
+    public const string FlowAbout = "Run several functions in a row with one click";
+    public const string FlowSteps = "Steps";
+    public const string FlowOrder = "Run from top to bottom";
+    public const string StepFix = "Fix line breaks";
+    public const string StepMerge = "Merge into one";
+    public const string StepEpub = "Convert to EPUB";
+    public const string StepTag = "Add tags to the name";
+    public const string ChangeOptions = "Change options";
+    public const string NoTag = "Enter a tag in Tag Editor first";
+    public const string WithSeparator = "With file separators";
+    public const string NoSeparator = "No file separators";
+    public const string WithCover = "With cover";
+    public const string WithoutCover = "No cover";
+    public const string ResultName = "Name of the result";
+    public const string BlankName = "Blank = %1";
+    public const string BlankNameFolder = "Blank = name of the folder";
+    public const string LastOnly = "Save the last result only";
+    public const string LastOnlyNote = "Files made on the way are not kept. Files that already exist are never replaced.";
+    public const string RunAll = "Run All";
+    public const string FlowEmpty = "Add files and turn on the steps you need.";
+    public const string FlowNoStep = "Turn on at least one step.";
+    public const string FlowReady = "Ready to process %1 file(s) in %2 step(s)";
+    public const string FlowDone = "Done — %1 file(s) saved";
+    public const string FlowFailed = "Stopped at \"%1\"";
+    public const string FlowNothingSaved = "Nothing was saved.";
+    public const string FlowKept = "%1 file(s) made before that were saved.";
+    public const string FlowCancelled = "Stopped";
+    public const string FlowUndone = "%1 file(s) moved to the recycle bin";
+    public const string FilesDone = "%1 file(s) done";
+    public const string StepWorking = "Working…";
+    public const string FlowDamaged = "Damaged characters in %1 file(s)";
+    public const string HelpFlowSub = "Run several functions in a row";
+    public const string HelpFlowText = "Workflow takes TXT files through up to four steps with one click: fix line breaks, merge into one, convert to EPUB, and add tags to the name. Each step works on the results of the one before.";
+    public const string HelpFlowAdd = "<b>Add files</b> — Click <code>[Add Files]</code> or <code>[Add Folder]</code>, or drag and drop TXT files. They are merged in the order of the list.";
+    public const string HelpFlowSteps = "<b>Choose the steps</b> — Turn each step on or off. They always run from top to bottom.";
+    public const string HelpFlowOptions = "<b>Options</b> — A step has no options of its own. It uses those set in its function: the preset of Bulk Fixer, the file separator of Text Merger, the book info and cover of Text Converter, and the tags of Tag Editor. <code>Change options</code> takes you there.";
+    public const string HelpFlowName = "<b>Name of the result</b> (when merging) — The name of the merged text and the title of the book. Left blank, the name of the folder of the first file is used.";
+    public const string HelpFlowRun = "<b><code>[Run All]</code></b> — The steps show how far the work is. With <b>Save the last result only</b> off, the result of every step is saved.";
+    public const string HelpFlowStop = "If a step cannot deal with a file, the work stops there and the steps after it are not run. The message names the file.";
+    public const string HelpFlowSafe = "<b>Original files are never modified</b>, and a file that already exists is never replaced: the new one gets a number. <code>[Undo]</code> moves the saved files to the Recycle Bin.";
+    public const string HelpGoFlow = "Go to Workflow";
+    public const string About = "About";
+    public const string VersionIs = "Version %1";
+    public const string OnThisPc = "Files are processed on this PC only. The program does not connect to the internet.";
+    public const string NewVersion = "Check for a New Version";
+    public const string Changelog = "Changelog";
+    public const string InBrowser = "The buttons open your browser.";
+    public const string BesideKeep = "Save next to the original file";
+    public const string BesideNote = "Text Converter and Bulk Fixer then start with an empty folder, and the save dialogs of Text Merger and Text Fixer open in the folder of the original. A folder set in a function itself does not change.";
     public const string BlankTitle = "Blank = use the file name";
     public const string FilesExist = "%1 file(s) with the same name already exist in the save location.\n\nIf you keep both, the new file names get a number.";
     public const string NothingMatches = "No files match the extensions (%1).\n\nAdd the extension in the filter settings or select All Extensions.";

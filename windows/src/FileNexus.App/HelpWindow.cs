@@ -84,7 +84,7 @@ public sealed class HelpWindow : Window
         page.Children.Add(Lead(picture, new StackPanel { Children = { Text("File Nexus Suite", 19, bold: true), Text($"v{App.Version} · {App.Copyright}", 12, "Muted", top: 2) } }));
         page.Children.Add(Text(T(HelpContent.Intro), top: 18));
         var list = new StackPanel { Margin = new Thickness(0, 18, 0, 0) };
-        for (int i = 0; i < HelpContent.Sections.Length && i < 6; i++)
+        for (int i = 0; i < HelpContent.Sections.Length && i < 7; i++)
         {
             int number = i + 1;
             var (name, about) = (T(HelpContent.Sections[i].Title), MainWindow.About(HelpContent.Sections[i].Title));

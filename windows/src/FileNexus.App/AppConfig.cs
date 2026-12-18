@@ -58,7 +58,7 @@ public static class AppConfig
     public static T Get<T>(JsonObject from, string key, T fallback) =>
         from[key] is JsonValue v && v.TryGetValue<T>(out var value) ? value : fallback;
 
-    /// <summary>Old and new output folder. Tabs that use the old one follow.</summary>
+    /// <summary>Old and new folder that tabs start with. Tabs that use the old one follow.</summary>
     public static event Action<string, string>? OutputDirChanged;
 
     /// <summary>Whether the installer has put the program here. Its folder is hidden away then.</summary>
@@ -75,16 +75,35 @@ public static class AppConfig
         get { var d = Get("output_dir", ""); return d.Length > 0 ? d : DefaultOutputDir; }
         set
         {
-            var old = OutputDir;
+            var old = TabFolder;
             Set("output_dir", value == DefaultOutputDir ? "" : value);   // the default moves along with the program
-            if (OutputDir != old) OutputDirChanged?.Invoke(old, OutputDir);
+            if (TabFolder != old) OutputDirChanged?.Invoke(old, TabFolder);
         }
     }
+
+    /// <summary>Whether results go next to the file they were made from, unless a tab has a folder of its own.</summary>
+    public static bool BesideSource
+    {
+        get => Get("beside_source", false);
+        set
+        {
+            var old = TabFolder;
+            Set("beside_source", value);
+            if (TabFolder != old) OutputDirChanged?.Invoke(old, TabFolder);
+        }
+    }
+
+    /// <summary>The folder a tab starts with. "" stands for the folder of each file.</summary>
+    public static string TabFolder => BesideSource ? "" : OutputDir;
+
+    /// <summary>Where a save dialog starts for a result made from this file.</summary>
+    public static string DialogFolder(string? source) =>
+        BesideSource && source != null && Path.GetDirectoryName(source) is { Length: > 0 } own ? own : OutputDir;
 
     /// <summary>Remembers the folder of a tab, but not the usual one: that may be another one the next time, if the program has been moved.</summary>
     public static void KeepFolder(JsonObject s, string key, string folder)
     {
-        if (folder == OutputDir) s.Remove(key); else s[key] = folder;
+        if (folder == TabFolder) s.Remove(key); else s[key] = folder;
     }
 
     /// <summary>Whether closing the window leaves the program running in the notification area.</summary>
@@ -113,7 +132,7 @@ public static class AppConfig
     /// <summary>The key combination of every tab; "" for none.</summary>
     public static string[] Shortcuts
     {
-        get { var s = Section("shortcuts"); return Shortcut.Clean(Enumerable.Range(0, 6).Select(i => Get(s, $"tab_{i + 1}", Shortcut.Default(i)))); }
+        get { var s = Section("shortcuts"); return Shortcut.Clean(Enumerable.Range(0, 7).Select(i => Get(s, $"tab_{i + 1}", Shortcut.Default(i)))); }
         set { var s = Section("shortcuts"); for (int i = 0; i < value.Length; i++) s[$"tab_{i + 1}"] = value[i]; }
     }
 

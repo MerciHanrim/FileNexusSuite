@@ -212,6 +212,20 @@ public partial class TagPanel : UserControl, ITabPanel
     private static List<string> SplitList(string text) => [.. text.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Distinct()];
     private List<string> Tags => SplitList(TagField.Text);
 
+    /// <summary>For a workflow: the rule that adds the tags entered here, whatever the mode shown, and how they will read. Null without tags.</summary>
+    public (Func<string, string?> Rule, string Shown)? AddingTags
+    {
+        get
+        {
+            var tags = Tags;
+            if (tags.Count == 0) return null;
+            var format = FormatField.Text.Length > 0 ? FormatField.Text : "[{tag}]";
+            var side = PositionBox.SelectedIndex == 1 ? TagPosition.Back : TagPosition.Front;
+            var (replace, after, before) = (ReplaceExisting.IsChecked == true, SpaceAfter.IsChecked == true, SpaceBefore.IsChecked == true);
+            return (n => NameRules.AddTags(n, tags, format, side, true, replace, after, before), string.Join(' ', tags.Select(t => format.Replace("{tag}", t))));
+        }
+    }
+
     // ── New names ────────────────────────────────────────────────
 
     private void ListChanged()

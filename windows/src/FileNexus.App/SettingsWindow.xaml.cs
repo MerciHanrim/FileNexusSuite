@@ -8,11 +8,11 @@ using FileNexus.Core;
 
 namespace FileNexus.App;
 
-/// <summary>Theme, language, output folder, shortcuts and licenses. Every change takes effect at once.</summary>
+/// <summary>Theme, language, output folder, shortcuts, and a page about the program with its licenses. Every change takes effect at once.</summary>
 public partial class SettingsWindow : Window
 {
     private static readonly (string Name, string Icon)[] Functions =
-        [("Text Merger", "merge_line"), ("Text Converter", "convert_line"), ("Tag Editor", "tag_line"), ("Batch Renamer", "rename_line"), ("Text Fixer", "fix_line"), ("Bulk Fixer", "bulk_line")];
+        [("Text Merger", "merge_line"), ("Text Converter", "convert_line"), ("Tag Editor", "tag_line"), ("Batch Renamer", "rename_line"), ("Text Fixer", "fix_line"), ("Bulk Fixer", "bulk_line"), ("Workflow", "flow_line")];
 
     private readonly string[] _keys = AppConfig.Shortcuts;
     private readonly KeyButton[] _keyButtons = new KeyButton[Functions.Length];
@@ -43,6 +43,7 @@ public partial class SettingsWindow : Window
         };
         for (int i = 0; i < Functions.Length; i++) AddKeyRow(i);
         TrayBox.IsChecked = AppConfig.InTray;
+        BesideBox.IsChecked = AppConfig.BesideSource;
         ShowFolder();
         LicenseList.Fill(Licenses);
         Retranslate();
@@ -56,7 +57,15 @@ public partial class SettingsWindow : Window
         Title = T("Settings");
         GeneralPage.Header = T("General");
         KeysPage.Header = T("Shortcuts");
-        LicensePage.Header = LicenseTitle.Text = T("License");
+        LicensePage.Header = T(Loc.About);
+        LicenseTitle.Text = T("License");
+        AboutVersion.Text = $"{T(Loc.VersionIs, App.Version)} · {App.Copyright}";
+        AboutLocal.Text = T(Loc.OnThisPc);
+        AboutNew.Content = T(Loc.NewVersion);
+        AboutLog.Content = T(Loc.Changelog);
+        AboutBrowser.Text = T(Loc.InBrowser);
+        BesideBox.Content = T(Loc.BesideKeep);
+        BesideNote.Text = T(Loc.BesideNote);
         ThemeTitle.Text = T("Theme");
         foreach (RadioButton card in Cards.Children)
         {
@@ -157,6 +166,23 @@ public partial class SettingsWindow : Window
     private void FolderKey(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) UseFolder(Folder.Text); }
 
     private void TrayClick(object sender, RoutedEventArgs e) => AppConfig.InTray = TrayBox.IsChecked == true;
+
+    private void BesideClick(object sender, RoutedEventArgs e)
+    {
+        AppConfig.BesideSource = BesideBox.IsChecked == true;
+        Log.Write($"Save next to the original: {AppConfig.BesideSource}");
+    }
+
+    // ── About ────────────────────────────────────────────────────
+
+    private const string Site = "https://github.com/MerciHanrim/FileNexusSuite";
+
+    /// <summary>The program itself never goes online: these pages open in the browser.</summary>
+    private static void Browse(string address) => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(address) { UseShellExecute = true });
+
+    private void OpenSite(object sender, RoutedEventArgs e) => Browse(Site);
+    private void OpenReleases(object sender, RoutedEventArgs e) => Browse(Site + "/releases/latest");
+    private void OpenChangelog(object sender, RoutedEventArgs e) => Browse($"{Site}/blob/main/windows/{(Loc.Language == "ko" ? "CHANGELOG_KO" : "CHANGELOG")}.md");
 
     // ── Shortcuts ────────────────────────────────────────────────
 

@@ -523,8 +523,8 @@
    <translation>소개</translation>
   </message>
   <message>
-   <source>File Nexus Suite is an integrated file utility for managing text, e-books, and media files. Text merging, EPUB conversion, file-name tag editing, batch renaming, line-break correction, and bulk fixing — six core features, all in one window.</source>
-   <translation>File Nexus Suite는 텍스트·전자책·미디어 파일 작업에 특화된 통합 파일 도구입니다. 텍스트 병합, EPUB 변환, 파일명 태그 편집, 일괄 이름 변경, 줄바꿈 교정, 일괄 교정 — 여섯 가지 핵심 기능이 하나의 창 안에 있습니다.</translation>
+   <source>File Nexus Suite is an integrated file utility for managing text, e-books, and media files. Text merging, EPUB conversion, file-name tag editing, batch renaming, line-break correction, and bulk fixing — six core features in one window, and Workflow to run several of them in a row.</source>
+   <translation>File Nexus Suite는 텍스트·전자책·미디어 파일 작업에 특화된 통합 파일 도구입니다. 텍스트 병합, EPUB 변환, 파일명 태그 편집, 일괄 이름 변경, 줄바꿈 교정, 일괄 교정 — 여섯 가지 핵심 기능이 하나의 창 안에 있고, Workflow로 여러 작업을 한 번에 이어서 실행할 수 있습니다.</translation>
   </message>
   <message>
    <source>Text Merger</source>

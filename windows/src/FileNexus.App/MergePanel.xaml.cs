@@ -42,6 +42,9 @@ public partial class MergePanel : UserControl, ITabPanel
     public bool Wants(string[] paths) => paths.Length > 0 && paths.All(p => TextMerger.SupportedExtensions.Contains(Path.GetExtension(p).ToLowerInvariant()));
     public void Take(string[] paths) => Add(paths);
 
+    /// <summary>For a workflow: whether a line with the name goes before each file.</summary>
+    public bool WithSeparator => Separator.IsChecked == true;
+
     private static string T(string source, params object[] args) => Loc.Tr("TextMergerPanel", source, args);
     private Window Owner => Window.GetWindow(this);
 
@@ -255,7 +258,7 @@ public partial class MergePanel : UserControl, ITabPanel
     {
         var dialog = new SaveFileDialog
         {
-            Title = T("Merge && Save"), FileName = "merged.txt", DefaultExt = ".txt", Filter = "Text Files|*.txt|All Files|*.*", InitialDirectory = AppConfig.Nearest(Folder.Text.Length > 0 ? Folder.Text : AppConfig.OutputDir),
+            Title = T("Merge && Save"), FileName = "merged.txt", DefaultExt = ".txt", Filter = "Text Files|*.txt|All Files|*.*", InitialDirectory = AppConfig.Nearest(Folder.Text.Length > 0 ? Folder.Text : AppConfig.DialogFolder(files.FirstOrDefault()?.Path)),
         };
         if (Owner is MainWindow { IsVisible: false } hidden) hidden.ShowAgain();   // closed to the notification area meanwhile
         if (dialog.ShowDialog(Owner) != true) return;
