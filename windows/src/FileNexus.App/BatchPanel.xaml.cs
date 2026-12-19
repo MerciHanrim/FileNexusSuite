@@ -69,7 +69,9 @@ public partial class BatchPanel : UserControl, ITabPanel
     {
         LabelChoices();
         AddFolder.Content = T("Select Folder");
-        DeleteAll.ToolTip = T("Delete All");
+        DeleteAll.Content = T(Loc.ClearList);
+        DeleteAll.ToolTip = T(Loc.ClearListNote);
+        Table.RemoveNote = T(Loc.RemoveFolder);
         Run.SetLabels(T("Rename"), T(Loc.Stop), "rename_line", T("Undo"), undoMeans: Loc.UndoNames);
 
         MethodTitle.Text = T(Loc.Method);
@@ -91,7 +93,7 @@ public partial class BatchPanel : UserControl, ITabPanel
         FilterField.Tag = T("e.g. jpg, png, gif");
         foreach (var (control, name) in new (Control, string)[]
         {
-            (ModeBox, "Batch Renamer"), (DeleteAll, T("Delete All")), (MethodBox, MethodTitle.Text), (SmartPrefix, SmartPrefixLabel.Text), (SmartSuffix, SmartSuffixLabel.Text),
+            (ModeBox, "Batch Renamer"), (DeleteAll, T(Loc.ClearList)), (MethodBox, MethodTitle.Text), (SmartPrefix, SmartPrefixLabel.Text), (SmartSuffix, SmartSuffixLabel.Text),
             (CommonBox, CommonTitle.Text), (CommonField, T("Prefix to remove")), (FolderStart, FolderStartLabel.Text), (FolderDigits, FolderDigitsTitle.Text), (ResetBox, ResetTitle.Text),
             (SeqPrefix, SeqPrefixLabel.Text), (SeqSuffix, SeqSuffixLabel.Text), (NameBox, NameTitle.Text), (SeqSeparator, SeqSeparatorLabel.Text), (PrefixBox, PrefixTitle.Text),
             (PrefixField, T("Custom Input")), (FileStart, FileStartLabel.Text), (FileSeparator, FileSeparatorLabel.Text), (FileDigits, FileDigitsTitle.Text), (FilterBox, FilterTitle.Text),
@@ -245,6 +247,17 @@ public partial class BatchPanel : UserControl, ITabPanel
         ShowLines();
     }
 
+    /// <summary>Takes one folder out of the list. Nothing on the disk changes.</summary>
+    private void RemoveGroup(string folder)
+    {
+        if (IsBusy) return;
+        Groups.RemoveAll(g => g.Folder.Equals(folder, StringComparison.OrdinalIgnoreCase));
+        // after renaming, the folders that stay keep their result; new names would go on from the new ones
+        if (_renamed.Count == 0) Renew();
+        ShowLines();
+        ShowState();
+    }
+
     /// <summary>The groups as they are to be renamed, without the files the filter leaves out.</summary>
     private List<RenameGroup> Shown()
     {
@@ -337,6 +350,7 @@ public partial class BatchPanel : UserControl, ITabPanel
     private void SetEnabled(bool on)
     {
         foreach (var c in new UIElement[] { ModeBox, AddFolder, DeleteAll, Options }) c.IsEnabled = on;
+        Table.CanRemove = on;
         Run.Busy = !on;
     }
 

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace FileNexus.App;
@@ -35,6 +36,33 @@ public partial class GroupTable : UserControl
     /// <summary>The text that takes the place of an empty list was clicked.</summary>
     public event Action? EmptyClick;
     private void EmptyNoteClick(object sender, RoutedEventArgs e) => EmptyClick?.Invoke();
+
+    /// <summary>A folder is to be taken out of the list: its button was clicked, or Delete was pressed on its heading.</summary>
+    public event Action<string>? Removed;
+
+    public static readonly DependencyProperty CanRemoveProperty = DependencyProperty.Register(nameof(CanRemove), typeof(bool), typeof(GroupTable), new(true));
+    public bool CanRemove { get => (bool)GetValue(CanRemoveProperty); set => SetValue(CanRemoveProperty, value); }
+
+    /// <summary>What the button of a heading does.</summary>
+    public static readonly DependencyProperty RemoveNoteProperty = DependencyProperty.Register(nameof(RemoveNote), typeof(string), typeof(GroupTable), new(""));
+    public string RemoveNote { get => (string)GetValue(RemoveNoteProperty); set => SetValue(RemoveNoteProperty, value); }
+
+    private void RemoveClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: GroupLine line }) Remove(line);
+    }
+
+    private void LinesKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Delete || Lines.SelectedItem is not GroupLine line) return;
+        e.Handled = true;
+        Remove(line);
+    }
+
+    private void Remove(GroupLine line)
+    {
+        if (CanRemove) Removed?.Invoke(line.Folder);
+    }
 
     public void SetEmptyNote(string text, string detail) => (EmptyNote.Content, EmptyNote.Tag) = (text, detail);
 

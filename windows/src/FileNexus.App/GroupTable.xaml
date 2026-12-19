@@ -11,7 +11,7 @@
         </UniformGrid>
       </Border>
       <ListBox x:Name="Lines" BorderThickness="0" Background="Transparent" Margin="1,0,1,4" Foreground="{DynamicResource Text}"
-               ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling">
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling" KeyDown="LinesKeyDown">
         <ListBox.ItemContainerStyle>
           <Style TargetType="ListBoxItem" BasedOn="{StaticResource FileLine}">
             <Style.Triggers>
@@ -24,7 +24,12 @@
         <ListBox.Resources>
           <DataTemplate DataType="{x:Type local:GroupLine}">
             <DockPanel ToolTip="{Binding Folder}">
-              <TextBlock DockPanel.Dock="Right" Text="{Binding Note}" FontSize="12" Padding="8,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+              <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Height="26" Padding="5,0" Margin="0,0,6,0" VerticalAlignment="Center" Focusable="False"
+                      local:Icon.Kind="close_line" Click="RemoveClick"
+                      IsEnabled="{Binding CanRemove, RelativeSource={RelativeSource AncestorType=local:GroupTable}}"
+                      ToolTip="{Binding RemoveNote, RelativeSource={RelativeSource AncestorType=local:GroupTable}}"
+                      AutomationProperties.Name="{Binding RemoveNote, RelativeSource={RelativeSource AncestorType=local:GroupTable}}"/>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding Note}" FontSize="12" Padding="8,0,6,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
               <local:Icon Kind="folder" Width="16" Height="16" Margin="10,0,8,0" Foreground="{DynamicResource Accent}"/>
               <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource AccentText}"/>
               <TextBlock Text="{Binding Folder}" FontSize="12" Margin="10,1,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}"/>

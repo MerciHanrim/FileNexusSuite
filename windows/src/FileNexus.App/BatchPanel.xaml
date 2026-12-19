@@ -18,7 +18,7 @@
                 <TextBlock x:Name="Count" DockPanel.Dock="Right" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
               </DockPanel>
             </Border>
-            <local:GroupTable x:Name="Table" EmptyClick="PickFolder"/>
+            <local:GroupTable x:Name="Table" EmptyClick="PickFolder" Removed="RemoveGroup"/>
           </DockPanel>
           <ContentControl Style="{StaticResource DropCover}"/>
         </Grid>
