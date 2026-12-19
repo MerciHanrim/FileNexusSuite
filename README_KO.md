@@ -12,7 +12,7 @@
 
 [English](./README.md) · **한국어** · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-<img src="./docs/images/ko/demo.gif" width="860" alt="파일 여덟 개를 끌어다 놓아 병합하고, 줄바꿈을 교정하고, 파일 이름에 태그를 붙이는 15초 시연">
+<img src="./docs/images/ko/demo.gif" width="860" alt="파일 여덟 개를 끌어다 놓아 병합하고, 줄바꿈을 교정하고, 파일 이름에 태그를 붙이고, 목록에서 폴더 하나를 뺀 뒤 나머지 사진의 이름을 바꾸고, Workflow로 일곱 장을 전자책으로 만드는 28초 시연">
 
 </div>
 
@@ -79,7 +79,7 @@ PDF나 오래된 문서에서 옮겨 온 글은 문장 중간에서 줄이 끊�
 
 ## Batch Renamer
 
-사진에 폴더 이름과 번호를 붙이거나 폴더 이름 자체를 바꿉니다. 겹치는 이름은 빨갛게 표시하며, 해결하기 전에는 아무것도 바꾸지 않습니다.
+사진에 폴더 이름과 번호를 붙이거나 폴더 이름 자체를 바꿉니다. 겹치는 이름은 빨갛게 표시하며, 해결하기 전에는 아무것도 바꾸지 않습니다. 잘못 넣은 폴더는 × 버튼으로 하나씩 뺄 수 있습니다.
 
 <p align="center"><img src="./docs/images/ko/batch-renamer.png" width="800" alt="사진에 폴더 이름과 번호를 붙이는 Batch Renamer"></p>
 

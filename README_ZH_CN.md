@@ -12,7 +12,7 @@
 
 [English](./README.md) · [한국어](./README_KO.md) · [日本語](./README_JA.md) · **简体中文** · [繁體中文](./README_ZH_TW.md)
 
-<img src="./docs/images/zh_cn/demo.gif" width="860" alt="15 秒演示：拖入八个文件并合并，修复换行，为文件名添加标签">
+<img src="./docs/images/zh_cn/demo.gif" width="860" alt="28 秒演示：拖入八个文件并合并，修复换行，为文件名添加标签，从列表中移除一个文件夹并重命名其余照片，最后用 Workflow 把七章制作成电子书">
 
 </div>
 
@@ -79,7 +79,7 @@ File Nexus Suite 是一款 Windows 应用，适合经常处理大量文本文件
 
 ## Batch Renamer
 
-用文件夹名加编号为照片命名，或者直接重命名文件夹。重复的名称会标为红色，在解决之前不会更改任何名称。
+用文件夹名加编号为照片命名，或者直接重命名文件夹。重复的名称会标为红色，在解决之前不会更改任何名称。误加的文件夹可以用 × 按钮逐个从列表中移除。
 
 <p align="center"><img src="./docs/images/zh_cn/batch-renamer.png" width="800" alt="用文件夹名和编号为照片命名的 Batch Renamer"></p>
 

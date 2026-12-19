@@ -8,6 +8,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.1.1] — 2026-12-19
+
+A small update for the list of Batch Renamer, suggested by a reader.
+
+### Added
+- **Batch Renamer, taking out one folder** — Each folder in the list has an × button that takes only that folder out. Delete does the same for a selected folder. The folder on the disk stays as it is.
+
+### Changed
+- **Batch Renamer, emptying the list** — The button that empties the list had only a picture of a bin. It says “Clear list” now.
+
+---
+
 ## [2.1.0] — 2026-12-18
 
 Workflow runs several functions in a row. A review of the whole code also fixed a number of problems, some of which were in v2.0.0.

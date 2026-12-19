@@ -12,7 +12,7 @@
 
 **English** · [한국어](./README_KO.md) · [日本語](./README_JA.md) · [简体中文](./README_ZH_CN.md) · [繁體中文](./README_ZH_TW.md)
 
-<img src="./docs/images/en/demo.gif" width="860" alt="A 15-second demo: eight files are dropped and merged, line breaks are fixed, and tags are added to file names">
+<img src="./docs/images/en/demo.gif" width="860" alt="A 28-second demo: eight files are dropped and merged, line breaks are fixed, tags are added to file names, one folder is taken out of the list and the photos of the others are renamed, and a workflow makes an e-book of seven chapters">
 
 </div>
 
@@ -79,7 +79,7 @@ Add tags, remove them or replace old ones with new ones. The new names appear ne
 
 ## Batch Renamer
 
-Give photos the name of their folder and a number, or rename the folders themselves. Names that would collide are marked in red, and nothing is renamed until they are solved.
+Give photos the name of their folder and a number, or rename the folders themselves. Names that would collide are marked in red, and nothing is renamed until they are solved. A folder added by mistake can be taken out of the list with its × button.
 
 <p align="center"><img src="./docs/images/en/batch-renamer.png" width="800" alt="Batch Renamer numbering photos by the name of their folder"></p>
 
